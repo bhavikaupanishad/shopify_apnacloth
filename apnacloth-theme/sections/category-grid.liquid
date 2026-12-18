@@ -1,0 +1,79 @@
+{{ 'category-grid.css' | asset_url | stylesheet_tag }}
+
+<section class="apna-cat">
+  <div class="apna-cat__inner">
+    {% # Left Sidebar: Dynamic category tabs from blocks %}
+    <aside class="apna-cat__sidebar">
+      <h2 class="apna-cat__heading">Shop by Category</h2>
+
+      <ul class="apna-cat__list">
+        {% for block in section.blocks %}
+          <li>
+            <button
+              type="button"
+              class="apna-cat__tab{% if forloop.first %} is-active{% endif %}"
+              data-tab="{{ block.id }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.collection.title | default: 'Category' }}
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <a href="{{ routes.all_products_collection_url }}" class="apna-cat__view-all">VIEW ALL</a>
+    </aside>
+
+    {% # Right Grid: One 4-product grid per category block %}
+    <div class="apna-cat__panels">
+      {% for block in section.blocks %}
+        <div
+          class="apna-cat__grid"
+          data-panel="{{ block.id }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          {% for product in block.settings.collection.products limit: 4 %}
+            <article class="apna-card">
+              <div class="apna-card__media">
+                <a href="{{ product.url }}" class="apna-card__image">
+                  {% if product.featured_image %}
+                    {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title }}
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {% endif %}
+                </a>
+                <button type="button" class="apna-card__wishlist" aria-label="Wishlist">♡</button>
+              </div>
+              <h3 class="apna-card__title">
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </h3>
+              <p class="apna-card__price">{{ product.price | money }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'category-grid.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Shop by Category",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

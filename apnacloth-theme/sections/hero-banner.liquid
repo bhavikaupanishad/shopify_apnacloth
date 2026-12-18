@@ -1,0 +1,51 @@
+{{ 'hero-banner.css' | asset_url | stylesheet_tag }}
+
+<section class="apna-hero">
+  <div class="apna-hero__overlay"></div>
+
+  <div class="apna-hero__content">
+    <div class="apna-hero__inner">
+      <p class="apna-hero__tag">Spring / Summer 2026</p>
+      <h1 class="apna-hero__title">
+        Timeless Design.<br>
+        Modern Essence.
+      </h1>
+      <p class="apna-hero__desc">
+        Discover effortless pieces<br>
+        crafted for a life well-lived.
+      </p>
+
+      <div class="apna-hero__buttons">
+        <a
+          href="{{ section.settings.women_link | default: routes.collections_url }}"
+          class="apna-hero__btn apna-hero__btn--dark"
+          >SHOP WOMEN</a
+        >
+        <a
+          href="{{ section.settings.men_link | default: routes.collections_url }}"
+          class="apna-hero__btn apna-hero__btn--light"
+          >SHOP MEN</a
+        >
+        {% comment %} <a href="{{ routes.collections_url }}" class="apna-hero__btn apna-hero__btn--light">SHOP MEN</a> {% endcomment %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "url",
+      "id": "women_link",
+      "label": "Shop Women Link"
+    },
+    {
+      "type": "url",
+      "id": "men_link",
+      "label": "Shop Men Link"
+    }
+  ]
+}
+{% endschema %}
