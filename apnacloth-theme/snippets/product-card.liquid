@@ -9,6 +9,9 @@
   {% render 'product-card', name: 'Oversized Cotton T-shirt', note: 'Sizes: S M L XL', is_home_card: true %}
 {% enddoc %}
 
+{% comment %} Static: every card opens the first product in the store {% endcomment %}
+{% assign product_url = collections.all.products.first.url | default: '#' %}
+
 <article class="product-card{% if is_home_card %} product-card--bordered{% endif %}">
   <div class="product-card__image placeholder">Product photo</div>
   {% render 'rating' %}
@@ -17,7 +20,7 @@
   </button>
 
   <div class="product-card__info">
-    <h3 class="product-card__name"><a href="#">{{ name }}</a></h3>
+    <h3 class="product-card__name"><a href="{{ product_url }}">{{ name }}</a></h3>
     {% render 'price' %}
     {% if note %}
       <p class="product-card__note">{{ note }}</p>

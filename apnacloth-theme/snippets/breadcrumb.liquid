@@ -1,7 +1,7 @@
 {% doc %}
   Breadcrumb, for example: Home › Men › T-shirts
 
-  @param {string} links - Names of the parent pages, separated by commas
+  @param {string} links - Names of the parent pages, separated by commas. The first one is Home.
   @param {string} current - Name of the current page
 
   @example
@@ -13,7 +13,11 @@
 <nav aria-label="Breadcrumb">
   <ol class="breadcrumb">
     {% for link_name in link_names %}
-      <li class="breadcrumb__item"><a href="#">{{ link_name }}</a></li>
+      {% if forloop.first %}
+        <li class="breadcrumb__item"><a href="{{ routes.root_url }}">{{ link_name }}</a></li>
+      {% else %}
+        <li class="breadcrumb__item"><a href="{{ routes.all_products_collection_url }}">{{ link_name }}</a></li>
+      {% endif %}
     {% endfor %}
     <li class="breadcrumb__item" aria-current="page">{{ current }}</li>
   </ol>
