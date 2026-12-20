@@ -15,6 +15,7 @@
   <p role="status" data-wishlist-status data-error="{{ 'wishlist.error' | t }}">{{ 'wishlist.loading' | t }}</p>
   <noscript>{{ 'wishlist.no_script' | t }}</noscript>
 
+  <h2 class="visually-hidden">{{ 'collection.products' | t }}</h2>
   <div class="grid grid--4" data-wishlist-products>
     {% if search.performed %}
       {% paginate search.results by 50 %}

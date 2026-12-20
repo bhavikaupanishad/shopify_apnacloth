@@ -1,28 +1,37 @@
+{{ 'section-search.css' | asset_url | stylesheet_tag }}
+
+<div class="search-page">
+  <h1 class="heading search-page__title">{{ 'collections.title' | t }}</h1>
+  {% paginate collections by 50 %}
+    <div class="grid grid--4">
+      {% for collection in collections %}
+        <article class="product-card">
+          {% if collection.featured_image %}
+            {{
+              collection.featured_image
+              | image_url: width: 800
+              | image_tag:
+                class: 'product-card__image',
+                alt: '',
+                widths: '200,300,400,600,800',
+                sizes: '(max-width: 767px) 50vw, 270px',
+                loading: 'lazy'
+            }}
+          {% else %}
+            <div class="product-card__image placeholder">{{ 'product.no_photo' | t }}</div>
+          {% endif %}
+          <div class="product-card__info">
+            <h2 class="product-card__name"><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h2>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endpaginate %}
+</div>
+
 {% schema %}
 {
   "name": "t:general.collections_grid",
-  "settings": [
-    {
-      "type": "select",
-      "id": "grid_item_width",
-      "label": "t:labels.grid_item_width",
-      "options": [
-        { "value": "collections--compact", "label": "t:options.size.small" },
-        { "value": "collections--full", "label": "t:options.size.large" }
-      ],
-      "default": "collections--full"
-    },
-    {
-      "type": "range",
-      "id": "grid_gap",
-      "label": "t:labels.grid_gap",
-      "min": 0,
-      "max": 50,
-      "step": 5,
-      "unit": "px",
-      "default": 10
-    }
-  ],
-  "presets": [{ "name": "t:general.collections_grid" }]
+  "settings": []
 }
 {% endschema %}

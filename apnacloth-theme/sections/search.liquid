@@ -16,6 +16,7 @@
     <h1 class="heading">{{ 'search.results_for' | t: terms: terms }}</h1>
     <p class="search-page__text">{{ 'collection.product_count' | t: count: search.results_count }}</p>
 
+    <h2 class="visually-hidden">{{ 'collection.products' | t }}</h2>
     {% paginate search.results by 12 %}
       <div class="grid grid--4">
         {% for item in search.results %}

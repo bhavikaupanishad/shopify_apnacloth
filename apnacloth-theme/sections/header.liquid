@@ -7,7 +7,7 @@
     assign free_above = settings.free_delivery_above | times: 100 | money_without_trailing_zeros
   endif
 %}
-<div class="top-bar full-width">
+<aside class="top-bar full-width" aria-label="{{ 'general.shop_info' | t }}">
   <div class="top-bar__inner container">
     <p>{{ 'delivery.top_bar' | t: amount: free_above }}</p>
     <div class="top-bar__links">
@@ -15,7 +15,7 @@
       <a href="{{ pages.contact.url }}">{{ 'account.help' | t }}</a>
     </div>
   </div>
-</div>
+</aside>
 
 <header class="header full-width">
   <div class="header__row container">

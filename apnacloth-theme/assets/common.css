@@ -250,6 +250,23 @@ main {
 
 /* ---------- 5. Components ---------- */
 
+/* First link for keyboard users. Hidden until the Tab key reaches it. */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 40;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
 /* Icon */
 .icon {
   flex-shrink: 0;

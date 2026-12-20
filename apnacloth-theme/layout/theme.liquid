@@ -29,9 +29,11 @@
   </head>
 
   <body>
+    <a class="skip-link btn btn--primary" href="#main">{{ 'general.skip_to_content' | t }}</a>
+
     {% sections 'header-group' %}
 
-    <main>
+    <main id="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 

@@ -1,8 +1,12 @@
-/* Styles for product lists without filters: sections/search.liquid and sections/wishlist.liquid */
+/* Styles for product lists without filters: search, wishlist and collections */
 
 .search-page {
   padding-block: var(--space-8) var(--space-12);
   overflow-wrap: anywhere; /* a very long search word goes to the next line */
+}
+
+.search-page__title {
+  margin-bottom: var(--space-5);
 }
 
 .search-page__text {

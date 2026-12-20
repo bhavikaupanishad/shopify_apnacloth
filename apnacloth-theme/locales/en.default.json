@@ -20,7 +20,8 @@
     "comment_form_email": "Email",
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_title": "Add a comment",
+    "empty": "No posts yet."
   },
   "cart": {
     "added": "Added to your bag",
@@ -152,6 +153,10 @@
     "fit": "Fit",
     "sleeve": "Sleeve",
     "wash_care": "Wash care"
+  },
+  "general": {
+    "shop_info": "Shop information",
+    "skip_to_content": "Skip to content"
   },
   "menu": {
     "all": "All {{ name }}",

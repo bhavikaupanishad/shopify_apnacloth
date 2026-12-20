@@ -15,11 +15,11 @@
   {% endif %}
 
   {% comment %} Shopify sends the message to the store email {% endcomment %}
-  {% form 'contact', class: 'contact-form' %}
+  {% form 'contact', class: 'text-page__form' %}
     {% if form.posted_successfully? %}
-      <p class="contact-form__message" role="status">{{ 'contact.sent' | t }}</p>
+      <p class="text-page__message" role="status">{{ 'contact.sent' | t }}</p>
     {% elsif form.errors %}
-      <div class="contact-form__message contact-form__message--error" role="alert">{{ form.errors | default_errors }}</div>
+      <div class="text-page__message text-page__message--error" role="alert">{{ form.errors | default_errors }}</div>
     {% endif %}
 
     <label>

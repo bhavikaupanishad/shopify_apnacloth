@@ -1,3 +1,22 @@
+{{ 'section-page.css' | asset_url | stylesheet_tag }}
+
+<div class="text-page">
+  <h1 class="heading">{{ blog.title | escape }}</h1>
+  {% paginate blog.articles by 10 %}
+    {% for article in blog.articles %}
+      <article class="text-page__article">
+        <h2 class="heading"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+        <p>{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+      </article>
+    {% else %}
+      <p>{{ 'blog.empty' | t }}</p>
+    {% endfor %}
+    {% if paginate.pages > 1 %}
+      <nav class="text-page__pages">{{ paginate | default_pagination }}</nav>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
 {% schema %}
 {
   "name": "t:general.blog",

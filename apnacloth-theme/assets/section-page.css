@@ -1,4 +1,4 @@
-/* Styles for text pages: sections/page.liquid and sections/contact.liquid */
+/* Styles for text pages: page, contact, password, blog and article */
 
 .text-page {
   width: 100%;
@@ -16,19 +16,19 @@
   margin-top: var(--space-4);
 }
 
-.contact-form {
+.text-page__form {
   display: grid;
   justify-items: start;
   gap: var(--space-4);
   margin-top: var(--space-6);
 }
 
-.contact-form label {
+.text-page__form label {
   width: 100%;
   font-weight: var(--font-weight-semibold);
 }
 
-.contact-form .input {
+.text-page__form .input {
   display: block;
   width: 100%;
   margin-top: var(--space-1);
@@ -36,11 +36,32 @@
   font-weight: var(--font-weight-normal);
 }
 
-.contact-form__message {
+.text-page__message {
   color: var(--color-success);
   font-weight: var(--font-weight-semibold);
 }
 
-.contact-form__message--error {
+.text-page__message--error {
   color: var(--color-danger);
+}
+
+/* Blog: space between the posts */
+.text-page__article {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.text-page__article .heading {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-lg);
+}
+
+.text-page__pages {
+  margin-top: var(--space-8);
+}
+
+.text-page .rte,
+.text-page > img {
+  margin-top: var(--space-4);
 }
