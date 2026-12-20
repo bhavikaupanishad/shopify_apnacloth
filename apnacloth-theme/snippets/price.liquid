@@ -1,0 +1,12 @@
+{% doc %}
+  Price row: price, MRP and discount. Static demo text for now.
+
+  @example
+  {% render 'price' %}
+{% enddoc %}
+
+<p class="price">
+  <span class="price__current">₹[PRICE]</span>
+  <s class="price__mrp">₹[MRP]</s>
+  <span class="price__discount">[X]% off</span>
+</p>

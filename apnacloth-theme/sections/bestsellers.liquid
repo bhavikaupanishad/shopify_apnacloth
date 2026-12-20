@@ -1,0 +1,19 @@
+{% comment %} All styles for this section are in common.css {% endcomment %}
+<div class="section">
+  <div class="section__header">
+    <h2 class="heading">Bestsellers</h2>
+    <a class="section__link" href="#">View all →</a>
+  </div>
+  <div class="grid grid--4">
+    {% render 'product-card', name: 'Oversized Cotton T-shirt', note: 'Sizes: S M L XL', is_home_card: true %}
+    {% render 'product-card', name: 'Slim Fit Stretch Jeans', note: 'Sizes: S M L XL', is_home_card: true %}
+    {% render 'product-card', name: 'Printed Cotton Kurta', note: 'Sizes: S M L XL', is_home_card: true %}
+    {% render 'product-card', name: 'Relaxed Fleece Hoodie', note: 'Sizes: S M L XL', is_home_card: true %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bestsellers"
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+/* Styles used only by sections/promo-banners.liquid */
+
+.promo-banner {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.promo-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.promo-banner__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.promo-banner__text {
+  margin-block: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+}

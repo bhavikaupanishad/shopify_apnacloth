@@ -1,0 +1,35 @@
+{{ 'section-price-boxes.css' | asset_url | stylesheet_tag }}
+
+<div class="section">
+  <div class="section__header">
+    <h2 class="heading">Shop by price</h2>
+  </div>
+  <div class="grid grid--4">
+    <a class="price-box" href="#">
+      <span class="price-box__label">Under</span>
+      <span class="price-box__amount">₹499</span>
+      <span class="price-box__link">Shop now →</span>
+    </a>
+    <a class="price-box" href="#">
+      <span class="price-box__label">Under</span>
+      <span class="price-box__amount">₹799</span>
+      <span class="price-box__link">Shop now →</span>
+    </a>
+    <a class="price-box" href="#">
+      <span class="price-box__label">Under</span>
+      <span class="price-box__amount">₹999</span>
+      <span class="price-box__link">Shop now →</span>
+    </a>
+    <a class="price-box" href="#">
+      <span class="price-box__label">Under</span>
+      <span class="price-box__amount">₹1,499</span>
+      <span class="price-box__link">Shop now →</span>
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Price boxes"
+}
+{% endschema %}

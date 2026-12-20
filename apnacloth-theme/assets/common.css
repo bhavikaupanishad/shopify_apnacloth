@@ -28,6 +28,10 @@
   --font-size-sm: 0.8125rem; /* 13px */
   --font-size-base: 0.9375rem; /* 15px */
   --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-heading: 1.625rem; /* 26px, section headings */
+  --font-size-xl: 1.875rem; /* 30px, big prices and banner titles */
+  --font-size-hero: 3.375rem; /* 54px */
   --font-size-logo: 1.625rem; /* 26px */
 
   --font-weight-normal: 400;
@@ -44,15 +48,18 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-12: 48px;
 
   /* Border radius */
   --radius-sm: 8px;
   --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-full: 999px;
 
   /* Layout */
   --container-width: 1280px;
   --page-margin: 32px;
+  --bottom-nav-height: 64px;
   --tap-target: 44px; /* smallest comfortable size for a finger tap */
 
   /* Effects */
@@ -121,6 +128,14 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Section heading, for example "Shop by category" */
+.heading {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
 /* ---------- 4. Layout ---------- */
 
 /*
@@ -157,6 +172,41 @@ a:hover {
   padding-inline: var(--page-margin);
 }
 
+/* Space above each page section */
+.section {
+  padding-top: var(--space-12);
+}
+
+/* Heading row, with an optional link on the right */
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.section__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Equal columns. Column counts for small screens are in responsive.css. */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 /* ---------- 5. Components ---------- */
 
 /* Icon */
@@ -190,6 +240,23 @@ a:hover {
 
 .btn--primary:hover {
   background-color: var(--color-primary-hover);
+}
+
+.btn--outline {
+  border-color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-surface);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn:hover {
+  text-decoration: none;
 }
 
 /* Search bar: icon + input + button in one box */
@@ -253,4 +320,167 @@ a:hover {
   font-size: 0.625rem;
   line-height: 18px;
   text-align: center;
+}
+
+/* Grey box used until real photos are added */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.placeholder--dark {
+  background-color: var(--color-placeholder);
+}
+
+/* Rating badge */
+.rating {
+  padding: 3px var(--space-2);
+  border-radius: 6px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.rating__count {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Price row: price, MRP, discount */
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.price__current {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.price__mrp {
+  color: var(--color-text-muted);
+}
+
+.price__discount {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Product card */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card__image {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+}
+
+.product-card .rating {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.product-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-3);
+}
+
+.product-card__name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Stretches the name link over the card, so the whole card is clickable */
+.product-card__name a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.product-card__note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* z-index keeps the buttons above the stretched link */
+.product-card__button {
+  z-index: 1;
+  margin-top: auto; /* keeps buttons level when names wrap */
+}
+
+.product-card__wishlist {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border: 0;
+  background-color: transparent;
+}
+
+/* White circle behind the heart */
+.product-card__wishlist .icon {
+  width: 32px;
+  height: 32px;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+}
+
+/* Card with a border, used on the home page */
+.product-card--bordered {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.product-card--bordered .product-card__image {
+  border-radius: 0;
+}
+
+.product-card--bordered .product-card__info {
+  padding: var(--space-3);
+}
+
+/* Bottom navigation: hidden here, shown on mobile in responsive.css */
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: var(--bottom-nav-height);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
+.bottom-nav__link--active {
+  color: var(--color-text);
+}
+
+.bottom-nav__link--active .icon {
+  stroke-width: 2.2;
 }

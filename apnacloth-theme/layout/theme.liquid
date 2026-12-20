@@ -16,9 +16,14 @@
   <body>
     {% sections 'header-group' %}
 
-    {{ content_for_layout }}
+    <main>
+      {{ content_for_layout }}
+    </main>
 
     {% sections 'footer-group' %}
+
+    {% # Mobile only %}
+    {% render 'bottom-nav' %}
 
     {% # Must stay last so it overrides all other CSS %}
     {{ 'responsive.css' | asset_url | stylesheet_tag: preload: true }}

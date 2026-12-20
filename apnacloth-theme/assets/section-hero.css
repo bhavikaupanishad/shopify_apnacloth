@@ -1,0 +1,51 @@
+/* Styles used only by sections/hero.liquid */
+
+/* Two halves in one rounded box */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 440px;
+  margin-top: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-12);
+}
+
+.hero__label {
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.hero__title {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.hero__text {
+  margin-block: var(--space-4) var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.hero__buttons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.hero__buttons .btn {
+  min-height: 52px;
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-md);
+}

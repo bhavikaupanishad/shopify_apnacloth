@@ -1,0 +1,28 @@
+{{ 'section-promo-banners.css' | asset_url | stylesheet_tag }}
+
+<div class="section">
+  <div class="promo-banners grid grid--2">
+    <div class="promo-banner">
+      <div class="promo-banner__content">
+        <h2 class="promo-banner__title">Men</h2>
+        <p class="promo-banner__text">T-shirts, shirts, jeans, kurtas</p>
+        <a class="btn btn--primary" href="#">Shop Men</a>
+      </div>
+      <div class="placeholder placeholder--dark">Men photo</div>
+    </div>
+    <div class="promo-banner">
+      <div class="promo-banner__content">
+        <h2 class="promo-banner__title">Women</h2>
+        <p class="promo-banner__text">Kurtas, tops, dresses, jeans</p>
+        <a class="btn btn--primary" href="#">Shop Women</a>
+      </div>
+      <div class="placeholder placeholder--dark">Women photo</div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Promo banners"
+}
+{% endschema %}

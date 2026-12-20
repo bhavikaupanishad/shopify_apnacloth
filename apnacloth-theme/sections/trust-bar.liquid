@@ -1,0 +1,28 @@
+{{ 'section-trust-bar.css' | asset_url | stylesheet_tag }}
+
+<div class="section trust-bar">
+  <ul class="trust-bar__list">
+    <li class="trust-bar__item">
+      <p class="trust-bar__title">Free delivery</p>
+      <p class="trust-bar__text">On orders above ₹[AMOUNT]</p>
+    </li>
+    <li class="trust-bar__item">
+      <p class="trust-bar__title">Cash on Delivery</p>
+      <p class="trust-bar__text">Pay when it arrives</p>
+    </li>
+    <li class="trust-bar__item">
+      <p class="trust-bar__title">7-day easy returns</p>
+      <p class="trust-bar__text">Free pickup from home</p>
+    </li>
+    <li class="trust-bar__item">
+      <p class="trust-bar__title">100% secure payment</p>
+      <p class="trust-bar__text">UPI, cards, wallets</p>
+    </li>
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Trust bar"
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{% doc %}
+  Bottom navigation, shown on mobile only. Static links for now.
+  The active item is darker: Home on the home page, Categories on collection pages.
+
+  @example
+  {% render 'bottom-nav' %}
+{% enddoc %}
+
+<nav class="bottom-nav" aria-label="Bottom menu">
+  <a
+    class="icon-link{% if request.page_type == 'index' %} bottom-nav__link--active{% endif %}"
+    href="{{ routes.root_url }}"
+  >
+    {% render 'icon-home' %}
+    Home
+  </a>
+  <a class="icon-link{% if request.page_type == 'collection' %} bottom-nav__link--active{% endif %}" href="#">
+    {% render 'icon-categories' %}
+    Categories
+  </a>
+  <a class="icon-link" href="#">
+    {% render 'icon-wishlist' %}
+    Wishlist
+  </a>
+  <a class="icon-link" href="#">
+    {% render 'icon-account' %}
+    Account
+  </a>
+</nav>

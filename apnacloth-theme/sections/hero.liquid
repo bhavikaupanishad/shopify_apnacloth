@@ -1,0 +1,20 @@
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+
+<div class="hero">
+  <div class="hero__content">
+    <p class="hero__label">NEW SEASON · UP TO [X]% OFF</p>
+    <h1 class="hero__title">Everyday clothes at honest prices</h1>
+    <p class="hero__text">T-shirts, shirts, jeans and kurtas for men and women.</p>
+    <div class="hero__buttons">
+      <a class="btn btn--primary" href="#">Shop Men</a>
+      <a class="btn btn--outline" href="#">Shop Women</a>
+    </div>
+  </div>
+  <div class="hero__image placeholder placeholder--dark">Hero photo</div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero"
+}
+{% endschema %}

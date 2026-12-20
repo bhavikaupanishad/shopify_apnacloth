@@ -8,6 +8,38 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {},
-  "order": []
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "category_tiles": {
+      "type": "category-tiles",
+      "settings": {}
+    },
+    "price_boxes": {
+      "type": "price-boxes",
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "bestsellers",
+      "settings": {}
+    },
+    "promo_banners": {
+      "type": "promo-banners",
+      "settings": {}
+    },
+    "trust_bar": {
+      "type": "trust-bar",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "category_tiles",
+    "price_boxes",
+    "bestsellers",
+    "promo_banners",
+    "trust_bar"
+  ]
 }

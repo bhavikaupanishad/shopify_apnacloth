@@ -1,0 +1,29 @@
+{% doc %}
+  Product card: image, rating, wishlist button, name and price.
+
+  @param {string} name - Product name
+  @param {string} [note] - Small line under the price, for example sizes
+  @param {boolean} [is_home_card] - Adds a border and an "Add to bag" button
+
+  @example
+  {% render 'product-card', name: 'Oversized Cotton T-shirt', note: 'Sizes: S M L XL', is_home_card: true %}
+{% enddoc %}
+
+<article class="product-card{% if is_home_card %} product-card--bordered{% endif %}">
+  <div class="product-card__image placeholder">Product photo</div>
+  {% render 'rating' %}
+  <button class="product-card__wishlist" type="button" aria-label="Add {{ name }} to wishlist">
+    {% render 'icon-wishlist' %}
+  </button>
+
+  <div class="product-card__info">
+    <h3 class="product-card__name"><a href="#">{{ name }}</a></h3>
+    {% render 'price' %}
+    {% if note %}
+      <p class="product-card__note">{{ note }}</p>
+    {% endif %}
+    {% if is_home_card %}
+      <button class="product-card__button btn btn--outline btn--block" type="button">Add to bag</button>
+    {% endif %}
+  </div>
+</article>

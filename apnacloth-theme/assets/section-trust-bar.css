@@ -1,0 +1,32 @@
+/* Styles used only by sections/trust-bar.liquid */
+
+.trust-bar {
+  padding-bottom: var(--space-12);
+}
+
+/* The 1px gap shows the grey background, which draws the lines between boxes */
+.trust-bar__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-border);
+}
+
+.trust-bar__item {
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+}
+
+.trust-bar__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.trust-bar__text {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

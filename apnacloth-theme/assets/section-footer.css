@@ -1,0 +1,47 @@
+/* Styles used only by sections/footer.liquid */
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+}
+
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+  padding-block: var(--space-12) var(--space-6);
+}
+
+.footer__logo {
+  font-size: var(--font-size-logo);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+}
+
+.footer__text {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.footer__title {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.footer__link {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-text-muted);
+}
+
+.footer__bottom {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.footer__bottom p {
+  padding-block: var(--space-4);
+}

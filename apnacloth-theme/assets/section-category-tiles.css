@@ -1,0 +1,17 @@
+/* Styles used only by sections/category-tiles.liquid */
+
+.category-tiles__list {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.category-tiles__image {
+  margin-bottom: var(--space-2);
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-normal);
+}

@@ -1,18 +1,47 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="footer full-width">
+  <div class="footer__columns container">
+    <div class="footer__brand">
+      <p class="footer__logo">apnaCloth</p>
+      <p class="footer__text">Everyday clothing for men and women.</p>
+      <p class="footer__text">WhatsApp: [NUMBER]<br>Email: [EMAIL]</p>
+    </div>
+    <div>
+      <h2 class="footer__title">Shop</h2>
+      <ul>
+        <li><a class="footer__link" href="#">Men</a></li>
+        <li><a class="footer__link" href="#">Women</a></li>
+        <li><a class="footer__link" href="#">New Arrivals</a></li>
+        <li><a class="footer__link" href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Help</h2>
+      <ul>
+        <li><a class="footer__link" href="#">Track order</a></li>
+        <li><a class="footer__link" href="#">Returns &amp; exchange</a></li>
+        <li><a class="footer__link" href="#">Size guide</a></li>
+        <li><a class="footer__link" href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Policies</h2>
+      <ul>
+        <li><a class="footer__link" href="#">Privacy policy</a></li>
+        <li><a class="footer__link" href="#">Terms of service</a></li>
+        <li><a class="footer__link" href="#">Shipping policy</a></li>
+        <li><a class="footer__link" href="#">Refund policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p class="container">© apnaCloth. All rights reserved.</p>
+  </div>
+</footer>
+
 {% schema %}
 {
-  "name": "t:general.footer",
-  "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:labels.menu"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_payment_icons",
-      "label": "t:labels.show_payment_icons",
-      "default": true
-    }
-  ]
+  "name": "t:general.footer"
 }
 {% endschema %}
