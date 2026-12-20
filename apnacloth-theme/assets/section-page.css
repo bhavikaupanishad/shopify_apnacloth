@@ -1,0 +1,46 @@
+/* Styles for text pages: sections/page.liquid and sections/contact.liquid */
+
+.text-page {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.text-page .heading {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.text-page > .btn {
+  margin-top: var(--space-4);
+}
+
+.contact-form {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.contact-form label {
+  width: 100%;
+  font-weight: var(--font-weight-semibold);
+}
+
+.contact-form .input {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  padding-block: var(--space-2);
+  font-weight: var(--font-weight-normal);
+}
+
+.contact-form__message {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+}
+
+.contact-form__message--error {
+  color: var(--color-danger);
+}

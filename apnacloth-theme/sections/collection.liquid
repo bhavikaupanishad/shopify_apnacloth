@@ -43,7 +43,7 @@
   {% endif %}
 
   <div class="collection__layout">
-    {% render 'filter-sidebar', collection: collection, clear_url: clear_url %}
+    {% render 'filter-sidebar', collection: collection, clear_url: clear_url, filter_count: filter_count %}
 
     <div>
       <h2 class="visually-hidden" id="products-heading" tabindex="-1">{{ 'collection.products' | t }}</h2>

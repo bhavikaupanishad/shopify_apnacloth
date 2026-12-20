@@ -1,8 +1,17 @@
 {
   "404": {
     "title": "404",
-    "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "help": "This link is old or has a spelling mistake. Use the search box, or see all clothes.",
+    "not_found": "Page not found",
+    "back_to_shopping": "See all clothes"
+  },
+  "account": {
+    "help": "Help",
+    "log_in": "Log in",
+    "log_out": "Log out",
+    "orders": "My orders and tracking",
+    "title": "Account",
+    "track_order": "Track order"
   },
   "blog": {
     "article_comments": "Comments",
@@ -19,6 +28,7 @@
     "checkout": "Checkout",
     "close": "Close",
     "continue_shopping": "Continue shopping",
+    "each": "{{ price }} each",
     "empty": "Your bag is empty.",
     "item_count": {
       "one": "{{ count }} item",
@@ -38,6 +48,26 @@
     "total": "Total",
     "update": "Update",
     "view_bag": "View bag"
+  },
+  "contact": {
+    "email": "Email",
+    "message": "Message",
+    "name": "Name",
+    "order_number": "Order number (if you have one)",
+    "send": "Send message",
+    "sent": "Your message is sent. We will reply by email.",
+    "text": "Ask us about an order, a size or a return.",
+    "title": "Contact us",
+    "whatsapp": "WhatsApp",
+    "whatsapp_button": "Chat on WhatsApp"
+  },
+  "footer": {
+    "about": "Everyday clothing for men and women.",
+    "all_clothes": "All clothes",
+    "copyright": "© {{ year }} apnaCloth. All rights reserved.",
+    "help": "Help",
+    "policies": "Policies",
+    "shop": "Shop"
   },
   "customers": {
     "login": {
@@ -140,10 +170,23 @@
     "view_all": "View all"
   },
   "search": {
-    "title": "Search",
-    "placeholder": "Search articles, pages, or products",
+    "browse": "See all clothes",
+    "label": "Search products",
+    "next": "Next page",
+    "no_results": "No products found for “{{ terms }}”",
+    "no_results_help": "Check the spelling or try a shorter word, for example “shirt”.",
+    "pages": "Search result pages",
+    "page_of": "Page {{ page }} of {{ pages }}",
+    "placeholder": "Search for t-shirts, jeans, kurtas and more",
+    "previous": "Previous page",
+    "results_for": "Results for “{{ terms }}”",
+    "see_all": "See all results for “{{ terms }}”",
+    "start": "Type what you want in the search box above.",
     "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "suggestion_count": {
+      "one": "{{ count }} suggestion",
+      "other": "{{ count }} suggestions"
+    },
+    "title": "Search"
   }
 }

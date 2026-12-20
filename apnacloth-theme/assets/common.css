@@ -94,7 +94,8 @@ img {
 
 button,
 input,
-select {
+select,
+textarea {
   color: inherit;
   font: inherit;
 }
@@ -190,6 +191,11 @@ a:hover {
   max-width: var(--container-width);
   margin-inline: auto;
   padding-inline: var(--page-margin);
+}
+
+/* Keeps the footer at the bottom on short pages */
+main {
+  flex: 1;
 }
 
 /* Space above each page section */
@@ -331,6 +337,7 @@ a:hover {
 
 /* Search bar: icon + input + button in one box */
 .search-bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -369,6 +376,53 @@ a:hover {
 .search-bar__input::placeholder {
   color: var(--color-text-muted);
   opacity: 1;
+}
+
+/* Suggestions under the search bar */
+.search-bar__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+a.suggestion:hover {
+  background-color: var(--color-surface);
+  text-decoration: none;
+}
+
+.suggestion__photo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 70px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.suggestion__name {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.suggestion--all {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
 }
 
 /* Icon with a small text label under it. Can be a link or a button. */
@@ -410,7 +464,7 @@ a:hover {
   border-radius: var(--radius-full);
   background-color: var(--color-danger);
   color: var(--color-white);
-  font-size: 0.625rem;
+  font-size: 0.6875rem; /* 11px */
   line-height: 18px;
   text-align: center;
 }
@@ -527,8 +581,8 @@ a:hover {
 
 /* Round version, used on the product page */
 .size-box--round .size-box__label {
-  min-width: 56px;
-  height: 56px;
+  min-width: 48px;
+  height: 48px;
   padding-inline: var(--space-3); /* longer names become a pill */
   border-radius: var(--radius-full);
   font-weight: var(--font-weight-semibold);
@@ -689,8 +743,12 @@ a:hover {
 }
 
 /* Text written in the Shopify editor, for example a product description */
-.rte > * + * {
+.rte * + :is(p, ul, ol, table) {
   margin-top: var(--space-3);
+}
+
+.rte * + :is(h2, h3, h4) {
+  margin-top: var(--space-6);
 }
 
 .rte ul,
@@ -705,6 +763,15 @@ a:hover {
 
 .rte a {
   text-decoration: underline;
+}
+
+/* Policy pages. Shopify makes their HTML, so the class names are Shopify's. */
+.shopify-policy__container {
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.shopify-policy__title {
+  margin-bottom: var(--space-5);
 }
 
 /* Grey box used until real photos are added */
@@ -777,6 +844,16 @@ a:hover {
 
 .price--large .price__current {
   font-size: var(--font-size-xl);
+}
+
+/* Short message with a button, for example "Page not found" */
+.page-message {
+  padding-block: 80px;
+  text-align: center;
+}
+
+.page-message .btn {
+  margin-top: var(--space-5);
 }
 
 /* Product card */

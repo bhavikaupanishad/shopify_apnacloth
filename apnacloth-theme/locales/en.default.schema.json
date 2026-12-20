@@ -13,6 +13,7 @@
     "collections_grid": "Collections grid",
     "colors": "Colors",
     "column": "Column",
+    "contact": "Contact",
     "content": "Content",
     "custom_section": "Custom section",
     "fonts": "Fonts",
@@ -27,6 +28,7 @@
     "product": "Product",
     "row": "Row",
     "search": "Search",
+    "search_suggestions": "Search suggestions",
     "secondary": "Secondary",
     "section": "Section",
     "settings": "Settings",
@@ -43,6 +45,8 @@
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "email": "Email",
+    "help_menu": "Help menu",
     "icon": "Icon",
     "input_corner_radius": "Input corner radius",
     "layout_direction": "Layout direction",
@@ -56,16 +60,19 @@
     "photo_1": "Photo 1",
     "photo_2": "Photo 2",
     "size_chart_page": "Size chart page",
+    "shop_menu": "Shop menu",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
     "text": "Text",
+    "whatsapp": "WhatsApp number",
     "women_photo": "Women photo"
   },
   "info": {
     "chips_menu": "Shows the menu links as round buttons under the title",
     "category_photo": "The icon shows until you add a photo",
     "menu": "Put links under a link to make a dropdown. A link named Sale is red",
-    "second_photo": "Optional. Two tall photos sit side by side"
+    "second_photo": "Optional. Two tall photos sit side by side",
+    "whatsapp": "With country code, for example +91 98765 43210"
   },
   "options": {
     "alignment": {

@@ -1,0 +1,24 @@
+/* Styles used only by sections/search.liquid */
+
+.search-page {
+  padding-block: var(--space-8) var(--space-12);
+  overflow-wrap: anywhere; /* a very long search word goes to the next line */
+}
+
+.search-page__text {
+  margin-block: var(--space-1) var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.search-page .grid {
+  row-gap: var(--space-8);
+}
+
+.search-page__pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}

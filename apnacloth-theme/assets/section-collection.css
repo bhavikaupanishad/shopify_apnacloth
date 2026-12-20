@@ -1,7 +1,7 @@
 /* Styles used only by sections/collection.liquid and its filter sidebar */
 
 .collection {
-  padding-block: var(--space-5) var(--space-12);
+  padding-block: var(--space-3) var(--space-12);
 }
 
 .collection__title {
@@ -30,7 +30,7 @@
   grid-template-columns: 248px minmax(0, 1fr);
   align-items: start;
   gap: var(--space-8);
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 /* Row above the products: applied filters and sorting */
@@ -40,9 +40,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
 }
 
 .collection__applied {
@@ -55,6 +53,11 @@
 .collection__applied-label {
   color: var(--color-text-muted);
   font-weight: var(--font-weight-semibold);
+}
+
+/* As many products in a row as fit: 4 on a laptop */
+.collection__grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
 }
 
 /* Lighter while new products are loading */
@@ -86,11 +89,15 @@
 
 /*
  * Filter sidebar. It is a <dialog>, so on mobile the browser can open it
- * as a full-screen pop-up. Here it is shown as a normal sidebar.
+ * as a full-screen pop-up. Here it is a normal sidebar that stays on
+ * screen while the products scroll.
  */
 .filters {
-  position: static;
+  position: sticky;
+  top: var(--space-4);
   display: block;
+  max-height: calc(100vh - var(--space-8));
+  overflow-y: auto;
   width: 100%;
   padding: 0;
   color: inherit;
@@ -102,6 +109,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 60px; /* same height with and without "Clear all" */
   padding: var(--space-2) var(--space-4);
 }
 

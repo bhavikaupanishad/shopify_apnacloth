@@ -1,0 +1,50 @@
+{{ 'section-page.css' | asset_url | stylesheet_tag }}
+
+{% assign whatsapp_digits = settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
+
+<div class="text-page">
+  <h1 class="heading">{{ page.title | escape }}</h1>
+  {% if page.content != blank %}
+    <div class="rte">{{ page.content }}</div>
+  {% else %}
+    <p>{{ 'contact.text' | t }}</p>
+  {% endif %}
+
+  {% if settings.whatsapp != blank %}
+    <a class="btn btn--outline" href="https://wa.me/{{ whatsapp_digits }}">{{ 'contact.whatsapp_button' | t }}</a>
+  {% endif %}
+
+  {% comment %} Shopify sends the message to the store email {% endcomment %}
+  {% form 'contact', class: 'contact-form' %}
+    {% if form.posted_successfully? %}
+      <p class="contact-form__message" role="status">{{ 'contact.sent' | t }}</p>
+    {% elsif form.errors %}
+      <div class="contact-form__message contact-form__message--error" role="alert">{{ form.errors | default_errors }}</div>
+    {% endif %}
+
+    <label>
+      {{ 'contact.name' | t }}
+      <input class="input" type="text" name="contact[name]" value="{{ form.name | default: customer.name | escape }}" autocomplete="name" required>
+    </label>
+    <label>
+      {{ 'contact.email' | t }}
+      <input class="input" type="email" name="contact[email]" value="{{ form.email | default: customer.email | escape }}" autocomplete="email" required>
+    </label>
+    <label>
+      {{ 'contact.order_number' | t }}
+      <input class="input" type="text" name="contact[order_number]">
+    </label>
+    <label>
+      {{ 'contact.message' | t }}
+      <textarea class="input" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
+    </label>
+    <button class="btn btn--primary" type="submit">{{ 'contact.send' | t }}</button>
+  {% endform %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.contact",
+  "settings": []
+}
+{% endschema %}

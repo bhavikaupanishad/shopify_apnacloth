@@ -1,7 +1,7 @@
 {% doc %}
   Account button and its menu, used in the header. On mobile the button is hidden
   and the same menu is opened by Account in the bottom navigation.
-  Opened and closed by assets/common.js. Static links for now.
+  Opened and closed by assets/common.js. Shopify shows the log in and orders pages.
 
   @example
   {% render 'account-menu' %}
@@ -16,31 +16,31 @@
     data-dropdown-toggle
   >
     {% render 'icon-account' %}
-    <span class="icon-link__label">Account</span>
+    <span class="icon-link__label">{{ 'account.title' | t }}</span>
   </button>
 
-  <nav class="dropdown__panel" id="account-menu" aria-label="Account" hidden>
-    <a class="dropdown__item" href="#">
+  <nav class="dropdown__panel" id="account-menu" aria-label="{{ 'account.title' | t }}" hidden>
+    {% unless customer %}
+      <a class="dropdown__item" href="{{ routes.account_login_url }}">
+        {% render 'icon-login' %}
+        {{ 'account.log_in' | t }}
+      </a>
+      <hr class="dropdown__divider">
+    {% endunless %}
+    <a class="dropdown__item" href="{{ routes.account_url }}">
       {% render 'icon-orders' %}
-      My orders
+      {{ 'account.orders' | t }}
     </a>
-    <a class="dropdown__item" href="#">
-      {% render 'icon-wishlist' %}
-      Wishlist
-    </a>
-    <hr class="dropdown__divider">
-    <a class="dropdown__item" href="#">
-      {% render 'icon-truck' %}
-      Track order
-    </a>
-    <a class="dropdown__item" href="#">
+    <a class="dropdown__item" href="{{ pages.contact.url }}">
       {% render 'icon-help' %}
-      Help
+      {{ 'account.help' | t }}
     </a>
-    <hr class="dropdown__divider">
-    <a class="dropdown__item" href="#">
-      {% render 'icon-login' %}
-      Log in
-    </a>
+    {% if customer %}
+      <hr class="dropdown__divider">
+      <a class="dropdown__item" href="{{ routes.account_logout_url }}">
+        {% render 'icon-login' %}
+        {{ 'account.log_out' | t }}
+      </a>
+    {% endif %}
   </nav>
 </div>

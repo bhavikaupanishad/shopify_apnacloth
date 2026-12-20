@@ -1,3 +1,45 @@
+{{ 'section-search.css' | asset_url | stylesheet_tag }}
+
+{% assign terms = search.terms | escape %}
+
+<div class="search-page">
+  {% if search.performed == false or terms == blank %}
+    <h1 class="heading">{{ 'search.title' | t }}</h1>
+    <p class="search-page__text">{{ 'search.start' | t }}</p>
+
+  {% elsif search.results_count == 0 %}
+    <h1 class="heading">{{ 'search.no_results' | t: terms: terms }}</h1>
+    <p class="search-page__text">{{ 'search.no_results_help' | t }}</p>
+    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'search.browse' | t }}</a>
+
+  {% else %}
+    <h1 class="heading">{{ 'search.results_for' | t: terms: terms }}</h1>
+    <p class="search-page__text">{{ 'collection.product_count' | t: count: search.results_count }}</p>
+
+    {% paginate search.results by 12 %}
+      <div class="grid grid--4">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="search-page__pages" aria-label="{{ 'search.pages' | t }}">
+          {% if paginate.previous %}
+            <a class="btn btn--outline" href="{{ paginate.previous.url }}">{{ 'search.previous' | t }}</a>
+          {% endif %}
+          <p>{{ 'search.page_of' | t: page: paginate.current_page, pages: paginate.pages }}</p>
+          {% if paginate.next %}
+            <a class="btn btn--outline" href="{{ paginate.next.url }}">{{ 'search.next' | t }}</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</div>
+
 {% schema %}
 {
   "name": "t:general.search",

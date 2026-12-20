@@ -5,9 +5,10 @@
 
   @param {collection} collection - The collection to filter
   @param {string} clear_url - Page address without any filters
+  @param {number} filter_count - How many filters are chosen
 
   @example
-  {% render 'filter-sidebar', collection: collection, clear_url: clear_url %}
+  {% render 'filter-sidebar', collection: collection, clear_url: clear_url, filter_count: filter_count %}
 {% enddoc %}
 
 {% liquid
@@ -21,7 +22,9 @@
         {% render 'icon-close' %}
       </button>
       <h2 class="filters__title">{{ 'collection.filters' | t }}</h2>
-      <a class="filters__clear" href="{{ clear_url }}" data-filter-link>{{ 'collection.clear_all' | t }}</a>
+      {% if filter_count > 0 %}
+        <a class="filters__clear" href="{{ clear_url }}" data-filter-link>{{ 'collection.clear_all' | t }}</a>
+      {% endif %}
     </div>
 
     {% for filter in collection.filters %}

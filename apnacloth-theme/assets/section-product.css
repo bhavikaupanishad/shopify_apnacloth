@@ -1,7 +1,8 @@
 /* Styles used only by sections/product.liquid */
 
+/* Spaces here are small, so "Add to bag" is on screen without scrolling on a laptop */
 .product {
-  padding-block: var(--space-5) var(--space-12);
+  padding-block: var(--space-3) var(--space-12);
 }
 
 /* Photos on the left, details on the right */
@@ -10,7 +11,7 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--space-12);
-  margin-top: var(--space-5);
+  margin-top: var(--space-3);
 }
 
 .product__gallery {
@@ -35,7 +36,7 @@
 .product__info {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* stops wide content stretching the column */
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .product__title {
@@ -53,7 +54,7 @@
 }
 
 .product__price {
-  padding-top: var(--space-5);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--color-border);
 }
 
@@ -74,10 +75,10 @@
 }
 
 .product__label-row {
-  min-height: var(--tap-target);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: var(--space-2);
 }
 
 .product__size-chart {
@@ -90,7 +91,7 @@
 
 /* Space between the options, for example Size and Colour */
 .product__option + .product__option {
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .product__options {
@@ -100,7 +101,7 @@
 }
 
 .product__note {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
@@ -154,7 +155,7 @@
 }
 
 .product__buttons .btn {
-  min-height: 52px;
+  min-height: 48px;
 }
 
 /* Delivery options */

@@ -21,5 +21,21 @@
         "label": "t:general.primary"
       },
     ]
+  },
+  {
+    "name": "t:general.contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp",
+        "label": "t:labels.whatsapp",
+        "info": "t:info.whatsapp"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "t:labels.email"
+      }
+    ]
   }
 ]

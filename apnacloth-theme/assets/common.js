@@ -48,9 +48,9 @@ document.addEventListener('keydown', (event) => {
 });
 
 // Smooth scrolling with the mouse wheel (Locomotive Scroll).
-// An open pop-up keeps normal scrolling, so the page behind it stays still.
+// Pop-ups and the filter sidebar keep normal scrolling, so they can scroll on their own.
 if (window.LocomotiveScroll) {
   new LocomotiveScroll({
-    lenisOptions: { prevent: (element) => element.matches('dialog[open]') },
+    lenisOptions: { prevent: (element) => element.matches('dialog') },
   });
 }

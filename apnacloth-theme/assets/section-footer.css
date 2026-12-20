@@ -24,6 +24,11 @@
   color: var(--color-text-muted);
 }
 
+/* WhatsApp and email links */
+.footer__contact {
+  text-decoration: underline;
+}
+
 .footer__title {
   margin-bottom: var(--space-1);
   font-size: var(--font-size-base);

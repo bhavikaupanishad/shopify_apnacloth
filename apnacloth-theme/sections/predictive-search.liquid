@@ -1,0 +1,42 @@
+{% comment %} Suggestions under the search box. Loaded by assets/search.js while the customer types. {% endcomment %}
+{% liquid
+  assign products = predictive_search.resources.products
+  assign terms = predictive_search.terms | escape
+  assign encoded_terms = predictive_search.terms | url_encode
+  assign results_url = routes.search_url | append: '?type=product&options%5Bprefix%5D=last&q=' | append: encoded_terms
+%}
+
+<div data-suggestions data-status="{{ 'search.suggestion_count' | t: count: products.size }}">
+  {% if products.size > 0 %}
+    <ul>
+      {% for product in products %}
+        <li>
+          <a class="suggestion" href="{{ product.url }}">
+            {% if product.featured_image %}
+              {{
+                product.featured_image
+                | image_url: width: 168
+                | image_tag: class: 'suggestion__photo', alt: '', widths: '56,112,168', sizes: '56px'
+              }}
+            {% else %}
+              <span class="suggestion__photo placeholder"></span>
+            {% endif %}
+            <span>
+              <span class="suggestion__name">{{ product.title | escape }}</span>
+              {{ product.price | money_without_trailing_zeros }}
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <a class="suggestion suggestion--all" href="{{ results_url }}">{{ 'search.see_all' | t: terms: terms }}</a>
+  {% else %}
+    <p class="suggestion">{{ 'search.no_results' | t: terms: terms }}</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.search_suggestions"
+}
+{% endschema %}

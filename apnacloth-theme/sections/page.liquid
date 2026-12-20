@@ -1,3 +1,10 @@
+{{ 'section-page.css' | asset_url | stylesheet_tag }}
+
+<div class="text-page">
+  <h1 class="heading">{{ page.title | escape }}</h1>
+  <div class="rte">{{ page.content }}</div>
+</div>
+
 {% schema %}
 {
   "name": "t:general.page",

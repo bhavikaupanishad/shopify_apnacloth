@@ -1,47 +1,92 @@
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
 
+{% liquid
+  assign all_url = routes.all_products_collection_url
+  assign year = 'now' | date: '%Y'
+  assign whatsapp_digits = settings.whatsapp | remove: '+' | remove: ' ' | remove: '-'
+%}
+
 <footer class="footer full-width">
   <div class="footer__columns container">
     <div class="footer__brand">
       <p class="footer__logo">apnaCloth</p>
-      <p class="footer__text">Everyday clothing for men and women.</p>
-      <p class="footer__text">WhatsApp: [NUMBER]<br>Email: [EMAIL]</p>
+      <p class="footer__text">{{ 'footer.about' | t }}</p>
+      {% comment %} Number and email: Theme settings > Contact {% endcomment %}
+      <p class="footer__text">
+        {{ 'contact.whatsapp' | t }}:
+        {% if settings.whatsapp != blank %}
+          <a class="footer__contact" href="https://wa.me/{{ whatsapp_digits }}">{{ settings.whatsapp | escape }}</a>
+        {% else %}
+          [NUMBER]
+        {% endif %}
+        <br>
+        {{ 'contact.email' | t }}:
+        {% if settings.email != blank %}
+          <a class="footer__contact" href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>
+        {% else %}
+          [EMAIL]
+        {% endif %}
+      </p>
     </div>
+
     <div>
-      <h2 class="footer__title">Shop</h2>
+      <h2 class="footer__title">{{ 'footer.shop' | t }}</h2>
       <ul>
-        <li><a class="footer__link" href="{{ routes.all_products_collection_url }}">Men</a></li>
-        <li><a class="footer__link" href="{{ routes.all_products_collection_url }}">Women</a></li>
-        <li><a class="footer__link" href="{{ routes.all_products_collection_url }}">New Arrivals</a></li>
-        <li><a class="footer__link" href="{{ routes.all_products_collection_url }}">Sale</a></li>
+        {% for link in section.settings.shop_menu.links %}
+          <li><a class="footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {% else %}
+          {% comment %} Used until a menu is picked in the theme editor {% endcomment %}
+          <li><a class="footer__link" href="{{ all_url }}">{{ 'footer.all_clothes' | t }}</a></li>
+          <li><a class="footer__link" href="{{ all_url }}?sort_by=created-descending">{{ 'menu.new_arrivals' | t }}</a></li>
+          <li><a class="footer__link" href="{{ all_url }}?sort_by=best-selling">{{ 'menu.bestsellers' | t }}</a></li>
+          <li><a class="footer__link" href="{{ all_url }}?filter.v.price.lte=999">{{ 'menu.under_price' | t: price: '₹999' }}</a></li>
+        {% endfor %}
       </ul>
     </div>
+
     <div>
-      <h2 class="footer__title">Help</h2>
+      <h2 class="footer__title">{{ 'footer.help' | t }}</h2>
       <ul>
-        <li><a class="footer__link" href="#">Track order</a></li>
-        <li><a class="footer__link" href="#">Returns &amp; exchange</a></li>
-        <li><a class="footer__link" href="#">Size guide</a></li>
-        <li><a class="footer__link" href="#">FAQs</a></li>
+        {% for link in section.settings.help_menu.links %}
+          <li><a class="footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {% else %}
+          <li><a class="footer__link" href="{{ routes.account_url }}">{{ 'account.track_order' | t }}</a></li>
+          <li><a class="footer__link" href="{{ pages.contact.url }}">{{ 'contact.title' | t }}</a></li>
+        {% endfor %}
       </ul>
     </div>
-    <div>
-      <h2 class="footer__title">Policies</h2>
-      <ul>
-        <li><a class="footer__link" href="#">Privacy policy</a></li>
-        <li><a class="footer__link" href="#">Terms of service</a></li>
-        <li><a class="footer__link" href="#">Shipping policy</a></li>
-        <li><a class="footer__link" href="#">Refund policy</a></li>
-      </ul>
-    </div>
+
+    {% comment %} Every policy written in Settings > Policies shows here by itself {% endcomment %}
+    {% if shop.policies.size > 0 %}
+      <div>
+        <h2 class="footer__title">{{ 'footer.policies' | t }}</h2>
+        <ul>
+          {% for policy in shop.policies %}
+            <li><a class="footer__link" href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </div>
   <div class="footer__bottom">
-    <p class="container">© apnaCloth. All rights reserved.</p>
+    <p class="container">{{ 'footer.copyright' | t: year: year }}</p>
   </div>
 </footer>
 
 {% schema %}
 {
-  "name": "t:general.footer"
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "t:labels.shop_menu"
+    },
+    {
+      "type": "link_list",
+      "id": "help_menu",
+      "label": "t:labels.help_menu"
+    }
+  ]
 }
 {% endschema %}

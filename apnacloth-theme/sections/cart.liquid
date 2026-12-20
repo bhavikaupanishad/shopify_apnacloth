@@ -47,7 +47,12 @@
                   <p class="cart-item__option">{{ option.name | escape }}: {{ option.value | escape }}</p>
                 {% endfor %}
               {% endunless %}
-              {% render 'price', price: item.final_price, compare_at_price: item.variant.compare_at_price %}
+              {% if item.variant.compare_at_price > item.final_price %}
+                {% render 'price', price: item.final_price, compare_at_price: item.variant.compare_at_price %}
+              {% elsif item.quantity > 1 %}
+                {% assign item_price = item.final_price | money_without_trailing_zeros %}
+                <p class="cart-item__option">{{ 'cart.each' | t: price: item_price }}</p>
+              {% endif %}
               {% for discount in item.line_level_discount_allocations %}
                 <p class="cart-item__discount">{{ discount.discount_application.title | escape }}</p>
               {% endfor %}
