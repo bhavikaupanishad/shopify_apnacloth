@@ -1,45 +1,73 @@
 {% doc %}
   "Sort by" button and its menu. On mobile the button is hidden and the
   same menu is opened by the Sort button in the bottom bar.
-  Opened and closed by assets/common.js. Does not sort yet.
+  Opened and closed by assets/common.js. Sorting is done in assets/section-collection.js.
+
+  @param {string} sort_by - The sort order in use, for example "price-ascending"
+  @param {string} default_sort_by - The order chosen for this collection in Shopify admin
 
   @example
-  {% render 'sort-menu' %}
+  {% render 'sort-menu', sort_by: sort_by, default_sort_by: collection.default_sort_by %}
 {% enddoc %}
 
-<div class="dropdown">
-  <button class="dropdown__button" type="button" aria-expanded="false" aria-controls="sort-menu" data-dropdown-toggle>
-    <span>Sort by: <span data-sort-label>Popular</span></span>
+{% liquid
+  assign sort_values = 'best-selling,created-descending,price-ascending,price-descending' | split: ','
+
+  # Collections with another order in Shopify admin also get "Featured"
+  unless sort_values contains default_sort_by
+    assign sort_values = default_sort_by | split: ',' | concat: sort_values
+  endunless
+%}
+
+<div class="dropdown" data-update="sort">
+  <button
+    class="dropdown__button"
+    id="sort-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="sort-menu"
+    data-dropdown-toggle
+  >
+    <span>
+      {{ 'collection.sort_by' | t }}
+      {% case sort_by %}
+        {% when 'best-selling' %}
+          {{ 'collection.sort_popular' | t }}
+        {% when 'created-descending' %}
+          {{ 'collection.sort_newest' | t }}
+        {% when 'price-ascending' %}
+          {{ 'collection.sort_price_low' | t }}
+        {% when 'price-descending' %}
+          {{ 'collection.sort_price_high' | t }}
+        {% else %}
+          {{ 'collection.sort_featured' | t }}
+      {% endcase %}
+    </span>
     {% render 'icon-chevron' %}
   </button>
 
-  <div class="dropdown__panel" id="sort-menu" role="group" aria-label="Sort by" hidden>
-    <button class="dropdown__item" type="button" aria-current="true">
-      {% render 'icon-star' %}
-      <span class="dropdown__text">Popular</span>
-      <span class="dropdown__check">{% render 'icon-check' %}</span>
-    </button>
-    <button class="dropdown__item" type="button">
-      {% render 'icon-clock' %}
-      <span class="dropdown__text">Newest</span>
-      <span class="dropdown__check">{% render 'icon-check' %}</span>
-    </button>
-    <hr class="dropdown__divider">
-    <button class="dropdown__item" type="button">
-      {% render 'icon-arrow-up' %}
-      <span class="dropdown__text">Price: low to high</span>
-      <span class="dropdown__check">{% render 'icon-check' %}</span>
-    </button>
-    <button class="dropdown__item" type="button">
-      {% render 'icon-arrow-down' %}
-      <span class="dropdown__text">Price: high to low</span>
-      <span class="dropdown__check">{% render 'icon-check' %}</span>
-    </button>
-    <hr class="dropdown__divider">
-    <button class="dropdown__item" type="button">
-      {% render 'icon-tag' %}
-      <span class="dropdown__text">Biggest discount</span>
-      <span class="dropdown__check">{% render 'icon-check' %}</span>
-    </button>
+  <div class="dropdown__panel" id="sort-menu" role="group" aria-label="{{ 'collection.sort_by' | t }}" hidden>
+    {% for value in sort_values %}
+      <button class="dropdown__item" type="button" data-sort="{{ value }}"{% if value == sort_by %} aria-current="true"{% endif %}>
+        {% case value %}
+          {% when 'best-selling' %}
+            {% render 'icon-star' %}
+            <span>{{ 'collection.sort_popular' | t }}</span>
+          {% when 'created-descending' %}
+            {% render 'icon-clock' %}
+            <span>{{ 'collection.sort_newest' | t }}</span>
+          {% when 'price-ascending' %}
+            {% render 'icon-arrow-up' %}
+            <span>{{ 'collection.sort_price_low' | t }}</span>
+          {% when 'price-descending' %}
+            {% render 'icon-arrow-down' %}
+            <span>{{ 'collection.sort_price_high' | t }}</span>
+          {% else %}
+            {% render 'icon-tag' %}
+            <span>{{ 'collection.sort_featured' | t }}</span>
+        {% endcase %}
+        <span class="dropdown__check">{% render 'icon-check' %}</span>
+      </button>
+    {% endfor %}
   </div>
 </div>

@@ -38,6 +38,7 @@
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "chips_menu": "Quick links menu",
     "collection": "Collection",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
@@ -61,6 +62,7 @@
     "women_photo": "Women photo"
   },
   "info": {
+    "chips_menu": "Shows the menu links as round buttons under the title",
     "category_photo": "The icon shows until you add a photo",
     "second_photo": "Optional. Two tall photos sit side by side"
   },

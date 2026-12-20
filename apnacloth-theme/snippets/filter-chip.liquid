@@ -1,0 +1,18 @@
+{% doc %}
+  A filter that is in use. Clicking it removes the filter.
+
+  @param {string} label - Filter name, for example "In stock"
+  @param {string} url - Page address without this filter
+
+  @example
+  {% render 'filter-chip', label: value.label, url: value.url_to_remove %}
+{% enddoc %}
+
+<a
+  class="chip chip--filled"
+  href="{{ url }}"
+  aria-label="{{ 'collection.remove_filter' | t: name: label | escape }}"
+  data-filter-link
+>
+  {{ label | escape }} <span aria-hidden="true">✕</span>
+</a>

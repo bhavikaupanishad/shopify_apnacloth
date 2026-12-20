@@ -1,135 +1,119 @@
 {% doc %}
   Filters for the category page: a sidebar on desktop, a full-screen pop-up on mobile.
-  Static: boxes can be ticked, but they do not filter products yet.
+  The list of filters comes from Shopify (Search & Discovery app).
+  assets/section-collection.js applies a choice as soon as it changes.
+
+  @param {collection} collection - The collection to filter
+  @param {string} clear_url - Page address without any filters
 
   @example
-  {% render 'filter-sidebar' %}
+  {% render 'filter-sidebar', collection: collection, clear_url: clear_url %}
 {% enddoc %}
 
-<dialog class="filters" id="filters" aria-label="Filters">
-  <div class="filters__header">
-    <button class="filters__close" type="button" aria-label="Close filters" data-filters-close>
-      {% render 'icon-close' %}
-    </button>
-    <h2 class="filters__title">Filters</h2>
-    <button class="filters__clear" type="button">Clear all</button>
-  </div>
+{% liquid
+  assign dot_colours = 'black,white,navy,grey,olive,maroon' | split: ','
+%}
 
-  <div class="filters__group" role="group" aria-label="Size">
-    <h3 class="filters__group-title">Size</h3>
-    <div class="filters__sizes">
-      <label class="size-box">
-        <input class="visually-hidden" type="checkbox">
-        <span class="size-box__label">S</span>
-      </label>
-      <label class="size-box">
-        <input class="visually-hidden" type="checkbox" checked>
-        <span class="size-box__label">M</span>
-      </label>
-      <label class="size-box">
-        <input class="visually-hidden" type="checkbox" checked>
-        <span class="size-box__label">L</span>
-      </label>
-      <label class="size-box">
-        <input class="visually-hidden" type="checkbox">
-        <span class="size-box__label">XL</span>
-      </label>
-      <label class="size-box">
-        <input class="visually-hidden" type="checkbox">
-        <span class="size-box__label">XXL</span>
-      </label>
-      <label class="size-box">
-        <input class="visually-hidden" type="checkbox">
-        <span class="size-box__label">3XL</span>
-      </label>
+<dialog class="filters" id="filters" aria-label="{{ 'collection.filters' | t }}">
+  <form action="{{ collection.url }}" data-filters-form>
+    <div class="filters__header" data-update="filters-header">
+      <button class="filters__close" type="button" aria-label="{{ 'collection.close_filters' | t }}" data-filters-close>
+        {% render 'icon-close' %}
+      </button>
+      <h2 class="filters__title">{{ 'collection.filters' | t }}</h2>
+      <a class="filters__clear" href="{{ clear_url }}" data-filter-link>{{ 'collection.clear_all' | t }}</a>
     </div>
-  </div>
 
-  <div class="filters__group" role="group" aria-label="Price">
-    <h3 class="filters__group-title">Price</h3>
-    <label class="checkbox">
-      <input type="checkbox">
-      Under ₹499
-    </label>
-    <label class="checkbox">
-      <input type="checkbox" checked>
-      ₹500 – ₹799
-    </label>
-    <label class="checkbox">
-      <input type="checkbox">
-      ₹800 – ₹999
-    </label>
-    <label class="checkbox">
-      <input type="checkbox">
-      Above ₹1,000
-    </label>
-  </div>
+    {% for filter in collection.filters %}
+      {% assign filter_name = filter.label | downcase %}
+      <div class="filters__group" role="group" aria-label="{{ filter.label | escape }}" data-update="{{ filter.param_name }}">
+        <h3 class="filters__group-title">{{ filter.label | escape }}</h3>
 
-  <div class="filters__group" role="group" aria-label="Colour">
-    <h3 class="filters__group-title">Colour</h3>
-    <div class="filters__colours">
-      <label class="checkbox">
-        <input type="checkbox" checked>
-        <span class="swatch swatch--black"></span>
-        Black
-      </label>
-      <label class="checkbox">
-        <input type="checkbox">
-        <span class="swatch swatch--white"></span>
-        White
-      </label>
-      <label class="checkbox">
-        <input type="checkbox">
-        <span class="swatch swatch--navy"></span>
-        Navy
-      </label>
-      <label class="checkbox">
-        <input type="checkbox">
-        <span class="swatch swatch--grey"></span>
-        Grey
-      </label>
-      <label class="checkbox">
-        <input type="checkbox">
-        <span class="swatch swatch--olive"></span>
-        Olive
-      </label>
-      <label class="checkbox">
-        <input type="checkbox">
-        <span class="swatch swatch--maroon"></span>
-        Maroon
-      </label>
+        {% if filter.type == 'price_range' %}
+          <div class="filters__price">
+            <label>
+              {{ 'collection.price_from' | t }} ({{ cart.currency.symbol }})
+              <input
+                class="input"
+                id="price-from"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                name="{{ filter.min_value.param_name }}"
+                placeholder="0"
+                {% if filter.min_value.value != null %}
+                  value="{{ filter.min_value.value | divided_by: 100 }}"
+                {% endif %}
+              >
+            </label>
+            <label>
+              {{ 'collection.price_to' | t }} ({{ cart.currency.symbol }})
+              <input
+                class="input"
+                id="price-to"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                name="{{ filter.max_value.param_name }}"
+                placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}"
+                {% if filter.max_value.value != null %}
+                  value="{{ filter.max_value.value | divided_by: 100 }}"
+                {% endif %}
+              >
+            </label>
+          </div>
+
+        {% elsif filter_name == 'size' %}
+          <div class="filters__sizes">
+            {% for value in filter.values %}
+              <label class="size-box{% if value.count == 0 %} size-box--sold-out{% endif %}">
+                <input
+                  class="visually-hidden"
+                  id="filter-{{ filter.param_name }}-{{ forloop.index }}"
+                  type="checkbox"
+                  name="{{ value.param_name }}"
+                  value="{{ value.value | escape }}"
+                  {% if value.active %}
+                    checked
+                  {% elsif value.count == 0 %}
+                    disabled
+                  {% endif %}
+                >
+                <span class="size-box__label">{{ value.label | escape }}</span>
+              </label>
+            {% endfor %}
+          </div>
+
+        {% else %}
+          {% for value in filter.values %}
+            {% assign value_handle = value.label | handleize %}
+            <label class="checkbox">
+              <input
+                id="filter-{{ filter.param_name }}-{{ forloop.index }}"
+                type="checkbox"
+                name="{{ value.param_name }}"
+                value="{{ value.value | escape }}"
+                {% if value.active %}
+                  checked
+                {% elsif value.count == 0 %}
+                  disabled
+                {% endif %}
+              >
+              {% if dot_colours contains value_handle %}
+                <span class="swatch swatch--{{ value_handle }}"></span>
+              {% endif %}
+              {{ value.label | escape }}
+              <span class="filters__count">({{ value.count }})</span>
+            </label>
+          {% endfor %}
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="filters__footer">
+      <button class="btn btn--primary btn--block" type="button" data-filters-close data-update="show-products">
+        {{ 'collection.show_products' | t: count: collection.products_count }}
+      </button>
     </div>
-  </div>
-
-  <div class="filters__group" role="group" aria-label="Fit">
-    <h3 class="filters__group-title">Fit</h3>
-    <label class="checkbox">
-      <input type="checkbox">
-      Regular
-    </label>
-    <label class="checkbox">
-      <input type="checkbox">
-      Oversized
-    </label>
-    <label class="checkbox">
-      <input type="checkbox">
-      Slim
-    </label>
-  </div>
-
-  <div class="filters__group" role="group" aria-label="Discount">
-    <h3 class="filters__group-title">Discount</h3>
-    <label class="checkbox">
-      <input type="checkbox">
-      20% and above
-    </label>
-    <label class="checkbox">
-      <input type="checkbox">
-      40% and above
-    </label>
-  </div>
-
-  <div class="filters__footer">
-    <button class="btn btn--primary btn--block" type="button" data-filters-close>Show products</button>
-  </div>
+  </form>
 </dialog>

@@ -1,58 +1,110 @@
 {{ 'section-collection.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'section-collection.js' | asset_url }}" type="module"></script>
 
-<div class="collection">
-  {% render 'breadcrumb', parent_title: 'Men', parent_url: routes.all_products_collection_url, current: 'T-shirts' %}
+{% liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+
+  assign clear_url = collection.url
+  if collection.sort_by != blank
+    assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+  endif
+
+  assign filter_count = 0
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign filter_count = filter_count | plus: 1
+      endif
+    else
+      assign filter_count = filter_count | plus: filter.active_values.size
+    endif
+  endfor
+%}
+
+{% comment %} Parts with data-update are swapped by section-collection.js after a filter or sort choice {% endcomment %}
+<div class="collection" data-collection data-section-id="{{ section.id }}">
+  {% render 'breadcrumb', current: collection.title %}
 
   <h1 class="collection__title heading">
-    Men's T-shirts <span class="collection__count">([N] products)</span>
+    {{ collection.title | escape }}
+    <span class="collection__count" data-update="count" aria-live="polite">
+      ({{ 'collection.product_count' | t: count: collection.products_count }})
+    </span>
   </h1>
 
-  {% comment %} Quick filter chips {% endcomment %}
-  <nav class="collection__chips" aria-label="T-shirt types">
-    <a class="chip chip--active" href="#" aria-current="true">All</a>
-    <a class="chip" href="#">Oversized</a>
-    <a class="chip" href="#">Polo</a>
-    <a class="chip" href="#">Printed</a>
-    <a class="chip" href="#">Plain</a>
-    <a class="chip" href="#">Full sleeve</a>
-  </nav>
+  {% if section.settings.chips_menu.links.size > 0 %}
+    <nav class="collection__chips" aria-label="{{ 'collection.quick_links' | t }}">
+      {% for link in section.settings.chips_menu.links %}
+        <a class="chip{% if link.current %} chip--active{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+          {{- link.title | escape -}}
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
 
   <div class="collection__layout">
-    {% render 'filter-sidebar' %}
+    {% render 'filter-sidebar', collection: collection, clear_url: clear_url %}
 
     <div>
-      <h2 class="visually-hidden">Products</h2>
+      <h2 class="visually-hidden" id="products-heading" tabindex="-1">{{ 'collection.products' | t }}</h2>
 
       <div class="collection__toolbar">
-        <div class="collection__applied">
-          <span class="collection__applied-label">Applied:</span>
-          <button class="chip chip--filled" type="button" aria-label="Remove filter: Size M">
-            Size M <span aria-hidden="true">✕</span>
-          </button>
-          <button class="chip chip--filled" type="button" aria-label="Remove filter: Size L">
-            Size L <span aria-hidden="true">✕</span>
-          </button>
-          <button class="chip chip--filled" type="button" aria-label="Remove filter: ₹500 – ₹799">
-            ₹500 – ₹799 <span aria-hidden="true">✕</span>
-          </button>
-          <button class="chip chip--filled" type="button" aria-label="Remove filter: Black">
-            Black <span aria-hidden="true">✕</span>
-          </button>
+        <div class="collection__applied" data-update="applied">
+          {% if filter_count > 0 %}
+            <span class="collection__applied-label">{{ 'collection.applied' | t }}</span>
+            {% for filter in collection.filters %}
+              {% if filter.type == 'price_range' %}
+                {% if filter.min_value.value != null or filter.max_value.value != null %}
+                  {% liquid
+                    assign price_from = filter.min_value.value | money_without_trailing_zeros
+                    assign price_to = filter.max_value.value | money_without_trailing_zeros
+                    if filter.max_value.value == null
+                      assign price_label = 'collection.price_above' | t: price: price_from
+                    elsif filter.min_value.value == null
+                      assign price_label = 'collection.price_below' | t: price: price_to
+                    else
+                      assign price_label = price_from | append: ' – ' | append: price_to
+                    endif
+                  %}
+                  {% render 'filter-chip', label: price_label, url: filter.url_to_remove %}
+                {% endif %}
+              {% else %}
+                {% for value in filter.active_values %}
+                  {% render 'filter-chip', label: value.label, url: value.url_to_remove %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
         </div>
-        {% render 'sort-menu' %}
+        {% render 'sort-menu', sort_by: sort_by, default_sort_by: collection.default_sort_by %}
       </div>
 
-      <div class="grid grid--3">
-        {% for product in collection.products limit: 6 %}
-          {% render 'product-card', product: product %}
-        {% endfor %}
-      </div>
+      {% paginate collection.products by 12 %}
+        <div class="grid grid--3 collection__grid" data-update="products">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% else %}
+            <div class="collection__empty">
+              {% if filter_count > 0 %}
+                <p>{{ 'collection.no_results' | t }}</p>
+                <a class="btn btn--outline" href="{{ clear_url }}" data-filter-link>{{ 'collection.clear_all' | t }}</a>
+              {% else %}
+                <p>{{ 'collection.empty' | t }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
 
-      <div class="collection__more">
-        <p>Showing 6 of [N] products</p>
-        <button class="btn btn--outline" type="button">Load more</button>
-      </div>
+        <div class="collection__more" data-update="more">
+          {% if collection.products.size > 0 %}
+            {% assign shown = paginate.current_offset | plus: collection.products.size %}
+            <p>{{ 'collection.showing' | t: shown: shown, total: paginate.items }}</p>
+          {% endif %}
+          {% if paginate.next %}
+            <a class="btn btn--outline" href="{{ paginate.next.url }}" data-load-more>{{ 'collection.load_more' | t }}</a>
+          {% endif %}
+        </div>
+      {% endpaginate %}
     </div>
   </div>
 
@@ -60,17 +112,28 @@
   <div class="filter-bar">
     <button class="filter-bar__button" type="button" aria-expanded="false" aria-controls="sort-menu" data-dropdown-toggle>
       {% render 'icon-sort' %}
-      Sort
+      {{ 'collection.sort' | t }}
     </button>
     <button class="filter-bar__button" type="button" aria-haspopup="dialog" data-filters-open>
       {% render 'icon-filter' %}
-      Filter (3)
+      <span data-update="filter-count">
+        {{- 'collection.filter' | t }}
+        {% if filter_count > 0 %}({{ filter_count }}){% endif -%}
+      </span>
     </button>
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "t:general.collection"
+  "name": "t:general.collection",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "chips_menu",
+      "label": "t:labels.chips_menu",
+      "info": "t:info.chips_menu"
+    }
+  ]
 }
 {% endschema %}

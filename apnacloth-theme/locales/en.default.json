@@ -30,6 +30,39 @@
   "collections": {
     "title": "Collections"
   },
+  "collection": {
+    "applied": "Applied:",
+    "clear_all": "Clear all",
+    "close_filters": "Close filters",
+    "empty": "No products here yet.",
+    "filter": "Filter",
+    "filters": "Filters",
+    "load_more": "Load more",
+    "no_results": "No products match these filters.",
+    "price_above": "Above {{ price }}",
+    "price_below": "Up to {{ price }}",
+    "price_from": "From",
+    "price_to": "To",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "products": "Products",
+    "quick_links": "Quick links",
+    "remove_filter": "Remove filter: {{ name }}",
+    "show_products": {
+      "one": "Show {{ count }} product",
+      "other": "Show {{ count }} products"
+    },
+    "showing": "Showing {{ shown }} of {{ total }} products",
+    "sort": "Sort",
+    "sort_by": "Sort by:",
+    "sort_featured": "Featured",
+    "sort_newest": "Newest",
+    "sort_popular": "Popular",
+    "sort_price_high": "Price: high to low",
+    "sort_price_low": "Price: low to high"
+  },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
     "card": "Gift card",
