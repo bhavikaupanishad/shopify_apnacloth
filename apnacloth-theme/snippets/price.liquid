@@ -1,12 +1,23 @@
 {% doc %}
   Price row: price, MRP and discount. Static demo text for now.
 
+  @param {boolean} [is_large] - Bigger version for the product page
+
   @example
   {% render 'price' %}
+  {% render 'price', is_large: true %}
 {% enddoc %}
 
-<p class="price">
-  <span class="price__current">₹[PRICE]</span>
-  <s class="price__mrp">₹[MRP]</s>
-  <span class="price__discount">[X]% off</span>
-</p>
+{% if is_large %}
+  <p class="price price--large">
+    <span class="price__current">₹[PRICE]</span>
+    <span class="price__mrp">MRP <s>₹[MRP]</s></span>
+    <span class="price__discount">([X]% off)</span>
+  </p>
+{% else %}
+  <p class="price">
+    <span class="price__current">₹[PRICE]</span>
+    <s class="price__mrp">₹[MRP]</s>
+    <span class="price__discount">[X]% off</span>
+  </p>
+{% endif %}

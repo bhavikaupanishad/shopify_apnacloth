@@ -55,6 +55,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Product page: equal columns */
+  .product__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
   /* Bigger tap areas on touch screens */
   .chip,
   .checkbox {
@@ -234,6 +240,47 @@
     display: grid;
   }
 
+  /* Product page: one column, photos in a swipe row */
+  .product__layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-2);
+  }
+
+  .product__gallery {
+    display: flex;
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-inline: var(--page-margin);
+    overflow-x: auto;
+    scroll-padding-inline: var(--page-margin);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .product__photo {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+
+  /* Buttons stay fixed above the bottom navigation */
+  .product__buttons {
+    position: fixed;
+    right: 0;
+    bottom: var(--bottom-nav-height);
+    left: 0;
+    z-index: 15;
+    padding: var(--space-3) var(--page-margin);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .product__buttons .btn {
+    padding-inline: var(--space-3);
+  }
+
+  .input {
+    font-size: var(--font-size-md);
+  }
+
   /* Bottom navigation, and room for it under the page */
   .bottom-nav {
     display: grid;
@@ -243,8 +290,9 @@
     padding-bottom: var(--bottom-nav-height);
   }
 
-  /* Extra room on pages that also have the Sort and Filter bar */
-  body:has(.filter-bar) {
+  /* Extra room on pages with a second fixed bar */
+  body:has(.filter-bar),
+  body:has(.product__buttons) {
     padding-bottom: calc(var(--bottom-nav-height) + 76px);
   }
 }

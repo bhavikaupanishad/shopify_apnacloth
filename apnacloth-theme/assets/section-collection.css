@@ -125,33 +125,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Size box: a hidden checkbox with a styled label next to it */
-.size-box {
-  position: relative;
-  cursor: pointer;
-}
-
-.size-box__label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--tap-target);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-}
-
-.size-box input:checked + .size-box__label {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-weight: var(--font-weight-semibold);
-}
-
-.size-box input:focus-visible + .size-box__label {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
 /* Sort and Filter bar: hidden here, shown on mobile in responsive.css */
 .filter-bar {
   position: fixed;
