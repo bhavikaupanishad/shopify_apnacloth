@@ -1,0 +1,20 @@
+{% doc %}
+  Breadcrumb, for example: Home › Men › T-shirts
+
+  @param {string} links - Names of the parent pages, separated by commas
+  @param {string} current - Name of the current page
+
+  @example
+  {% render 'breadcrumb', links: 'Home,Men', current: 'T-shirts' %}
+{% enddoc %}
+
+{% assign link_names = links | split: ',' %}
+
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    {% for link_name in link_names %}
+      <li class="breadcrumb__item"><a href="#">{{ link_name }}</a></li>
+    {% endfor %}
+    <li class="breadcrumb__item" aria-current="page">{{ current }}</li>
+  </ol>
+</nav>

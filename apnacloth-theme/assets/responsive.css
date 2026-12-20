@@ -40,6 +40,37 @@
   .trust-bar__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Category page: narrower sidebar, 2 products per row */
+  .collection__layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters__colours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Bigger tap areas on touch screens */
+  .chip,
+  .checkbox {
+    min-height: var(--tap-target);
+  }
+
+  .breadcrumb__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .breadcrumb__item a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-target);
+  }
 }
 
 /* ---------- Mobile: up to 767px ---------- */
@@ -109,9 +140,14 @@
   }
 
   /* Shared */
+  .grid--3,
   .grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
+  }
+
+  .grid--3 {
+    row-gap: var(--space-5);
   }
 
   .product-card .rating {
@@ -174,6 +210,30 @@
     min-height: var(--tap-target);
   }
 
+  /* Category page: the bar at the bottom replaces the sidebar and toolbar */
+  .collection__layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-4);
+  }
+
+  .filters,
+  .collection__toolbar {
+    display: none;
+  }
+
+  /* Chips scroll sideways, right up to the screen edges */
+  .collection__chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-inline: var(--page-margin);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-bar {
+    display: grid;
+  }
+
   /* Bottom navigation, and room for it under the page */
   .bottom-nav {
     display: grid;
@@ -181,5 +241,10 @@
 
   body {
     padding-bottom: var(--bottom-nav-height);
+  }
+
+  /* Extra room on pages that also have the Sort and Filter bar */
+  body:has(.filter-bar) {
+    padding-bottom: calc(var(--bottom-nav-height) + 76px);
   }
 }

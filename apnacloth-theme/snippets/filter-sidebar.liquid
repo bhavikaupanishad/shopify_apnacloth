@@ -1,0 +1,128 @@
+{% doc %}
+  Filter sidebar for the category page. Static: boxes can be ticked,
+  but they do not filter products yet.
+
+  @example
+  {% render 'filter-sidebar' %}
+{% enddoc %}
+
+<aside class="filters" aria-label="Filters">
+  <div class="filters__header">
+    <h2 class="filters__title">Filters</h2>
+    <a class="filters__clear" href="#">Clear all</a>
+  </div>
+
+  <div class="filters__group" role="group" aria-label="Size">
+    <h3 class="filters__group-title">Size</h3>
+    <div class="filters__sizes">
+      <label class="size-box">
+        <input class="visually-hidden" type="checkbox">
+        <span class="size-box__label">S</span>
+      </label>
+      <label class="size-box">
+        <input class="visually-hidden" type="checkbox" checked>
+        <span class="size-box__label">M</span>
+      </label>
+      <label class="size-box">
+        <input class="visually-hidden" type="checkbox" checked>
+        <span class="size-box__label">L</span>
+      </label>
+      <label class="size-box">
+        <input class="visually-hidden" type="checkbox">
+        <span class="size-box__label">XL</span>
+      </label>
+      <label class="size-box">
+        <input class="visually-hidden" type="checkbox">
+        <span class="size-box__label">XXL</span>
+      </label>
+      <label class="size-box">
+        <input class="visually-hidden" type="checkbox">
+        <span class="size-box__label">3XL</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="filters__group" role="group" aria-label="Price">
+    <h3 class="filters__group-title">Price</h3>
+    <label class="checkbox">
+      <input type="checkbox">
+      Under ₹499
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" checked>
+      ₹500 – ₹799
+    </label>
+    <label class="checkbox">
+      <input type="checkbox">
+      ₹800 – ₹999
+    </label>
+    <label class="checkbox">
+      <input type="checkbox">
+      Above ₹1,000
+    </label>
+  </div>
+
+  <div class="filters__group" role="group" aria-label="Colour">
+    <h3 class="filters__group-title">Colour</h3>
+    <div class="filters__colours">
+      <label class="checkbox">
+        <input type="checkbox" checked>
+        <span class="swatch swatch--black"></span>
+        Black
+      </label>
+      <label class="checkbox">
+        <input type="checkbox">
+        <span class="swatch swatch--white"></span>
+        White
+      </label>
+      <label class="checkbox">
+        <input type="checkbox">
+        <span class="swatch swatch--navy"></span>
+        Navy
+      </label>
+      <label class="checkbox">
+        <input type="checkbox">
+        <span class="swatch swatch--grey"></span>
+        Grey
+      </label>
+      <label class="checkbox">
+        <input type="checkbox">
+        <span class="swatch swatch--olive"></span>
+        Olive
+      </label>
+      <label class="checkbox">
+        <input type="checkbox">
+        <span class="swatch swatch--maroon"></span>
+        Maroon
+      </label>
+    </div>
+  </div>
+
+  <div class="filters__group" role="group" aria-label="Fit">
+    <h3 class="filters__group-title">Fit</h3>
+    <label class="checkbox">
+      <input type="checkbox">
+      Regular
+    </label>
+    <label class="checkbox">
+      <input type="checkbox">
+      Oversized
+    </label>
+    <label class="checkbox">
+      <input type="checkbox">
+      Slim
+    </label>
+  </div>
+
+  <div class="filters__group" role="group" aria-label="Discount">
+    <h3 class="filters__group-title">Discount</h3>
+    <label class="checkbox">
+      <input type="checkbox">
+      20% and above
+    </label>
+    <label class="checkbox">
+      <input type="checkbox">
+      40% and above
+    </label>
+  </div>
+</aside>

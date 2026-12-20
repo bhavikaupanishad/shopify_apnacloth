@@ -1,6 +1,87 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+
+<div class="collection">
+  {% render 'breadcrumb', links: 'Home,Men', current: 'T-shirts' %}
+
+  <h1 class="collection__title heading">
+    Men's T-shirts <span class="collection__count">([N] products)</span>
+  </h1>
+
+  {% comment %} Quick filter chips {% endcomment %}
+  <nav class="collection__chips" aria-label="T-shirt types">
+    <a class="chip chip--active" href="#" aria-current="true">All</a>
+    <a class="chip" href="#">Oversized</a>
+    <a class="chip" href="#">Polo</a>
+    <a class="chip" href="#">Printed</a>
+    <a class="chip" href="#">Plain</a>
+    <a class="chip" href="#">Full sleeve</a>
+  </nav>
+
+  <div class="collection__layout">
+    {% render 'filter-sidebar' %}
+
+    <div>
+      <h2 class="visually-hidden">Products</h2>
+
+      <div class="collection__toolbar">
+        <div class="collection__applied">
+          <span class="collection__applied-label">Applied:</span>
+          <button class="chip chip--filled" type="button" aria-label="Remove filter: Size M">
+            Size M <span aria-hidden="true">✕</span>
+          </button>
+          <button class="chip chip--filled" type="button" aria-label="Remove filter: Size L">
+            Size L <span aria-hidden="true">✕</span>
+          </button>
+          <button class="chip chip--filled" type="button" aria-label="Remove filter: ₹500 – ₹799">
+            ₹500 – ₹799 <span aria-hidden="true">✕</span>
+          </button>
+          <button class="chip chip--filled" type="button" aria-label="Remove filter: Black">
+            Black <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+        <label class="collection__sort">
+          Sort by
+          <select class="select">
+            <option>Popular</option>
+            <option>Newest</option>
+            <option>Price: low to high</option>
+            <option>Price: high to low</option>
+            <option>Biggest discount</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid--3">
+        {% render 'product-card', name: 'Oversized Cotton T-shirt', note: 'Black · Sizes S–XXL' %}
+        {% render 'product-card', name: 'Classic Polo T-shirt', note: 'Black · Sizes M–XL' %}
+        {% render 'product-card', name: 'Graphic Print T-shirt', note: 'Black · Sizes S–XL' %}
+        {% render 'product-card', name: 'Plain Crew Neck T-shirt', note: 'Black · Sizes S–3XL' %}
+        {% render 'product-card', name: 'Henley Full Sleeve T-shirt', note: 'Black · Sizes M–XXL' %}
+        {% render 'product-card', name: 'Pocket Detail T-shirt', note: 'Black · Sizes S–XL' %}
+      </div>
+
+      <div class="collection__more">
+        <p>Showing 6 of [N] products</p>
+        <button class="btn btn--outline" type="button">Load more</button>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} Mobile only: fixed above the bottom navigation {% endcomment %}
+  <div class="filter-bar">
+    <button class="filter-bar__button" type="button">
+      {% render 'icon-sort' %}
+      Sort
+    </button>
+    <button class="filter-bar__button" type="button">
+      {% render 'icon-filter' %}
+      Filter (3)
+    </button>
+  </div>
+</div>
+
 {% schema %}
 {
-  "name": "t:general.collection",
-  "settings": []
+  "name": "t:general.collection"
 }
 {% endschema %}

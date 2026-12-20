@@ -1,0 +1,184 @@
+/* Styles used only by sections/collection.liquid and its filter sidebar */
+
+.collection {
+  padding-block: var(--space-5) var(--space-12);
+}
+
+.collection__title {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xl);
+}
+
+.collection__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+}
+
+/* Quick filter chips */
+.collection__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Sidebar on the left, products on the right */
+.collection__layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+/* Row above the products: applied filters and sorting */
+.collection__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.collection__applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.collection__applied-label {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.collection__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.collection__more {
+  margin-top: var(--space-8);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.collection__more .btn {
+  margin-top: var(--space-3);
+  padding-inline: var(--space-8);
+  color: var(--color-text);
+}
+
+/* Filter sidebar */
+.filters {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.filters__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+}
+
+.filters__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.filters__clear {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.filters__group {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.filters__group-title {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-2);
+  font-weight: var(--font-weight-bold);
+}
+
+.filters__sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.filters__colours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Size box: a hidden checkbox with a styled label next to it */
+.size-box {
+  position: relative;
+  cursor: pointer;
+}
+
+.size-box__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.size-box input:checked + .size-box__label {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.size-box input:focus-visible + .size-box__label {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Sort and Filter bar: hidden here, shown on mobile in responsive.css */
+.filter-bar {
+  position: fixed;
+  right: var(--page-margin);
+  bottom: calc(var(--bottom-nav-height) + var(--space-3));
+  left: var(--page-margin);
+  z-index: 15;
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.filter-bar__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 52px;
+  border: 0;
+  background-color: transparent;
+  font-weight: var(--font-weight-bold);
+}
+
+.filter-bar__button + .filter-bar__button {
+  border-left: 1px solid var(--color-border);
+}
