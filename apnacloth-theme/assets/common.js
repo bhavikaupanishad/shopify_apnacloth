@@ -1,5 +1,6 @@
 /* common.js - loaded on every page.
-   Opens and closes every dropdown menu (Account, Sort).
+   1. Opens and closes every dropdown menu (Account, Sort).
+   2. Smooth scrolling.
 
    To make a dropdown:
    - button: add data-dropdown-toggle and aria-controls="ID-OF-THE-MENU"
@@ -45,3 +46,11 @@ document.addEventListener('keydown', (event) => {
     button.focus();
   }
 });
+
+// Smooth scrolling with the mouse wheel (Locomotive Scroll).
+// An open pop-up keeps normal scrolling, so the page behind it stays still.
+if (window.LocomotiveScroll) {
+  new LocomotiveScroll({
+    lenisOptions: { prevent: (element) => element.matches('dialog[open]') },
+  });
+}
