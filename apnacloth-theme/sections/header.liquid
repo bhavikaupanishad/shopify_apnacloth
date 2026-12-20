@@ -19,7 +19,7 @@
         {% render 'icon-menu' %}
       </summary>
       <nav class="mobile-menu__panel" aria-label="Mobile menu">
-        {% render 'header-menu-links' %}
+        {% render 'header-menu-links', is_mobile: true %}
         <div class="mobile-menu__help">
           <a href="#">Track order</a>
           <a href="#">Help</a>
@@ -42,10 +42,7 @@
     </form>
 
     <div class="header__icons">
-      <a class="icon-link icon-link--account" href="#">
-        {% render 'icon-account' %}
-        <span class="icon-link__label">Account</span>
-      </a>
+      {% render 'account-menu' %}
       <a class="icon-link" href="#" aria-label="Wishlist">
         {% render 'icon-wishlist' %}
         <span class="icon-link__label">Wishlist</span>

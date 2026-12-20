@@ -1,0 +1,52 @@
+{% doc %}
+  Men or Women in the main menu, with its list of categories.
+  Desktop: a dropdown, opened by assets/common.js.
+  Mobile: opens inside the mobile menu, without JavaScript.
+  Every link opens the same sample category page for now.
+
+  @param {string} name - Menu name, for example "Men"
+  @param {string} items - Category names, separated by commas
+  @param {boolean} [is_active] - Underlines the menu name
+  @param {boolean} [is_mobile] - Use the mobile version
+
+  @example
+  {% render 'menu-category', name: 'Men', items: 'T-shirts,Shirts,Jeans', is_active: true %}
+{% enddoc %}
+
+{% liquid
+  assign item_names = items | split: ','
+  assign menu_id = name | handleize | append: '-menu'
+%}
+
+{% if is_mobile %}
+  <details class="menu-links__group">
+    <summary class="menu-links__link">
+      {{ name }}
+      {% render 'icon-chevron' %}
+    </summary>
+    <a class="menu-links__sublink" href="{{ routes.all_products_collection_url }}">All {{ name }}</a>
+    {% for item_name in item_names %}
+      <a class="menu-links__sublink" href="{{ routes.all_products_collection_url }}">{{ item_name }}</a>
+    {% endfor %}
+  </details>
+{% else %}
+  <div class="dropdown">
+    <button
+      class="menu-links__link{% if is_active %} menu-links__link--active{% endif %}"
+      type="button"
+      aria-expanded="false"
+      aria-controls="{{ menu_id }}"
+      data-dropdown-toggle
+    >
+      {{ name }}
+      {% render 'icon-chevron' %}
+    </button>
+    <div class="dropdown__panel" id="{{ menu_id }}" role="group" aria-label="{{ name }}" hidden>
+      <a class="dropdown__item" href="{{ routes.all_products_collection_url }}">All {{ name }}</a>
+      <hr class="dropdown__divider">
+      {% for item_name in item_names %}
+        <a class="dropdown__item" href="{{ routes.all_products_collection_url }}">{{ item_name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

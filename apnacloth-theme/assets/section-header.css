@@ -68,8 +68,12 @@
 .menu-links__link {
   display: flex;
   align-items: center;
+  gap: var(--space-1);
   min-height: 48px;
+  padding: 0;
+  border: 0;
   border-bottom: 2.5px solid transparent;
+  background-color: transparent;
   font-weight: var(--font-weight-semibold);
 }
 
@@ -79,6 +83,44 @@
 
 .menu-links__link--sale {
   color: var(--color-danger);
+}
+
+/* Small arrow next to Men and Women. It points up while the menu is open. */
+.menu-links__link .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition);
+}
+
+.menu-links__link[aria-expanded="true"] .icon,
+.menu-links__group[open] .icon {
+  transform: rotate(180deg);
+}
+
+/* Men and Women dropdowns line up with the left side of their button */
+.header__nav .dropdown__panel {
+  right: auto;
+  left: 0;
+  width: 220px;
+}
+
+/* Men and Women inside the mobile menu */
+.menu-links__group .menu-links__link {
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none; /* hides the default arrow */
+}
+
+.menu-links__group .menu-links__link::-webkit-details-marker {
+  display: none;
+}
+
+.menu-links__sublink {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-left: var(--space-4);
+  color: var(--color-text-muted);
 }
 
 /* Mobile menu: hidden here, shown in responsive.css */

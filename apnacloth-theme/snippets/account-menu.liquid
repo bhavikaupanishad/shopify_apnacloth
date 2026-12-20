@@ -1,0 +1,46 @@
+{% doc %}
+  Account button and its menu, used in the header. On mobile the button is hidden
+  and the same menu is opened by Account in the bottom navigation.
+  Opened and closed by assets/common.js. Static links for now.
+
+  @example
+  {% render 'account-menu' %}
+{% enddoc %}
+
+<div class="dropdown">
+  <button
+    class="icon-link icon-link--account"
+    type="button"
+    aria-expanded="false"
+    aria-controls="account-menu"
+    data-dropdown-toggle
+  >
+    {% render 'icon-account' %}
+    <span class="icon-link__label">Account</span>
+  </button>
+
+  <nav class="dropdown__panel" id="account-menu" aria-label="Account" hidden>
+    <a class="dropdown__item" href="#">
+      {% render 'icon-orders' %}
+      My orders
+    </a>
+    <a class="dropdown__item" href="#">
+      {% render 'icon-wishlist' %}
+      Wishlist
+    </a>
+    <hr class="dropdown__divider">
+    <a class="dropdown__item" href="#">
+      {% render 'icon-truck' %}
+      Track order
+    </a>
+    <a class="dropdown__item" href="#">
+      {% render 'icon-help' %}
+      Help
+    </a>
+    <hr class="dropdown__divider">
+    <a class="dropdown__item" href="#">
+      {% render 'icon-login' %}
+      Log in
+    </a>
+  </nav>
+</div>

@@ -1,14 +1,14 @@
 {% doc %}
   "Sort by" button and its menu. On mobile the button is hidden and the
   same menu is opened by the Sort button in the bottom bar.
-  Opened and closed by assets/section-collection.js. Does not sort yet.
+  Opened and closed by assets/common.js. Does not sort yet.
 
   @example
   {% render 'sort-menu' %}
 {% enddoc %}
 
 <div class="dropdown">
-  <button class="dropdown__button" type="button" aria-expanded="false" aria-controls="sort-menu" data-sort-toggle>
+  <button class="dropdown__button" type="button" aria-expanded="false" aria-controls="sort-menu" data-dropdown-toggle>
     <span>Sort by: <span data-sort-label>Popular</span></span>
     {% render 'icon-chevron' %}
   </button>

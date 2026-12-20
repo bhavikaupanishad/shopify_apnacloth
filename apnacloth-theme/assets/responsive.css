@@ -163,6 +163,23 @@
     font-size: 0.6875rem; /* 11px, so it never touches the heart */
   }
 
+  /* Dropdown menus open at the bottom, just above the bottom navigation */
+  .dropdown__panel {
+    position: fixed;
+    top: auto;
+    right: var(--page-margin);
+    bottom: calc(var(--bottom-nav-height) + var(--space-3));
+    left: var(--page-margin);
+    z-index: 15;
+    width: auto;
+  }
+
+  /* Keeps an open header menu above the other fixed bars */
+  .header:has(.dropdown__panel:not([hidden])),
+  .header:has(.mobile-menu[open]) {
+    z-index: 16;
+  }
+
   /* Hero: text first, photo below */
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -232,15 +249,9 @@
     display: contents;
   }
 
-  /* Sort menu opens just above the Sort and Filter bar */
+  /* Sort menu opens higher, above the Sort and Filter bar */
   .collection__toolbar .dropdown__panel {
-    position: fixed;
-    top: auto;
-    right: var(--page-margin);
     bottom: calc(var(--bottom-nav-height) + 76px);
-    left: var(--page-margin);
-    z-index: 15;
-    width: auto;
   }
 
   /* Filters: hidden until opened, then a full-screen pop-up */

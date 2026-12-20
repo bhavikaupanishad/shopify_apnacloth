@@ -332,7 +332,7 @@ a:hover {
   opacity: 1;
 }
 
-/* Icon with a small text label under it */
+/* Icon with a small text label under it. Can be a link or a button. */
 .icon-link {
   position: relative;
   display: flex;
@@ -341,6 +341,9 @@ a:hover {
   justify-content: center;
   min-width: var(--tap-target);
   min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
@@ -541,6 +544,7 @@ a:hover {
 .dropdown__item:hover,
 .dropdown__item[aria-current="true"] {
   background-color: var(--color-surface);
+  text-decoration: none;
 }
 
 .dropdown__item[aria-current="true"] {

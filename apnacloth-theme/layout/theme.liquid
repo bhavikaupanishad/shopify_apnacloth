@@ -7,6 +7,9 @@
     {% # Variables, reset and reusable components %}
     {{ 'common.css' | asset_url | stylesheet_tag: preload: true }}
 
+    {% # Dropdown menus %}
+    <script src="{{ 'common.js' | asset_url }}" defer></script>
+
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
 

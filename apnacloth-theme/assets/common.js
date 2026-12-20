@@ -1,0 +1,47 @@
+/* common.js - loaded on every page.
+   Opens and closes every dropdown menu (Account, Sort).
+
+   To make a dropdown:
+   - button: add data-dropdown-toggle and aria-controls="ID-OF-THE-MENU"
+   - menu:   add class="dropdown__panel", the same id, and the hidden attribute */
+
+let openButton = null; // the button whose menu is open now
+
+function setDropdown(button, isOpen) {
+  const menuId = button.getAttribute('aria-controls');
+  document.getElementById(menuId).hidden = !isOpen;
+
+  // A menu can have two buttons (desktop and mobile), so update both
+  document.querySelectorAll(`[data-dropdown-toggle][aria-controls="${menuId}"]`).forEach((toggle) => {
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  openButton = isOpen ? button : null;
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-dropdown-toggle]');
+  const previousButton = openButton;
+
+  // Click inside an open menu, but not on one of its rows: keep it open
+  const isInsideMenu = event.target.closest('.dropdown__panel');
+  const isRow = event.target.closest('.dropdown__item');
+  if (isInsideMenu && !isRow) return;
+
+  if (previousButton) {
+    setDropdown(previousButton, false);
+    if (isRow) previousButton.focus();
+  }
+
+  // Open the clicked menu, unless this click was meant to close it
+  if (button && button !== previousButton) setDropdown(button, true);
+});
+
+// Close with the Escape key
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && openButton) {
+    const button = openButton;
+    setDropdown(button, false);
+    button.focus();
+  }
+});
