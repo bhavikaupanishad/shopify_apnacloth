@@ -1,6 +1,5 @@
 {
   "404": {
-    "title": "404",
     "help": "This link is old or has a spelling mistake. Use the search box, or see all clothes.",
     "not_found": "Page not found",
     "back_to_shopping": "See all clothes"
@@ -14,13 +13,6 @@
     "track_order": "Track order"
   },
   "blog": {
-    "article_comments": "Comments",
-    "article_metadata_html": "{{ date }} by {{ author }}",
-    "comment_form_body": "Comment",
-    "comment_form_email": "Email",
-    "comment_form_name": "Name",
-    "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment",
     "empty": "No posts yet."
   },
   "cart": {
@@ -69,14 +61,6 @@
     "help": "Help",
     "policies": "Policies",
     "shop": "Shop"
-  },
-  "customers": {
-    "login": {
-      "email": "Email",
-      "password": "Password",
-      "submit": "Sign in",
-      "title": "Login"
-    }
   },
   "collections": {
     "title": "Collections"
