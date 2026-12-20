@@ -27,7 +27,7 @@
 /* Sidebar on the left, products on the right */
 .collection__layout {
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 224px minmax(0, 1fr);
   align-items: start;
   gap: var(--space-8);
   margin-top: var(--space-4);
@@ -57,7 +57,7 @@
 
 /* As many products in a row as fit: 4 on a laptop */
 .collection__grid {
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
 /* Lighter while new products are loading */

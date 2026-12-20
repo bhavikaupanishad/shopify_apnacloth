@@ -5,6 +5,10 @@
   assign variant = product.selected_or_first_available_variant
   assign first_image = variant.featured_image | default: product.featured_image
   assign parent = collection | default: product.collections.first
+  assign photo_sizes = '(max-width: 767px) 85vw, 350px'
+  if product.images.size < 2
+    assign photo_sizes = '(max-width: 767px) 100vw, 544px'
+  endif
   assign detail_keys = 'fabric,fit,sleeve,wash_care' | split: ','
 
   # Low stock: only when Shopify counts the stock and stops selling at zero
@@ -38,7 +42,7 @@
             class: 'product__photo',
             alt: image_alt,
             widths: '400,600,800,1000,1400',
-            sizes: '(max-width: 767px) 85vw, 350px',
+            sizes: photo_sizes,
             fetchpriority: 'high'
         }}
         {% for image in product.images %}
@@ -51,7 +55,7 @@
                 class: 'product__photo',
                 alt: image_alt,
                 widths: '400,600,800,1000,1400',
-                sizes: '(max-width: 767px) 85vw, 350px',
+                sizes: photo_sizes,
                 loading: 'lazy'
             }}
           {% endunless %}
@@ -91,29 +95,25 @@
       {% comment %} On mobile these buttons are fixed at the bottom. {% endcomment %}
       <div class="product__buttons" data-update="buttons">
         {% render 'add-to-bag', product: product, variant: variant, form_id: 'product-form' %}
-        <button class="btn btn--outline" type="button">
+        <button
+          class="btn btn--outline product__wishlist"
+          type="button"
+          aria-label="{{ 'product.add_to_wishlist' | t: name: product.title | escape }}"
+          aria-pressed="false"
+          data-wishlist-id="{{ product.id }}"
+        >
           {% render 'icon-wishlist' %}
-          {{ 'product.wishlist' | t }}
+          <span class="product__wishlist-add">{{ 'wishlist.title' | t }}</span>
+          <span class="product__wishlist-saved">{{ 'wishlist.saved' | t }}</span>
         </button>
       </div>
 
-      {% comment %} Delivery options: still static {% endcomment %}
+      {% comment %} Delivery days: Theme settings > Delivery {% endcomment %}
+      {% assign delivery_days = settings.delivery_days | default: '[X]' | escape %}
       <div class="delivery">
         <h2 class="product__label">{{ 'product.delivery_title' | t }}</h2>
-        <form class="delivery__form" action="#">
-          <label class="visually-hidden" for="pincode">{{ 'product.pincode' | t }}</label>
-          <input
-            class="input"
-            id="pincode"
-            type="text"
-            inputmode="numeric"
-            maxlength="6"
-            placeholder="{{ 'product.pincode_placeholder' | t }}"
-          >
-          <button class="btn btn--text" type="button">{{ 'product.pincode_check' | t }}</button>
-        </form>
         <ul>
-          <li class="delivery__item">{{ 'product.delivery_by' | t }} <strong>[DATE]</strong></li>
+          <li class="delivery__item">{{ 'delivery.in_days' | t: days: delivery_days }}</li>
           <li class="delivery__item">{{ 'product.cod' | t }}</li>
           <li class="delivery__item">{{ 'product.easy_returns' | t }}</li>
         </ul>

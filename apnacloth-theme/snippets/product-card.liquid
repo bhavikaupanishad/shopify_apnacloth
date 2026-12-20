@@ -32,6 +32,8 @@
     class="product-card__wishlist"
     type="button"
     aria-label="{{ 'product.add_to_wishlist' | t: name: product.title | escape }}"
+    aria-pressed="false"
+    data-wishlist-id="{{ product.id }}"
   >
     {% render 'icon-wishlist' %}
   </button>

@@ -34,13 +34,13 @@
 
   --font-size-xs: 0.75rem; /* 12px */
   --font-size-sm: 0.8125rem; /* 13px */
-  --font-size-base: 0.9375rem; /* 15px */
-  --font-size-md: 1rem; /* 16px */
-  --font-size-lg: 1.125rem; /* 18px */
-  --font-size-heading: 1.625rem; /* 26px, section headings */
-  --font-size-xl: 1.875rem; /* 30px, big prices and banner titles */
-  --font-size-hero: 3.375rem; /* 54px */
-  --font-size-logo: 1.625rem; /* 26px */
+  --font-size-base: 0.875rem; /* 14px */
+  --font-size-md: 0.9375rem; /* 15px */
+  --font-size-lg: 1rem; /* 16px */
+  --font-size-heading: 1.375rem; /* 22px, section headings */
+  --font-size-xl: 1.5rem; /* 24px, big prices and banner titles */
+  --font-size-hero: 2.75rem; /* 44px */
+  --font-size-logo: 1.5rem; /* 24px */
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -64,7 +64,7 @@
   --radius-full: 999px;
 
   /* Layout */
-  --container-width: 1280px;
+  --container-width: 1200px;
   --page-margin: 32px;
   --bottom-nav-height: 64px;
   --tap-target: 44px; /* smallest comfortable size for a finger tap */
@@ -161,7 +161,7 @@ a:hover {
 
 /*
  * Shopify wraps every section in .shopify-section.
- * Content sits in the middle column (max 1280px).
+ * Content sits in the middle column (max 1200px).
  * Add .full-width to a child to make it fill the screen.
  */
 .shopify-section {
@@ -307,16 +307,6 @@ main {
   background-color: var(--color-primary-active);
 }
 
-/* Looks like a link */
-.btn--text {
-  background-color: transparent;
-  text-decoration: underline;
-}
-
-.btn--text:hover {
-  text-decoration: none;
-}
-
 .btn--block {
   width: 100%;
   padding-inline: var(--space-1); /* keeps long text on one line in narrow cards */
@@ -454,6 +444,11 @@ a.suggestion:hover {
   fill: var(--color-border-strong);
 }
 
+/* Saved in the wishlist: the heart is filled */
+[data-wishlist-id][aria-pressed="true"] .icon {
+  fill: currentColor;
+}
+
 /* Number badge, for example on the Bag icon */
 .count-badge {
   position: absolute;
@@ -581,8 +576,8 @@ a.suggestion:hover {
 
 /* Round version, used on the product page */
 .size-box--round .size-box__label {
-  min-width: 48px;
-  height: 48px;
+  min-width: var(--tap-target);
+  height: var(--tap-target);
   padding-inline: var(--space-3); /* longer names become a pill */
   border-radius: var(--radius-full);
   font-weight: var(--font-weight-semibold);

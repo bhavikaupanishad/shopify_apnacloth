@@ -8,7 +8,7 @@
 /* Photos on the left, details on the right */
 .product__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--space-12);
   margin-top: var(--space-3);
@@ -20,7 +20,11 @@
   gap: var(--space-3);
 }
 
-/* Only one photo: use the full width */
+/* Only one photo: two equal columns */
+.product__layout:has(.product__gallery--single) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .product__gallery--single {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -30,6 +34,18 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius-lg);
+}
+
+/* One photo fits on the screen under the header and keeps its own shape */
+.product__gallery--single .product__photo {
+  width: auto;
+  max-width: 100%;
+  height: clamp(360px, calc(100vh - 210px), 544px);
+  aspect-ratio: auto;
+}
+
+.product__gallery--single .placeholder {
+  aspect-ratio: 1;
 }
 
 /* Space between the blocks on the right */
@@ -155,7 +171,13 @@
 }
 
 .product__buttons .btn {
-  min-height: 48px;
+  min-height: var(--tap-target);
+}
+
+/* "Wishlist" changes to "Saved" after a click */
+.product__wishlist[aria-pressed="false"] .product__wishlist-saved,
+.product__wishlist[aria-pressed="true"] .product__wishlist-add {
+  display: none;
 }
 
 /* Delivery options */
@@ -163,16 +185,6 @@
   padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-}
-
-.delivery__form {
-  display: flex;
-  gap: var(--space-2);
-  margin-block: var(--space-2) var(--space-3);
-}
-
-.delivery__form .input {
-  flex: 1;
 }
 
 .delivery__item {

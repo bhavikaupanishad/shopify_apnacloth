@@ -16,6 +16,7 @@
     "contact": "Contact",
     "content": "Content",
     "custom_section": "Custom section",
+    "delivery": "Delivery",
     "fonts": "Fonts",
     "footer": "Footer",
     "group": "Group",
@@ -35,7 +36,8 @@
     "sidebar": "Sidebar",
     "text": "Text",
     "theme": "Theme",
-    "typography": "Typography"
+    "typography": "Typography",
+    "wishlist": "Wishlist"
   },
   "labels": {
     "alignment": "Alignment",
@@ -45,7 +47,9 @@
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "delivery_days": "Delivery days",
     "email": "Email",
+    "free_delivery_above": "Free delivery above",
     "help_menu": "Help menu",
     "icon": "Icon",
     "input_corner_radius": "Input corner radius",
@@ -68,6 +72,8 @@
     "women_photo": "Women photo"
   },
   "info": {
+    "delivery_days": "For example 4 to 7. Shows as: Delivery in 4 to 7 days",
+    "free_delivery_above": "Text only, number without ₹. Also set the free rate in Settings > Shipping and delivery",
     "chips_menu": "Shows the menu links as round buttons under the title",
     "category_photo": "The icon shows until you add a photo",
     "menu": "Put links under a link to make a dropdown. A link named Sale is red",

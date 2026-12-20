@@ -1,4 +1,4 @@
-/* Styles used only by sections/search.liquid */
+/* Styles for product lists without filters: sections/search.liquid and sections/wishlist.liquid */
 
 .search-page {
   padding-block: var(--space-8) var(--space-12);
@@ -12,6 +12,11 @@
 
 .search-page .grid {
   row-gap: var(--space-8);
+}
+
+/* Focused by wishlist.js for screen readers, not by the customer */
+.search-page .heading:focus {
+  outline: none;
 }
 
 .search-page__pages {

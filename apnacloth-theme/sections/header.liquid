@@ -1,9 +1,15 @@
 {{ 'section-header.css' | asset_url | stylesheet_tag }}
 
-{% comment %} Top thin bar {% endcomment %}
+{% comment %} Top thin bar. The amount: Theme settings > Delivery {% endcomment %}
+{% liquid
+  assign free_above = '₹[AMOUNT]'
+  if settings.free_delivery_above != blank
+    assign free_above = settings.free_delivery_above | times: 100 | money_without_trailing_zeros
+  endif
+%}
 <div class="top-bar full-width">
   <div class="top-bar__inner container">
-    <p>Free delivery above ₹[AMOUNT] · Cash on Delivery · 7-day easy returns</p>
+    <p>{{ 'delivery.top_bar' | t: amount: free_above }}</p>
     <div class="top-bar__links">
       <a href="{{ routes.account_url }}">{{ 'account.track_order' | t }}</a>
       <a href="{{ pages.contact.url }}">{{ 'account.help' | t }}</a>
@@ -57,9 +63,11 @@
 
     <div class="header__icons">
       {% render 'account-menu' %}
-      <a class="icon-link" href="#" aria-label="Wishlist">
+      <a class="icon-link" href="{{ routes.search_url }}?view=wishlist">
         {% render 'icon-wishlist' %}
-        <span class="icon-link__label">Wishlist</span>
+        <span class="icon-link__label" aria-hidden="true">{{ 'wishlist.title' | t }}</span>
+        <span class="visually-hidden">{{ 'wishlist.title' | t }}</span>
+        <span class="count-badge" data-wishlist-count hidden></span>
       </a>
       <a class="icon-link" href="{{ routes.cart_url }}">
         {% render 'icon-bag' %}

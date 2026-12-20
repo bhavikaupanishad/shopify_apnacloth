@@ -31,6 +31,10 @@
       {% render 'icon-orders' %}
       {{ 'account.orders' | t }}
     </a>
+    <a class="dropdown__item" href="{{ routes.search_url }}?view=wishlist">
+      {% render 'icon-wishlist' %}
+      {{ 'wishlist.title' | t }}
+    </a>
     <a class="dropdown__item" href="{{ pages.contact.url }}">
       {% render 'icon-help' %}
       {{ 'account.help' | t }}

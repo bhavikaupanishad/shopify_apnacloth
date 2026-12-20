@@ -130,8 +130,7 @@
     "add_to_wishlist": "Add {{ name }} to wishlist",
     "choose_option": "Select {{ option }}",
     "cod": "Cash on Delivery available",
-    "delivery_by": "Get it by",
-    "delivery_title": "Delivery options",
+    "delivery_title": "Delivery and returns",
     "details": "Product details",
     "discount": "{{ percent }}% off",
     "easy_returns": "Easy 7-day return & exchange",
@@ -141,16 +140,12 @@
     "mrp": "MRP",
     "no_photo": "No photo yet",
     "photos": "Product photos",
-    "pincode": "Pincode",
-    "pincode_check": "Check",
-    "pincode_placeholder": "Enter pincode",
     "ratings": "ratings",
     "select_options": "Select options",
     "size_chart": "Size chart",
     "sizes": "Sizes:",
     "sold_out": "Sold out",
-    "taxes_included": "Inclusive of all taxes",
-    "wishlist": "Wishlist"
+    "taxes_included": "Inclusive of all taxes"
   },
   "product_details": {
     "fabric": "Fabric",
@@ -168,6 +163,28 @@
   "home": {
     "bestsellers": "Bestsellers",
     "view_all": "View all"
+  },
+  "wishlist": {
+    "browse": "See all clothes",
+    "empty": "Nothing saved yet. Tap the heart on a product to save it here.",
+    "error": "Your wishlist could not load. Please refresh the page.",
+    "loading": "Loading your saved products…",
+    "no_script": "Please turn on JavaScript to see your wishlist.",
+    "saved": "Saved",
+    "text": "Saved on this device only.",
+    "title": "Wishlist"
+  },
+  "delivery": {
+    "above": "On orders above {{ amount }}",
+    "cod": "Cash on Delivery",
+    "cod_text": "Pay when it arrives",
+    "free": "Free delivery",
+    "in_days": "Delivery in {{ days }} days",
+    "payment": "100% secure payment",
+    "payment_text": "UPI, cards, wallets",
+    "returns": "7-day easy returns",
+    "returns_text": "Free pickup from home",
+    "top_bar": "Free delivery above {{ amount }} · Cash on Delivery · 7-day easy returns"
   },
   "search": {
     "browse": "See all clothes",

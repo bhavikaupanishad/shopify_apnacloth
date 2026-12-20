@@ -1,22 +1,29 @@
 {{ 'section-trust-bar.css' | asset_url | stylesheet_tag }}
 
+{% liquid
+  assign free_above = '₹[AMOUNT]'
+  if settings.free_delivery_above != blank
+    assign free_above = settings.free_delivery_above | times: 100 | money_without_trailing_zeros
+  endif
+%}
+
 <div class="section trust-bar">
   <ul class="trust-bar__list">
     <li class="trust-bar__item">
-      <p class="trust-bar__title">Free delivery</p>
-      <p class="trust-bar__text">On orders above ₹[AMOUNT]</p>
+      <p class="trust-bar__title">{{ 'delivery.free' | t }}</p>
+      <p class="trust-bar__text">{{ 'delivery.above' | t: amount: free_above }}</p>
     </li>
     <li class="trust-bar__item">
-      <p class="trust-bar__title">Cash on Delivery</p>
-      <p class="trust-bar__text">Pay when it arrives</p>
+      <p class="trust-bar__title">{{ 'delivery.cod' | t }}</p>
+      <p class="trust-bar__text">{{ 'delivery.cod_text' | t }}</p>
     </li>
     <li class="trust-bar__item">
-      <p class="trust-bar__title">7-day easy returns</p>
-      <p class="trust-bar__text">Free pickup from home</p>
+      <p class="trust-bar__title">{{ 'delivery.returns' | t }}</p>
+      <p class="trust-bar__text">{{ 'delivery.returns_text' | t }}</p>
     </li>
     <li class="trust-bar__item">
-      <p class="trust-bar__title">100% secure payment</p>
-      <p class="trust-bar__text">UPI, cards, wallets</p>
+      <p class="trust-bar__title">{{ 'delivery.payment' | t }}</p>
+      <p class="trust-bar__text">{{ 'delivery.payment_text' | t }}</p>
     </li>
   </ul>
 </div>

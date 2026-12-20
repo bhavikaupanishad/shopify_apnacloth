@@ -37,5 +37,22 @@
         "label": "t:labels.email"
       }
     ]
+  },
+  {
+    "name": "t:general.delivery",
+    "settings": [
+      {
+        "type": "text",
+        "id": "delivery_days",
+        "label": "t:labels.delivery_days",
+        "info": "t:info.delivery_days"
+      },
+      {
+        "type": "number",
+        "id": "free_delivery_above",
+        "label": "t:labels.free_delivery_above",
+        "info": "t:info.free_delivery_above"
+      }
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 {% doc %}
-  Bottom navigation, shown on mobile only. Static links for now.
+  Bottom navigation, shown on mobile only.
   Account opens the menu from snippets/account-menu.liquid.
   The active item is darker: Home on the home page, Categories on collection pages.
 
@@ -19,9 +19,9 @@
     {% render 'icon-categories' %}
     Categories
   </a>
-  <a class="icon-link" href="#">
+  <a class="icon-link{% if template.suffix == 'wishlist' %} bottom-nav__link--active{% endif %}" href="{{ routes.search_url }}?view=wishlist">
     {% render 'icon-wishlist' %}
-    Wishlist
+    {{ 'wishlist.title' | t }}
   </a>
   <button class="icon-link" type="button" aria-expanded="false" aria-controls="account-menu" data-dropdown-toggle>
     {% render 'icon-account' %}

@@ -1,0 +1,41 @@
+{% comment %}
+  Wishlist page: /search?view=wishlist
+  The saved products are only known in the browser. assets/wishlist.js asks for
+  this section again with their ids as the search words, and takes the cards.
+{% endcomment %}
+{{ 'section-search.css' | asset_url | stylesheet_tag }}
+
+<div class="search-page" data-wishlist-page data-search-url="{{ routes.search_url }}">
+  <h1 class="heading" tabindex="-1" data-wishlist-title>
+    {{ 'wishlist.title' | t }}
+    <span data-wishlist-total></span>
+  </h1>
+  <p class="search-page__text">{{ 'wishlist.text' | t }}</p>
+
+  <p role="status" data-wishlist-status data-error="{{ 'wishlist.error' | t }}">{{ 'wishlist.loading' | t }}</p>
+  <noscript>{{ 'wishlist.no_script' | t }}</noscript>
+
+  <div class="grid grid--4" data-wishlist-products>
+    {% if search.performed %}
+      {% paginate search.results by 50 %}
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item, is_home_card: true %}
+          {% endif %}
+        {% endfor %}
+      {% endpaginate %}
+    {% endif %}
+  </div>
+
+  <div class="page-message" data-wishlist-empty hidden>
+    <p>{{ 'wishlist.empty' | t }}</p>
+    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'wishlist.browse' | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.wishlist",
+  "settings": []
+}
+{% endschema %}

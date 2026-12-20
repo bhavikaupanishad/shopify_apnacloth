@@ -55,7 +55,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Product page: equal columns */
+  /* Product page: equal columns, and one photo fills its column */
+  .product__gallery--single .product__photo {
+    width: 100%;
+    height: auto;
+  }
+
   .product__layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6);
@@ -89,6 +94,9 @@
   :root {
     --page-margin: 16px;
     --space-12: 36px;
+    --font-size-base: 0.9375rem; /* 15px */
+    --font-size-md: 1rem; /* 16px */
+    --font-size-lg: 1.125rem; /* 18px */
     --font-size-logo: 1.375rem; /* 22px */
     --font-size-heading: 1.25rem; /* 20px */
     --font-size-xl: 1.5rem; /* 24px */
@@ -358,7 +366,8 @@
   }
 
   /* Product page: one column, photos in a swipe row */
-  .product__layout {
+  .product__layout,
+  .product__layout:has(.product__gallery--single) {
     grid-template-columns: minmax(0, 1fr);
     margin-top: var(--space-2);
   }
