@@ -1,0 +1,45 @@
+{% doc %}
+  "Sort by" button and its menu. On mobile the button is hidden and the
+  same menu is opened by the Sort button in the bottom bar.
+  Opened and closed by assets/section-collection.js. Does not sort yet.
+
+  @example
+  {% render 'sort-menu' %}
+{% enddoc %}
+
+<div class="dropdown">
+  <button class="dropdown__button" type="button" aria-expanded="false" aria-controls="sort-menu" data-sort-toggle>
+    <span>Sort by: <span data-sort-label>Popular</span></span>
+    {% render 'icon-chevron' %}
+  </button>
+
+  <div class="dropdown__panel" id="sort-menu" role="group" aria-label="Sort by" hidden>
+    <button class="dropdown__item" type="button" aria-current="true">
+      {% render 'icon-star' %}
+      <span class="dropdown__text">Popular</span>
+      <span class="dropdown__check">{% render 'icon-check' %}</span>
+    </button>
+    <button class="dropdown__item" type="button">
+      {% render 'icon-clock' %}
+      <span class="dropdown__text">Newest</span>
+      <span class="dropdown__check">{% render 'icon-check' %}</span>
+    </button>
+    <hr class="dropdown__divider">
+    <button class="dropdown__item" type="button">
+      {% render 'icon-arrow-up' %}
+      <span class="dropdown__text">Price: low to high</span>
+      <span class="dropdown__check">{% render 'icon-check' %}</span>
+    </button>
+    <button class="dropdown__item" type="button">
+      {% render 'icon-arrow-down' %}
+      <span class="dropdown__text">Price: high to low</span>
+      <span class="dropdown__check">{% render 'icon-check' %}</span>
+    </button>
+    <hr class="dropdown__divider">
+    <button class="dropdown__item" type="button">
+      {% render 'icon-tag' %}
+      <span class="dropdown__text">Biggest discount</span>
+      <span class="dropdown__check">{% render 'icon-check' %}</span>
+    </button>
+  </div>
+</div>

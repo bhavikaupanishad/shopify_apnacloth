@@ -116,6 +116,11 @@ ol {
   outline-offset: 2px;
 }
 
+/* Stops the page behind an open pop-up from scrolling */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* ---------- 3. Typography ---------- */
 body {
   display: flex;
@@ -479,13 +484,83 @@ a:hover {
   opacity: 1;
 }
 
-/* Select box */
-.select {
+/* Dropdown: a button that opens a rounded menu with icons */
+.dropdown {
+  position: relative;
+}
+
+.dropdown__button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   min-height: var(--tap-target);
   padding-inline: var(--space-3);
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background-color: var(--color-bg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dropdown__button .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition);
+}
+
+/* Arrow points up while the menu is open */
+.dropdown__button[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.dropdown__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 5;
+  width: 270px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  text-align: left;
+}
+
+.dropdown__item:hover,
+.dropdown__item[aria-current="true"] {
+  background-color: var(--color-surface);
+}
+
+.dropdown__item[aria-current="true"] {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Tick on the right, only on the selected row */
+.dropdown__check {
+  display: none;
+  margin-left: auto;
+}
+
+.dropdown__item[aria-current="true"] .dropdown__check {
+  display: block;
+}
+
+.dropdown__divider {
+  margin-block: var(--space-2);
+  border: 0;
+  border-top: 1px solid var(--color-border);
 }
 
 /* Colour dot */

@@ -1,15 +1,18 @@
 {% doc %}
-  Filter sidebar for the category page. Static: boxes can be ticked,
-  but they do not filter products yet.
+  Filters for the category page: a sidebar on desktop, a full-screen pop-up on mobile.
+  Static: boxes can be ticked, but they do not filter products yet.
 
   @example
   {% render 'filter-sidebar' %}
 {% enddoc %}
 
-<aside class="filters" aria-label="Filters">
+<dialog class="filters" id="filters" aria-label="Filters">
   <div class="filters__header">
+    <button class="filters__close" type="button" aria-label="Close filters" data-filters-close>
+      {% render 'icon-close' %}
+    </button>
     <h2 class="filters__title">Filters</h2>
-    <a class="filters__clear" href="#">Clear all</a>
+    <button class="filters__clear" type="button">Clear all</button>
   </div>
 
   <div class="filters__group" role="group" aria-label="Size">
@@ -125,4 +128,8 @@
       40% and above
     </label>
   </div>
-</aside>
+
+  <div class="filters__footer">
+    <button class="btn btn--primary btn--block" type="button" data-filters-close>Show products</button>
+  </div>
+</dialog>

@@ -1,4 +1,5 @@
 {{ 'section-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-collection.js' | asset_url }}" type="module"></script>
 
 <div class="collection">
   {% render 'breadcrumb', links: 'Home,Men', current: 'T-shirts' %}
@@ -39,16 +40,7 @@
             Black <span aria-hidden="true">✕</span>
           </button>
         </div>
-        <label class="collection__sort">
-          Sort by
-          <select class="select">
-            <option>Popular</option>
-            <option>Newest</option>
-            <option>Price: low to high</option>
-            <option>Price: high to low</option>
-            <option>Biggest discount</option>
-          </select>
-        </label>
+        {% render 'sort-menu' %}
       </div>
 
       <div class="grid grid--3">
@@ -69,11 +61,11 @@
 
   {% comment %} Mobile only: fixed above the bottom navigation {% endcomment %}
   <div class="filter-bar">
-    <button class="filter-bar__button" type="button">
+    <button class="filter-bar__button" type="button" aria-expanded="false" aria-controls="sort-menu" data-sort-toggle>
       {% render 'icon-sort' %}
       Sort
     </button>
-    <button class="filter-bar__button" type="button">
+    <button class="filter-bar__button" type="button" aria-haspopup="dialog" data-filters-open>
       {% render 'icon-filter' %}
       Filter (3)
     </button>

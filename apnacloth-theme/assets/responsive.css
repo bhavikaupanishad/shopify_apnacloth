@@ -222,9 +222,74 @@
     margin-top: var(--space-4);
   }
 
-  .filters,
-  .collection__toolbar {
+  .collection__applied,
+  .collection__toolbar .dropdown__button {
     display: none;
+  }
+
+  /* Only the Sort menu is left in the toolbar, so the toolbar needs no box */
+  .collection__toolbar {
+    display: contents;
+  }
+
+  /* Sort menu opens just above the Sort and Filter bar */
+  .collection__toolbar .dropdown__panel {
+    position: fixed;
+    top: auto;
+    right: var(--page-margin);
+    bottom: calc(var(--bottom-nav-height) + 76px);
+    left: var(--page-margin);
+    z-index: 15;
+    width: auto;
+  }
+
+  /* Filters: hidden until opened, then a full-screen pop-up */
+  .filters:not([open]) {
+    display: none;
+  }
+
+  .filters[open] {
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .filters__header,
+  .filters__footer {
+    position: sticky;
+    z-index: 1;
+    background-color: var(--color-bg);
+  }
+
+  .filters__header {
+    top: 0;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .filters__header + .filters__group {
+    border-top: 0;
+  }
+
+  .filters__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    border: 0;
+    background-color: transparent;
+  }
+
+  .filters__footer {
+    bottom: 0;
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
   }
 
   /* Chips scroll sideways, right up to the screen edges */
