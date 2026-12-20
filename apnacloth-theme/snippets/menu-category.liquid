@@ -1,32 +1,40 @@
 {% doc %}
-  Men or Women in the main menu, with its list of categories.
+  A main menu link that has more links under it, for example Men.
   Desktop: a dropdown, opened by assets/common.js.
   Mobile: opens inside the mobile menu, without JavaScript.
-  Every link opens the same sample category page for now.
 
-  @param {string} name - Menu name, for example "Men"
-  @param {string} items - Category names, separated by commas
-  @param {boolean} [is_active] - Underlines the menu name
+  @param {link} [link] - The menu link
+  @param {string} [name] - Sample menu name, used when there is no link
+  @param {string} [items] - Sample link names, separated by commas
   @param {boolean} [is_mobile] - Use the mobile version
 
   @example
-  {% render 'menu-category', name: 'Men', items: 'T-shirts,Shirts,Jeans', is_active: true %}
+  {% render 'menu-category', link: link %}
 {% enddoc %}
 
 {% liquid
+  assign title = link.title | default: name
+  assign url = link.url | default: routes.all_products_collection_url
   assign item_names = items | split: ','
-  assign menu_id = name | handleize | append: '-menu'
+  assign menu_id = title | handleize | append: '-menu'
+  assign is_active = false
+  if link.current or link.child_active
+    assign is_active = true
+  endif
 %}
 
 {% if is_mobile %}
   <details class="menu-links__group">
     <summary class="menu-links__link">
-      {{ name }}
+      {{ title | escape }}
       {% render 'icon-chevron' %}
     </summary>
-    <a class="menu-links__sublink" href="{{ routes.all_products_collection_url }}">All {{ name }}</a>
+    <a class="menu-links__sublink" href="{{ url }}">{{ 'menu.all' | t: name: title | escape }}</a>
+    {% for child in link.links %}
+      <a class="menu-links__sublink" href="{{ child.url }}">{{ child.title | escape }}</a>
+    {% endfor %}
     {% for item_name in item_names %}
-      <a class="menu-links__sublink" href="{{ routes.all_products_collection_url }}">{{ item_name }}</a>
+      <a class="menu-links__sublink" href="{{ url }}">{{ item_name }}</a>
     {% endfor %}
   </details>
 {% else %}
@@ -38,14 +46,19 @@
       aria-controls="{{ menu_id }}"
       data-dropdown-toggle
     >
-      {{ name }}
+      {{ title | escape }}
       {% render 'icon-chevron' %}
     </button>
-    <div class="dropdown__panel" id="{{ menu_id }}" role="group" aria-label="{{ name }}" hidden>
-      <a class="dropdown__item" href="{{ routes.all_products_collection_url }}">All {{ name }}</a>
+    <div class="dropdown__panel" id="{{ menu_id }}" role="group" aria-label="{{ title | escape }}" hidden>
+      <a class="dropdown__item" href="{{ url }}">{{ 'menu.all' | t: name: title | escape }}</a>
       <hr class="dropdown__divider">
+      {% for child in link.links %}
+        <a class="dropdown__item" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>
+          {{- child.title | escape -}}
+        </a>
+      {% endfor %}
       {% for item_name in item_names %}
-        <a class="dropdown__item" href="{{ routes.all_products_collection_url }}">{{ item_name }}</a>
+        <a class="dropdown__item" href="{{ url }}">{{ item_name }}</a>
       {% endfor %}
     </div>
   </div>

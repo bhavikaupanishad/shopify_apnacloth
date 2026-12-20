@@ -64,6 +64,7 @@
   "info": {
     "chips_menu": "Shows the menu links as round buttons under the title",
     "category_photo": "The icon shows until you add a photo",
+    "menu": "Put links under a link to make a dropdown. A link named Sale is red",
     "second_photo": "Optional. Two tall photos sit side by side"
   },
   "options": {

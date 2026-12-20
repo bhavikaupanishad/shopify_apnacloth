@@ -1,39 +1,45 @@
 {% doc %}
   Main menu. Used twice in the header: in the desktop row and in the mobile menu.
-  Static for now. "Men" is shown as active on collection and product pages.
+  Shows the menu picked in the theme editor (Header > Menu).
+  A link with more links under it opens as a dropdown. A link named "Sale" is red.
+  Until a menu is picked it shows sample links.
 
-  @param {boolean} [is_mobile] - Use the mobile version of Men and Women
+  @param {linklist} [menu] - The menu to show
+  @param {boolean} [is_mobile] - Use the mobile version of the dropdowns
 
   @example
-  {% render 'header-menu-links' %}
-  {% render 'header-menu-links', is_mobile: true %}
+  {% render 'header-menu-links', menu: section.settings.menu %}
+  {% render 'header-menu-links', menu: section.settings.menu, is_mobile: true %}
 {% enddoc %}
 
-{% liquid
-  assign men_active = false
-  if request.page_type == 'collection' or request.page_type == 'product'
-    assign men_active = true
-  endif
-%}
+{% assign all_url = routes.all_products_collection_url %}
 
 <ul class="menu-links">
-  <li>
-    {% render 'menu-category',
-      name: 'Men',
-      items: 'T-shirts,Shirts,Jeans,Trousers,Kurtas,Hoodies',
-      is_active: men_active,
-      is_mobile: is_mobile
-    %}
-  </li>
-  <li>
-    {% render 'menu-category',
-      name: 'Women',
-      items: 'Kurtas,Tops,Dresses,Jeans,T-shirts,Hoodies',
-      is_mobile: is_mobile
-    %}
-  </li>
-  <li><a class="menu-links__link" href="{{ routes.all_products_collection_url }}">New Arrivals</a></li>
-  <li><a class="menu-links__link" href="{{ routes.all_products_collection_url }}">Bestsellers</a></li>
-  <li><a class="menu-links__link" href="{{ routes.all_products_collection_url }}">Under ₹999</a></li>
-  <li><a class="menu-links__link menu-links__link--sale" href="{{ routes.all_products_collection_url }}">Sale</a></li>
+  {% if menu.links.size > 0 %}
+    {% for link in menu.links %}
+      <li>
+        {% if link.links.size > 0 %}
+          {% render 'menu-category', link: link, is_mobile: is_mobile %}
+        {% else %}
+          <a
+            class="menu-links__link{% if link.current %} menu-links__link--active{% endif %}{% if link.handle == 'sale' %} menu-links__link--sale{% endif %}"
+            href="{{ link.url }}"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- link.title | escape -}}
+          </a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  {% else %}
+    {% comment %} Sample links. Men, Women and Sale open all products until you pick a menu. {% endcomment %}
+    <li>{% render 'menu-category', name: 'Men', items: 'T-shirts,Shirts,Jeans,Trousers,Kurtas,Hoodies', is_mobile: is_mobile %}</li>
+    <li>{% render 'menu-category', name: 'Women', items: 'Kurtas,Tops,Dresses,Jeans,T-shirts,Hoodies', is_mobile: is_mobile %}</li>
+    <li><a class="menu-links__link" href="{{ all_url }}?sort_by=created-descending">{{ 'menu.new_arrivals' | t }}</a></li>
+    <li><a class="menu-links__link" href="{{ all_url }}?sort_by=best-selling">{{ 'menu.bestsellers' | t }}</a></li>
+    <li><a class="menu-links__link" href="{{ all_url }}?filter.v.price.lte=999">{{ 'menu.under_price' | t: price: '₹999' }}</a></li>
+    <li><a class="menu-links__link menu-links__link--sale" href="{{ all_url }}">{{ 'menu.sale' | t }}</a></li>
+  {% endif %}
 </ul>

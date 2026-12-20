@@ -19,7 +19,7 @@
         {% render 'icon-menu' %}
       </summary>
       <nav class="mobile-menu__panel" aria-label="Mobile menu">
-        {% render 'header-menu-links', is_mobile: true %}
+        {% render 'header-menu-links', menu: section.settings.menu, is_mobile: true %}
         <div class="mobile-menu__help">
           <a href="#">Track order</a>
           <a href="#">Help</a>
@@ -58,12 +58,20 @@
 
   {% comment %} Category menu row: tablet and desktop {% endcomment %}
   <nav class="header__nav container" aria-label="Categories">
-    {% render 'header-menu-links' %}
+    {% render 'header-menu-links', menu: section.settings.menu %}
   </nav>
 </header>
 
 {% schema %}
 {
-  "name": "t:general.header"
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "info": "t:info.menu"
+    }
+  ]
 }
 {% endschema %}
