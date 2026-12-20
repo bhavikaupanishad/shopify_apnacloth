@@ -89,7 +89,7 @@
 
 /*
  * Filter sidebar. It is a <dialog>, so on mobile the browser can open it
- * as a full-screen pop-up. Here it is a normal sidebar that stays on
+ * as a sheet from the bottom. Here it is a normal sidebar that stays on
  * screen while the products scroll.
  */
 .filters {
@@ -131,7 +131,7 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* Close and "Show products" buttons: only needed in the mobile pop-up */
+/* Close and "Show products" buttons: only needed in the mobile sheet */
 .filters__close,
 .filters__footer {
   display: none;
@@ -140,6 +140,17 @@
 .filters__group {
   padding: var(--space-4);
   border-top: 1px solid var(--color-border);
+}
+
+/* Filter name. On desktop it is only a title: the group is always open. */
+.filters__group-button {
+  list-style: none; /* hides the default arrow */
+  pointer-events: none;
+}
+
+.filters__group-button::-webkit-details-marker,
+.filters__group-button .icon {
+  display: none;
 }
 
 .filters__group-title {

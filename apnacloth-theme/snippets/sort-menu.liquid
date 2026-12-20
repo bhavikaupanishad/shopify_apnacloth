@@ -1,6 +1,6 @@
 {% doc %}
   "Sort by" button and its menu. On mobile the button is hidden and the
-  same menu is opened by the Sort button in the bottom bar.
+  same menu opens as a sheet from the bottom, with the Sort button in the bottom bar.
   Opened and closed by assets/common.js. Sorting is done in assets/section-collection.js.
 
   @param {string} sort_by - The sort order in use, for example "price-ascending"
@@ -47,6 +47,7 @@
   </button>
 
   <div class="dropdown__panel" id="sort-menu" role="group" aria-label="{{ 'collection.sort_by' | t }}" hidden>
+    <p class="dropdown__title">{{ 'collection.sort_by' | t }}</p>
     {% for value in sort_values %}
       <button class="dropdown__item" type="button" data-sort="{{ value }}"{% if value == sort_by %} aria-current="true"{% endif %}>
         {% case value %}

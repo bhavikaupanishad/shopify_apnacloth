@@ -21,7 +21,7 @@
   --color-border-strong: #c4c4c1; /* borders of inputs, sizes and chips */
   --color-success: #147a45; /* discount and good news */
   --color-danger: #d0121f; /* sale, sold out and bag number */
-  --color-backdrop: rgb(0 0 0 / 50%); /* dark layer behind the mobile menu */
+  --color-backdrop: rgb(0 0 0 / 50%); /* dark layer behind the mobile menu, filters and sort */
 
   /* Colour dots in the filters */
   --swatch-black: #111827;
@@ -63,6 +63,7 @@
   /* Border radius */
   --radius-sm: 8px;
   --radius-lg: 14px;
+  --radius-sheet: 24px 24px 0 0; /* mobile Filter and Sort sheets: round at the top only */
   --radius-full: 999px;
 
   /* Layout */
@@ -309,6 +310,7 @@ main:focus {
   border-radius: var(--radius-full);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
+  text-align: center;
   transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
@@ -740,6 +742,11 @@ a.suggestion:hover {
 
 .dropdown__item[aria-current="true"] {
   font-weight: var(--font-weight-semibold);
+}
+
+/* Title of the mobile Sort sheet: hidden here, shown in responsive.css */
+.dropdown__title {
+  display: none;
 }
 
 /* Tick on the right, only on the selected row */

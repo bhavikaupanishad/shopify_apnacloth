@@ -276,7 +276,7 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `add-to-bag.liquid`        | The form and button that add a product. Says "Sold out" when there is no stock. Can also show Buy now                                      | `product-card`, `product`                         |
 | `product-options.liquid`   | Size and colour buttons. A colour shows a photo when it has one                                                     | `product`                                         |
 | `breadcrumb.liquid`        | Home › Men › T-shirts                                                                                               | `collection`, `product`                           |
-| `filter-sidebar.liquid`    | All filters. On mobile it is a full-screen pop-up                                                                   | `collection`                                      |
+| `filter-sidebar.liquid`    | All filters. On mobile it is a sheet from the bottom                                                                 | `collection`                                      |
 | `filter-chip.liquid`       | One filter in use, with ✕ to remove it                                                                              | `collection`                                      |
 | `sort-menu.liquid`         | Sort button and its list                                                                                            | `collection`                                      |
 | `header-menu-links.liquid` | Main menu. Shows sample links until you pick a menu in the theme editor                                             | `header` (laptop and mobile menu)                 |

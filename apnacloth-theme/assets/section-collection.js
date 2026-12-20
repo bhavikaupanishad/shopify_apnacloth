@@ -1,4 +1,4 @@
-/* Category page: filters, sorting, "Load more" and the mobile Filter pop-up.
+/* Category page: filters, sorting, "Load more" and the mobile Filter sheet.
    Shopify does the filtering and sorting. This file asks for the section again
    with the new choice, and swaps only the parts that changed.
    Opening and closing the Sort menu is done in common.js. */
@@ -120,7 +120,16 @@ collection.addEventListener('click', (event) => {
   if (event.target.closest('[data-filters-close]')) filters.close();
 });
 
-// Close the pop-up if the screen becomes wide enough for the sidebar
+// A tap on the dark area above the sheet closes it
+filters.addEventListener('click', (event) => {
+  if (event.target === filters && event.clientY < filters.getBoundingClientRect().top) filters.close();
+});
+
+// Screen became wide enough for the sidebar: close the sheet and open every group
 window.matchMedia('(min-width: 768px)').addEventListener('change', (screen) => {
-  if (screen.matches) filters.close();
+  if (!screen.matches) return;
+  filters.close();
+  filters.querySelectorAll('details').forEach((group) => {
+    group.open = true;
+  });
 });

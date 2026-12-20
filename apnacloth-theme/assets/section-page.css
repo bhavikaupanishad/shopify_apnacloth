@@ -17,6 +17,11 @@
   margin-top: var(--space-4);
 }
 
+/* Space between two buttons */
+.text-page__article .btn + .btn {
+  margin-left: var(--space-1);
+}
+
 .text-page__form {
   display: grid;
   justify-items: start;

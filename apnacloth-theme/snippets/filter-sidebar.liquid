@@ -1,5 +1,5 @@
 {% doc %}
-  Filters for the category page: a sidebar on desktop, a full-screen pop-up on mobile.
+  Filters for the category page: a sidebar on desktop, a sheet from the bottom on mobile.
   The list of filters comes from Shopify (Search & Discovery app).
   assets/section-collection.js applies a choice as soon as it changes.
 
@@ -29,8 +29,12 @@
 
     {% for filter in collection.filters %}
       {% assign filter_name = filter.label | downcase %}
-      <div class="filters__group" role="group" aria-label="{{ filter.label | escape }}" data-update="{{ filter.param_name }}">
-        <h3 class="filters__group-title">{{ filter.label | escape }}</h3>
+      {% comment %} Always open on desktop. On mobile a tap on the name opens or closes it. {% endcomment %}
+      <details class="filters__group" data-update="{{ filter.param_name }}" open>
+        <summary class="filters__group-button">
+          <h3 class="filters__group-title">{{ filter.label | escape }}</h3>
+          {% render 'icon-chevron' %}
+        </summary>
 
         {% if filter.type == 'price_range' %}
           <div class="filters__price">
@@ -110,7 +114,7 @@
             </label>
           {% endfor %}
         {% endif %}
-      </div>
+      </details>
     {% endfor %}
 
     <div class="filters__footer">

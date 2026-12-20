@@ -277,7 +277,6 @@ Main colours: black `#121212`, grey text `#595959`, white `#ffffff`, light box `
 **Text and settings**
 
 - [ ] Fill in the Delivery and Contact settings
-- [ ] Replace `[X]` in "UP TO [X]% OFF" with the real discount
 - [ ] Write the refund, shipping and terms policies
 - [ ] Add the store description in **Online Store > Preferences**
 
