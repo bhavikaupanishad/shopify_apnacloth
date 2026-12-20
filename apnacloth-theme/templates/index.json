@@ -11,10 +11,81 @@
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {}
+      "settings": {
+        "image_1": "shopify://shop_images/image_1967ac19-bad7-4f48-97bc-581fc72d5289.png",
+        "image_2": "shopify://shop_images/navy-sample-jacket.png"
+      }
     },
     "category_tiles": {
       "type": "category-tiles",
+      "blocks": {
+        "tshirt": {
+          "type": "category",
+          "settings": {
+            "title": "T-shirts",
+            "icon": "tshirt"
+          }
+        },
+        "shirt": {
+          "type": "category",
+          "settings": {
+            "title": "Shirts",
+            "icon": "shirt"
+          }
+        },
+        "jeans": {
+          "type": "category",
+          "settings": {
+            "title": "Jeans",
+            "icon": "jeans"
+          }
+        },
+        "trousers": {
+          "type": "category",
+          "settings": {
+            "title": "Trousers",
+            "icon": "trousers"
+          }
+        },
+        "kurta": {
+          "type": "category",
+          "settings": {
+            "title": "Kurtas",
+            "icon": "kurta"
+          }
+        },
+        "dress": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "icon": "dress"
+          }
+        },
+        "top": {
+          "type": "category",
+          "settings": {
+            "title": "Tops",
+            "icon": "top"
+          }
+        },
+        "hoodie": {
+          "type": "category",
+          "settings": {
+            "title": "Hoodies",
+            "icon": "hoodie"
+          }
+        }
+      },
+      "block_order": [
+        "tshirt",
+        "shirt",
+        "jeans",
+        "trousers",
+        "kurta",
+        "dress",
+        "top",
+        "hoodie"
+      ],
       "settings": {}
     },
     "price_boxes": {
@@ -29,7 +100,10 @@
     },
     "promo_banners": {
       "type": "promo-banners",
-      "settings": {}
+      "settings": {
+        "men_image": "shopify://shop_images/navy-sample-jacket.png",
+        "women_image": "shopify://shop_images/beige-sample-cardigan.png"
+      }
     },
     "trust_bar": {
       "type": "trust-bar",

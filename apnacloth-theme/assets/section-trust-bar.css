@@ -17,7 +17,7 @@
 
 .trust-bar__item {
   padding: var(--space-5);
-  background-color: var(--color-bg);
+  background-color: var(--color-white);
 }
 
 .trust-bar__title {

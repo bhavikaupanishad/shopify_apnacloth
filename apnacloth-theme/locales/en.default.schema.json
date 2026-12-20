@@ -6,6 +6,7 @@
     "block": "Block",
     "blog": "Blog",
     "cart": "Cart",
+    "category": "Category",
     "collection": "Collection",
     "collections": "Collections",
     "collection_card": "Collection card",
@@ -41,22 +42,43 @@
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "icon": "Icon",
     "input_corner_radius": "Input corner radius",
     "layout_direction": "Layout direction",
+    "men_photo": "Men photo",
     "menu": "Menu",
+    "name": "Name",
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "photo": "Photo",
+    "photo_1": "Photo 1",
+    "photo_2": "Photo 2",
     "size_chart_page": "Size chart page",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
-    "text": "Text"
+    "text": "Text",
+    "women_photo": "Women photo"
+  },
+  "info": {
+    "category_photo": "The icon shows until you add a photo",
+    "second_photo": "Optional. Two tall photos sit side by side"
   },
   "options": {
     "alignment": {
       "left": "Left",
       "center": "Center",
       "right": "Right"
+    },
+    "clothes": {
+      "tshirt": "T-shirt",
+      "shirt": "Shirt",
+      "jeans": "Jeans",
+      "trousers": "Trousers",
+      "kurta": "Kurta",
+      "dress": "Dress",
+      "top": "Top",
+      "hoodie": "Hoodie"
     },
     "direction": {
       "horizontal": "Horizontal",

@@ -10,11 +10,51 @@
       <a class="btn btn--outline" href="{{ routes.all_products_collection_url }}">Shop Women</a>
     </div>
   </div>
-  <div class="hero__image placeholder placeholder--dark">Hero photo</div>
+  {% if section.settings.image_1 or section.settings.image_2 %}
+    <div class="hero__image">
+      {% if section.settings.image_1 %}
+        {{
+          section.settings.image_1
+          | image_url: width: 1600
+          | image_tag:
+            class: 'hero__photo',
+            widths: '400,600,800,1200,1600',
+            sizes: '(max-width: 767px) 50vw, 400px',
+            fetchpriority: 'high'
+        }}
+      {% endif %}
+      {% if section.settings.image_2 %}
+        {{
+          section.settings.image_2
+          | image_url: width: 1600
+          | image_tag:
+            class: 'hero__photo',
+            widths: '400,600,800,1200,1600',
+            sizes: '(max-width: 767px) 50vw, 400px',
+            loading: 'eager'
+        }}
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="hero__image placeholder placeholder--dark">Hero photo</div>
+  {% endif %}
 </div>
 
 {% schema %}
 {
-  "name": "Hero"
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "t:labels.photo_1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:labels.photo_2",
+      "info": "t:info.second_photo"
+    }
+  ]
 }
 {% endschema %}

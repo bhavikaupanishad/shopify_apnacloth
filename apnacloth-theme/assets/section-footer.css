@@ -37,6 +37,10 @@
   color: var(--color-text-muted);
 }
 
+.footer__link:hover {
+  color: var(--color-text);
+}
+
 .footer__bottom {
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);

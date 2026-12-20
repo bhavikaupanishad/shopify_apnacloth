@@ -83,7 +83,16 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.menu-links__link--active {
+/* Grey line on mouse over, dark line for the open menu and current page */
+.menu-links__link:hover {
+  border-bottom-color: var(--color-border-strong);
+  text-decoration: none;
+}
+
+.menu-links__link:active,
+.menu-links__link[aria-expanded="true"],
+.menu-links__link--active,
+.menu-links__link--active:hover {
   border-bottom-color: var(--color-primary);
 }
 

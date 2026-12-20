@@ -4,60 +4,101 @@
   <div class="section__header">
     <h2 class="heading">Shop by category</h2>
   </div>
+
   <ul class="category-tiles__list">
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        T-shirts
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Shirts
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Jeans
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Trousers
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Kurtas
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Dresses
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Tops
-      </a>
-    </li>
-    <li>
-      <a href="{{ routes.all_products_collection_url }}">
-        <div class="category-tiles__image placeholder">Photo</div>
-        Hoodies
-      </a>
-    </li>
+    {% for block in section.blocks %}
+      <li {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}">
+          <div class="category-tiles__image placeholder">
+            {% if block.settings.image %}
+              {{
+                block.settings.image
+                | image_url: width: 600
+                | image_tag:
+                  class: 'category-tiles__photo',
+                  alt: '',
+                  widths: '150,300,450,600',
+                  sizes: '(max-width: 1024px) 25vw, 140px',
+                  loading: 'lazy'
+              }}
+            {% else %}
+              {% render 'icon-clothes', name: block.settings.icon %}
+            {% endif %}
+          </div>
+          {{ block.settings.title | escape }}
+        </a>
+      </li>
+    {% endfor %}
   </ul>
 </div>
 
 {% schema %}
 {
-  "name": "Category tiles"
+  "name": "Category tiles",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "t:general.category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.name"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.photo",
+          "info": "t:info.category_photo"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:labels.icon",
+          "default": "tshirt",
+          "options": [
+            {
+              "value": "tshirt",
+              "label": "t:options.clothes.tshirt"
+            },
+            {
+              "value": "shirt",
+              "label": "t:options.clothes.shirt"
+            },
+            {
+              "value": "jeans",
+              "label": "t:options.clothes.jeans"
+            },
+            {
+              "value": "trousers",
+              "label": "t:options.clothes.trousers"
+            },
+            {
+              "value": "kurta",
+              "label": "t:options.clothes.kurta"
+            },
+            {
+              "value": "dress",
+              "label": "t:options.clothes.dress"
+            },
+            {
+              "value": "top",
+              "label": "t:options.clothes.top"
+            },
+            {
+              "value": "hoodie",
+              "label": "t:options.clothes.hoodie"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

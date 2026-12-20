@@ -19,7 +19,7 @@
 }
 
 .hero__label {
-  color: var(--color-danger);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
 }
@@ -47,4 +47,16 @@
 .hero__buttons .btn {
   min-height: 52px;
   padding-inline: var(--space-8);
+}
+
+/* One photo fills the space, two photos share it */
+.hero__image {
+  display: flex;
+}
+
+.hero__photo {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
 }

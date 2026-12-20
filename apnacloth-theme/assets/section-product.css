@@ -129,6 +129,10 @@
   border-radius: var(--radius-sm);
 }
 
+.colour-tile:hover .colour-tile__image {
+  border-color: var(--color-text-muted);
+}
+
 .colour-tile input:checked ~ .colour-tile__image {
   border-color: var(--color-primary);
 }

@@ -8,7 +8,21 @@
         <p class="promo-banner__text">T-shirts, shirts, jeans, kurtas</p>
         <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">Shop Men</a>
       </div>
-      <div class="placeholder placeholder--dark">Men photo</div>
+      {% if section.settings.men_image %}
+        <div class="promo-banner__image">
+          {{
+            section.settings.men_image
+            | image_url: width: 1000
+            | image_tag:
+              class: 'promo-banner__photo',
+              widths: '300,400,600,800,1000',
+              sizes: '(max-width: 767px) 45vw, 300px',
+              loading: 'lazy'
+          }}
+        </div>
+      {% else %}
+        <div class="placeholder placeholder--dark">Men photo</div>
+      {% endif %}
     </div>
     <div class="promo-banner">
       <div class="promo-banner__content">
@@ -16,13 +30,39 @@
         <p class="promo-banner__text">Kurtas, tops, dresses, jeans</p>
         <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">Shop Women</a>
       </div>
-      <div class="placeholder placeholder--dark">Women photo</div>
+      {% if section.settings.women_image %}
+        <div class="promo-banner__image">
+          {{
+            section.settings.women_image
+            | image_url: width: 1000
+            | image_tag:
+              class: 'promo-banner__photo',
+              widths: '300,400,600,800,1000',
+              sizes: '(max-width: 767px) 45vw, 300px',
+              loading: 'lazy'
+          }}
+        </div>
+      {% else %}
+        <div class="placeholder placeholder--dark">Women photo</div>
+      {% endif %}
     </div>
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "Promo banners"
+  "name": "Promo banners",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "men_image",
+      "label": "t:labels.men_photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "women_image",
+      "label": "t:labels.women_photo"
+    }
+  ]
 }
 {% endschema %}

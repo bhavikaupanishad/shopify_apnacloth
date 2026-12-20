@@ -380,3 +380,16 @@
     padding-bottom: calc(var(--bottom-nav-height) + 76px);
   }
 }
+
+/* Touch screens: a tapped button must not keep its mouse-over colours */
+@media (hover: none) and (pointer: coarse) {
+  .btn--primary:not(:active, :disabled):hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .btn--outline:not(:active, :disabled):hover {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+  }
+}

@@ -7,19 +7,19 @@
 /* ---------- 1. Variables ---------- */
 :root {
   /* Colours: change a colour here and it updates everywhere */
-  --color-primary: #111111;
-  --color-primary-hover: #3a3a3a;
-  --color-text: #111111;
-  --color-text-muted: #555555;
-  --color-bg: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-surface-alt: #fafafa;
-  --color-placeholder: #e8e8e8;
-  --color-border: #e5e5e5;
-  --color-border-strong: #cfcfcf;
-  --color-success: #147a45;
-  --color-danger: #d0121f;
-  --color-white: #ffffff;
+  --color-primary: #121212; /* black: buttons and selected items */
+  --color-primary-active: #3d3d3d; /* while pressing a black item */
+  --color-text: #121212; /* headings and normal text */
+  --color-text-muted: #595959; /* less important text */
+  --color-bg: #ffffff; /* page background */
+  --color-white: #ffffff; /* text on black, product cards, search box */
+  --color-surface: #f5f5f4; /* light boxes */
+  --color-surface-alt: #f5f5f4; /* footer */
+  --color-placeholder: #e8e8e6; /* empty photos, box on mouse over */
+  --color-border: #e3e3e1; /* thin lines */
+  --color-border-strong: #c4c4c1; /* borders of inputs, sizes and chips */
+  --color-success: #147a45; /* discount and good news */
+  --color-danger: #d0121f; /* sale, sold out and bag number */
 
   /* Colour dots in the filters */
   --swatch-black: #111827;
@@ -270,13 +270,19 @@ a:hover {
 }
 
 .btn--primary {
+  border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: var(--color-white);
 }
 
 .btn--primary:hover {
   text-decoration: none;
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.btn--primary:active {
+  background-color: var(--color-placeholder);
 }
 
 .btn--outline {
@@ -289,6 +295,10 @@ a:hover {
   text-decoration: none;
   background-color: var(--color-primary);
   color: var(--color-white);
+}
+
+.btn--outline:active {
+  background-color: var(--color-primary-active);
 }
 
 /* Looks like a link */
@@ -306,9 +316,10 @@ a:hover {
   padding-inline: var(--space-1); /* keeps long text on one line in narrow cards */
 }
 
+/* Dashed border, so it can not be mixed up with a working button */
 .btn:disabled {
-  border-color: var(--color-border);
-  background-color: var(--color-surface);
+  border: 1.5px dashed var(--color-border-strong);
+  background-color: transparent;
   color: var(--color-text-muted);
   cursor: not-allowed;
 }
@@ -321,7 +332,14 @@ a:hover {
   padding: 3px 3px 3px var(--space-4);
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-full);
+  background-color: var(--color-white);
   color: var(--color-text-muted);
+}
+
+/* Darker border on mouse over */
+.search-bar:hover,
+.input:hover {
+  border-color: var(--color-text-muted);
 }
 
 /* The whole box shows the focus border, so the input hides its own */
@@ -362,6 +380,19 @@ a:hover {
   background-color: transparent;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
+}
+
+/* The icon fills with a light shade on mouse over, darker while pressing */
+.icon-link:hover {
+  text-decoration: none;
+}
+
+.icon-link:hover .icon {
+  fill: var(--color-placeholder);
+}
+
+.icon-link:active .icon {
+  fill: var(--color-border-strong);
 }
 
 /* Number badge, for example on the Bag icon */
@@ -409,14 +440,21 @@ a:hover {
   background-color: var(--color-bg);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
 .chip:hover {
   border-color: var(--color-primary);
+  background-color: var(--color-surface);
   text-decoration: none;
 }
 
-.chip--active {
+.chip:active {
+  background-color: var(--color-placeholder);
+}
+
+.chip--active,
+.chip--active:hover {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: var(--color-white);
@@ -459,7 +497,18 @@ a:hover {
   border-radius: var(--radius-sm);
 }
 
-.size-box input:checked + .size-box__label {
+/* Mouse over and pressing, for sizes that can be chosen */
+.size-box input:enabled + .size-box__label:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.size-box input:enabled + .size-box__label:active {
+  background-color: var(--color-placeholder);
+}
+
+.size-box input:checked + .size-box__label,
+.size-box input:enabled:checked + .size-box__label {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: var(--color-white);
@@ -532,6 +581,13 @@ a:hover {
   transition: transform var(--transition);
 }
 
+/* Mouse over, and while the menu is open */
+.dropdown__button:hover,
+.dropdown__button[aria-expanded="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
 /* Arrow points up while the menu is open */
 .dropdown__button[aria-expanded="true"] .icon {
   transform: rotate(180deg);
@@ -567,6 +623,10 @@ a:hover {
 .dropdown__item[aria-current="true"] {
   background-color: var(--color-surface);
   text-decoration: none;
+}
+
+.dropdown__item:active {
+  background-color: var(--color-placeholder);
 }
 
 .dropdown__item[aria-current="true"] {
@@ -791,6 +851,16 @@ a:hover {
   padding: var(--space-2);
   border-radius: var(--radius-full);
   background-color: var(--color-bg);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.product-card__wishlist:hover .icon {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.product-card__wishlist:active .icon {
+  background-color: var(--color-primary-active);
 }
 
 /* Card with a border, used on the home page */
@@ -798,6 +868,12 @@ a:hover {
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  transition: border-color var(--transition);
+}
+
+.product-card--bordered:hover {
+  border-color: var(--color-text-muted);
 }
 
 .product-card--bordered .product-card__image {
