@@ -8,18 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
-    "hero": {
-      "type": "hero-banner",
-      "settings": {}
-    },
-    "category_grid": {
-      "type": "category-grid",
-      "settings": {}
-    }
-  },
-  "order": [
-    "hero",
-    "category_grid"
-  ]
+  "sections": {},
+  "order": []
 }
