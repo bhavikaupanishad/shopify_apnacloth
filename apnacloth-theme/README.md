@@ -1,160 +1,271 @@
-<h1 align="center" style="position: relative;">
-  <br>
-    <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
-  <br>
-  Shopify Skeleton Theme
-</h1>
+# apnaCloth theme
 
-A minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.
+The Shopify theme for apnaCloth, an online clothing store. It is written in Liquid, CSS and plain JavaScript, and started from Shopify's Skeleton theme. There is no build step: the files you edit are the files Shopify uses.
 
-<p align="center">
-  <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
-</p>
+**New to the code?** Read [CODE_GUIDE.md](CODE_GUIDE.md). It explains every file, how the code works and how to make common changes.
 
-## Getting started
+- [Run the theme](#run-the-theme)
+- [Folders](#folders)
+- [How a page is built](#how-a-page-is-built)
+- [Pages and their files](#pages-and-their-files)
+- [How each feature works](#how-each-feature-works)
+- [CSS files](#css-files)
+- [Snippets](#snippets)
+- [Where to change things](#where-to-change-things)
+- [Code rules](#code-rules)
+- [Before the store opens](#before-the-store-opens)
 
-### Prerequisites
+## Run the theme
 
-Before starting, ensure you have the latest Shopify CLI installed:
-
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
-
-If you use VS Code:
-
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
-
-### Clone
-
-Clone this repository using Git or Shopify CLI:
+You need [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) and access to the store. Run these commands inside the `apnacloth-theme` folder:
 
 ```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
+shopify theme dev      # preview at http://127.0.0.1:9292
+shopify theme check    # find mistakes in the code
 ```
 
-### Preview
+If the preview shows "Upload Errors" or a 502 page, reload it. If that does not help, stop `shopify theme dev` and start it again.
 
-Preview this theme using Shopify CLI:
+## Folders
 
-```bash
-shopify theme dev
+| Folder | What is inside |
+| --- | --- |
+| `layout/` | The frame around every page: `<head>`, header, footer, CSS and JavaScript |
+| `templates/` | One file for each type of page. It lists the sections on that page |
+| `sections/` | The large parts of a page, for example the hero or the product page |
+| `snippets/` | Small parts used in many places, for example the product card and icons |
+| `blocks/` | Two simple blocks (group, text) for the "Custom section" in the theme editor |
+| `assets/` | CSS and JavaScript files |
+| `locales/` | All text: `en.default.json` for the website, `en.default.schema.json` for the theme editor |
+| `config/` | Theme settings: `settings_schema.json` is the list, `settings_data.json` holds the saved values |
+
+## How a page is built
+
+This example shows the home page. Every other page works the same way.
+
+```mermaid
+flowchart TD
+  A[Customer opens the home page] --> B[templates/index.json<br>lists the sections]
+  B --> C[sections/hero.liquid, bestsellers.liquid ...]
+  C --> D[snippets/product-card.liquid]
+  D --> E[snippets/price, rating, add-to-bag, icon-wishlist]
+  C --> F[layout/theme.liquid<br>adds header, footer, CSS and JavaScript]
+  F --> G[Finished page]
 ```
 
-## Theme architecture
+`layout/theme.liquid` loads these on every page:
 
-```bash
-.
-├── assets          # Stores static assets (CSS, JS, images, fonts, etc.)
-├── blocks          # Reusable, nestable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level wrappers for pages (layout templates)
-├── locales         # Translation files for theme internationalization
-├── sections        # Modular full-width page components
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Templates combining sections to define page structures
-```
+- **CSS:** `common.css` first and `responsive.css` last
+- **JavaScript:** `locomotive-scroll.min.js`, `common.js`, `bag.js`, `wishlist.js`, `search.js`
+- **Page parts:** header, footer, the "added to bag" box (`bag-notice`) and the mobile bottom menu (`bottom-nav`)
 
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
+The password page uses its own smaller frame, `layout/password.liquid`. The gift card page, `templates/gift_card.liquid`, is a complete page without a frame.
 
-### Templates
+## Pages and their files
 
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what's rendered on each type of page in a theme.
+| Page | Template | Section | Own CSS and JavaScript |
+| --- | --- | --- | --- |
+| Home | `index.json` | See the next table | See the next table |
+| Category | `collection.json` | `collection` | `section-collection.css`, `section-collection.js` |
+| Product | `product.json` | `product` | `section-product.css`, `section-product.js` |
+| Bag | `cart.json` | `cart` | `section-cart.css`, `section-cart.js` |
+| Search results | `search.json` | `search` | `section-search.css` |
+| Wishlist | `search.wishlist.json` | `wishlist` | `section-search.css` |
+| All categories | `list-collections.json` | `collections` | `section-search.css` |
+| Normal page | `page.json` | `page` | `section-page.css` |
+| Contact | `page.contact.json` | `contact` | `section-page.css` |
+| Blog | `blog.json` | `blog` | `section-page.css` |
+| Blog article | `article.json` | `article` | `section-page.css` |
+| Password | `password.json` | `password` | `section-page.css` |
+| Page not found | `404.json` | `404` | None (uses `common.css`) |
 
-The Skeleton Theme scaffolds [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) to make it easy for merchants to customize their store.
+The home page has these sections, from the `sections/` folder:
 
-None of the template types are required, and not all of them are included in the Skeleton Theme. Refer to the [template types reference](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) for a full list.
+| Section | What it shows | CSS |
+| --- | --- | --- |
+| `hero` | Large first banner | `section-hero.css` |
+| `category-tiles` | Links to categories | `section-category-tiles.css` |
+| `price-boxes` | Links by price | `section-price-boxes.css` |
+| `bestsellers` | Product cards from one collection | `common.css` |
+| `promo-banners` | Men and women banners | `section-promo-banners.css` |
+| `trust-bar` | Short delivery and payment facts | `section-trust-bar.css` |
 
-### Sections
+The header (`header.liquid`, `section-header.css`) and footer (`footer.liquid`, `section-footer.css`) are added by `header-group.json` and `footer-group.json`.
 
-[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) are Liquid files that allow you to create reusable modules of content that can be customized by merchants. They can also include blocks which allow merchants to add, remove, and reorder content within a section.
+## How each feature works
 
-Sections are made customizable by including a `{% schema %}` in the body. For more information, refer to the [section schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema).
+JavaScript finds HTML by `data-` attributes, such as `data-bag-form`. If you remove or rename one in Liquid, change it in the JavaScript file too.
 
-### Blocks
+### Add to bag
 
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) let developers create flexible layouts by breaking down sections into smaller, reusable pieces of Liquid. Each block has its own set of settings, and can be added, removed, and reordered within a section.
+Files: `snippets/add-to-bag.liquid` → `assets/bag.js` → `snippets/bag-notice.liquid`
 
-Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
+1. The customer clicks **Add to bag**.
+2. `bag.js` sends the product to Shopify (`/cart/add.js`).
+3. It reads the bag again. If the bag holds more than the stock, it lowers the quantity.
+4. It updates the number on the bag icon and shows the "added" box for 6 seconds.
 
-## Schemas
+Without JavaScript, the button opens the bag page.
 
-When developing components defined by schema settings, we recommend these guidelines to simplify your code:
+### Bag page
 
-- **Single property settings**: For settings that correspond to a single CSS property, use CSS variables:
+Files: `sections/cart.liquid`, `assets/section-cart.js`
 
-  ```liquid
-  <div class="collection" style="--gap: {{ block.settings.gap }}px">
-    ...
-  </div>
+1. The customer presses + or −, types a quantity, or presses **Remove**.
+2. The script waits 350 ms, so several fast clicks become one request.
+3. It sends the new quantity to Shopify (`/cart/change.js`).
+4. It loads the section again and replaces the old HTML, so prices always come from Shopify.
 
-  {% stylesheet %}
-    .collection {
-      gap: var(--gap);
-    }
-  {% endstylesheet %}
+### Filter, sort and load more
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "range",
-      "label": "gap",
-      "id": "gap",
-      "min": 0,
-      "max": 100,
-      "unit": "px",
-      "default": 0,
-    }]
-  }
-  {% endschema %}
-  ```
+Files: `sections/collection.liquid`, `snippets/filter-sidebar.liquid`, `snippets/sort-menu.liquid`, `assets/section-collection.js`
 
-- **Multiple property settings**: For settings that control multiple CSS properties, use CSS classes:
+1. The customer picks a filter or a sort order, or presses **Load more**.
+2. The script asks Shopify for only this section, with the new choice in the link.
+3. It replaces the parts marked `data-update`.
+4. It changes the page address, so the Back button and shared links work.
 
-  ```liquid
-  <div class="collection {{ block.settings.layout }}">
-    ...
-  </div>
+On mobile, the filters open as a full-screen pop-up. The list of filters comes from Shopify's Search & Discovery app.
 
-  {% stylesheet %}
-    .collection--full-width {
-      /* multiple styles */
-    }
-    .collection--narrow {
-      /* multiple styles */
-    }
-  {% endstylesheet %}
+### Size and colour on the product page
 
-  {% schema %}
-  {
-    "settings": [{
-      "type": "select",
-      "id": "layout",
-      "label": "layout",
-      "values": [
-        { "value": "collection--full-width", "label": "t:options.full" },
-        { "value": "collection--narrow", "label": "t:options.narrow" }
-      ]
-    }]
-  }
-  {% endschema %}
-  ```
+Files: `snippets/product-options.liquid`, `assets/section-product.js`
 
-## CSS & JavaScript
+1. The customer chooses a size or colour.
+2. The script loads the product section for that choice.
+3. It replaces the photos, price, options and buttons.
+4. It adds `?variant=` to the page address, so the link opens the same choice.
 
-For CSS and JavaScript, we recommend using the [`{% stylesheet %}`](https://shopify.dev/docs/api/liquid/tags#stylesheet) and [`{% javascript %}`](https://shopify.dev/docs/api/liquid/tags/javascript) tags. They can be included multiple times, but the code will only appear once.
+### Search
 
-### `critical.css`
+Files: `assets/search.js`, `sections/predictive-search.liquid`, `sections/search.liquid`
 
-The Skeleton Theme explicitly separates essential CSS necessary for every page into a dedicated `critical.css` file.
+1. The customer types 2 or more letters.
+2. The script waits 250 ms, then shows up to 4 products under the search box.
+3. Pressing Enter opens the results page, with 12 products on each page.
 
-## Contributing
+### Wishlist
 
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
+Files: `assets/wishlist.js`, `sections/wishlist.liquid`, `templates/search.wishlist.json`
 
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
+1. Pressing a heart saves the product id in the browser (`localStorage`, key `apnacloth-wishlist`).
+2. The wishlist page asks Shopify's search for those ids and shows the products.
 
-## License
+It keeps up to 50 products, newest first. The list stays in one browser: it does not follow the customer to another phone or computer.
 
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+### Menus and dropdowns
+
+Files: `snippets/header-menu-links.liquid`, `snippets/menu-category.liquid`, `snippets/account-menu.liquid`, `assets/common.js`
+
+- A button with `data-dropdown-toggle` opens the box named in its `aria-controls`.
+- Escape or a click outside closes it.
+- A menu link with more links under it becomes a dropdown. A link named "Sale" is red.
+
+`common.js` also starts smooth scrolling (Locomotive Scroll).
+
+## CSS files
+
+| File | What it holds |
+| --- | --- |
+| `common.css` | Variables, basic styles and parts used on many pages, such as buttons and product cards |
+| `section-*.css` | Styles for one section or a small group of pages. Loaded only where needed |
+| `responsive.css` | All screen-size rules: tablet (1024px and smaller), mobile (767px and smaller) and touch screens |
+
+## Snippets
+
+| Snippet | What it does | Used in |
+| --- | --- | --- |
+| `product-card` | Photo, rating, heart, name, price and sizes | Bestsellers, category, search, wishlist |
+| `price` | Price, MRP and discount | Product card, product, bag |
+| `rating` | Star rating. Hidden until a reviews app saves ratings | Product card, product |
+| `add-to-bag` | "Add to bag" or "Sold out" button | Product card, product |
+| `product-options` | Size and colour choices | Product |
+| `breadcrumb` | Home › Men › T-shirts | Category, product |
+| `filter-sidebar`, `filter-chip`, `sort-menu` | Filters, filters in use, sort menu | Category |
+| `header-menu-links`, `menu-category` | Main menu and its dropdowns | Header |
+| `account-menu` | Log in, orders, wishlist and help | Header |
+| `bag-notice` | "Added to bag" box | Every page with the main frame |
+| `bottom-nav` | Mobile bottom menu | Every page with the main frame |
+| `css-variables` | Loads the font picked in Theme settings | Layouts, gift card |
+| `meta-tags` | Page title, description and sharing information | Layouts, gift card |
+| `icon-*` | One icon in each file | Many places |
+
+## Where to change things
+
+### In the theme editor, without code
+
+| To change | Go to |
+| --- | --- |
+| Font | Theme settings > Typography |
+| Browser tab icon | Theme settings > Browser tab |
+| WhatsApp number and email | Theme settings > Contact |
+| Delivery days and free delivery amount | Theme settings > Delivery |
+| Main menu | Header > Menu |
+| Footer links | Footer |
+| Home banners: photos, text and links | Home page > Hero, Promo banners |
+| Category tiles and bestsellers | Home page > that section |
+| Category shortcuts above the products | Category page > Collection |
+| Size chart | Product page > Product |
+
+The delivery settings only change the text on the website. Set the real delivery charges in Shopify admin under **Settings > Shipping and delivery**.
+
+If a home page link is empty, it opens the collection with the handle `men` or `women`. If there is no such collection, it opens all products.
+
+### In Shopify admin
+
+| To show | Add |
+| --- | --- |
+| Fabric, fit, sleeve and wash care | Product metafields `custom.fabric`, `custom.fit`, `custom.sleeve`, `custom.wash_care` |
+| Star ratings | A reviews app that saves `reviews.rating` and `reviews.rating_count` |
+| Policy links in the footer | Policies in **Settings > Policies** |
+| Filters | Filters in the Search & Discovery app |
+
+### In the code
+
+| To change | File |
+| --- | --- |
+| Colours, text sizes, spacing, round corners | `:root` at the top of `assets/common.css` |
+| Sizes on tablet and mobile | `assets/responsive.css` |
+| Any text on the website | `locales/en.default.json` |
+
+Main colours: black `#121212`, grey text `#595959`, white `#ffffff`, light box `#f5f5f4`, green `#147a45` for discounts, red `#d0121f` for sale and sold out.
+
+## Code rules
+
+- Use the variables in `common.css`. Do not write colours or sizes by hand.
+- Look for an existing snippet or class before making a new one.
+- Put all screen-size rules in `responsive.css`.
+- Name classes in BEM style: `product-card__name`, `btn--primary`.
+- No inline styles, and no `!important` unless there is no other way.
+- Put website text in `locales/en.default.json`, not in Liquid.
+- Start every snippet with a `{% doc %}` comment that says what it does.
+- Make buttons and links at least 44px high on touch screens, and usable with a keyboard.
+- Run `shopify theme check` before you commit.
+
+## Before the store opens
+
+**Products and menus**
+
+- [ ] Set sample products to draft: snowboards, ski wax, gift card and the first test product
+- [ ] Correct the Hoodie, Cardigan, coat and jacket photos
+- [ ] Create the Men, Women, Sale and category collections
+- [ ] Correct the misspelled links in the main menu, then pick the menu in Header
+
+**Text and settings**
+
+- [ ] Fill in the Delivery and Contact settings
+- [ ] Replace `[X]` in "UP TO [X]% OFF" with the real discount
+- [ ] Write the refund, shipping and terms policies
+- [ ] Add the store description in **Online Store > Preferences**
+
+**Payment and delivery**
+
+- [ ] Turn on cash on delivery and set the delivery charges
+
+**Still to test**
+
+- [ ] A full test order, including checkout and payment
+- [ ] Customer log in
+- [ ] Sending the contact form
+- [ ] Opening the store with its password
+- [ ] Page speed on the live store
