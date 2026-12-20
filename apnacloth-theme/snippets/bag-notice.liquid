@@ -1,0 +1,26 @@
+{% doc %}
+  Small box that says a product was added to the bag, or why it was not.
+  Filled in and shown by assets/bag.js.
+
+  @example
+  {% render 'bag-notice' %}
+{% enddoc %}
+
+<div class="bag-notice" aria-live="polite" data-bag-notice data-cart-url="{{ routes.cart_url }}">
+  <div class="bag-notice__box" hidden>
+    <div class="bag-notice__header">
+      <p class="bag-notice__title" data-notice-title data-added-text="{{ 'cart.added' | t }}"></p>
+      <button class="bag-notice__close" type="button" aria-label="{{ 'cart.close' | t }}" data-notice-close>
+        {% render 'icon-close' %}
+      </button>
+    </div>
+    <div class="bag-notice__product" data-notice-product>
+      <img class="bag-notice__image" width="64" height="80" alt="" data-notice-image>
+      <div>
+        <p class="bag-notice__name" data-notice-name></p>
+        <p class="bag-notice__variant" data-notice-variant></p>
+      </div>
+    </div>
+    <a class="btn btn--primary btn--block" href="{{ routes.cart_url }}">{{ 'cart.view_bag' | t }}</a>
+  </div>
+</div>

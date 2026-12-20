@@ -1,0 +1,26 @@
+{% doc %}
+  "Add to bag" button. Says "Sold out" when the variant can not be bought.
+  assets/bag.js adds the product without leaving the page.
+  Without JavaScript the form opens the bag page.
+
+  @param {product} product - The product
+  @param {variant} variant - The size and colour to add
+  @param {string} form_id - Unique id for this form on the page
+  @param {string} [css_class] - Class for the form
+
+  @example
+  {% render 'add-to-bag', product: product, variant: variant, form_id: 'product-form' %}
+{% enddoc %}
+
+{% form 'product', product, id: form_id, class: css_class, data-bag-form: '' %}
+  <input type="hidden" name="id" value="{{ variant.id }}">
+  <button
+    class="btn btn--primary btn--block"
+    type="submit"
+    {% unless variant.available %}
+      disabled
+    {% endunless %}
+  >
+    {% if variant.available %}{{ 'product.add_to_bag' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}
+  </button>
+{% endform %}

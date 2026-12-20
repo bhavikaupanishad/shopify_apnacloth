@@ -35,6 +35,6 @@ product.addEventListener('change', async (event) => {
 
   // Keep the keyboard position, and put the choice in the address so it can be shared
   document.getElementById(focusId)?.focus();
-  const variantId = product.querySelector('[data-variant-id]').dataset.variantId;
+  const variantId = product.querySelector('[data-bag-form] [name="id"]').value;
   window.history.replaceState({}, '', `${product.dataset.url}?variant=${variantId}`);
 });

@@ -47,10 +47,11 @@
         {% render 'icon-wishlist' %}
         <span class="icon-link__label">Wishlist</span>
       </a>
-      <a class="icon-link" href="#" aria-label="Bag, 2 items">
+      <a class="icon-link" href="{{ routes.cart_url }}">
         {% render 'icon-bag' %}
-        <span class="icon-link__label">Bag</span>
-        <span class="count-badge">2</span>
+        <span class="icon-link__label" aria-hidden="true">{{ 'cart.bag' | t }}</span>
+        <span class="visually-hidden">{{ 'cart.bag' | t }}</span>
+        <span class="count-badge" data-bag-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
       </a>
     </div>
   </div>

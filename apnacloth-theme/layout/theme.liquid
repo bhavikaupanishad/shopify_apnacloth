@@ -13,6 +13,9 @@
     {% # Dropdown menus and smooth scrolling %}
     <script src="{{ 'common.js' | asset_url }}" defer></script>
 
+    {% # Add to bag %}
+    <script src="{{ 'bag.js' | asset_url }}" type="module"></script>
+
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
 
@@ -27,6 +30,8 @@
     </main>
 
     {% sections 'footer-group' %}
+
+    {% render 'bag-notice' %}
 
     {% # Mobile only %}
     {% render 'bottom-nav' %}

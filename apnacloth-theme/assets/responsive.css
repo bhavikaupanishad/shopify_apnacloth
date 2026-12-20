@@ -77,6 +77,11 @@
     align-items: center;
     min-height: var(--tap-target);
   }
+
+  /* Bag page: totals below the products */
+  .cart__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Mobile: up to 767px ---------- */
@@ -318,6 +323,38 @@
 
   .filter-bar {
     display: grid;
+  }
+
+  /* Bag: total in the top corner, quantity under the name */
+  .cart-item {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    row-gap: 0;
+  }
+
+  .cart-item__photo {
+    grid-row: span 2;
+  }
+
+  .cart-item__info {
+    padding-bottom: var(--space-2);
+  }
+
+  .cart-item__actions {
+    flex-flow: row wrap;
+    grid-column: 2 / -1;
+    gap: 0 var(--space-4);
+  }
+
+  .cart-item__total {
+    grid-row: 1;
+    grid-column: 3;
+    padding-top: 0;
+  }
+
+  .bag-notice {
+    left: var(--page-margin);
+    width: auto;
   }
 
   /* Product page: one column, photos in a swipe row */

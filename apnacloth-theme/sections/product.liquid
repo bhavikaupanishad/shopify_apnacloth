@@ -88,18 +88,9 @@
         </div>
       {% endunless %}
 
-      {% comment %} On mobile these buttons are fixed at the bottom. Add to bag is connected in the cart step. {% endcomment %}
+      {% comment %} On mobile these buttons are fixed at the bottom. {% endcomment %}
       <div class="product__buttons" data-update="buttons">
-        <button
-          class="btn btn--primary"
-          type="button"
-          data-variant-id="{{ variant.id }}"
-          {% unless variant.available %}
-            disabled
-          {% endunless %}
-        >
-          {% if variant.available %}{{ 'product.add_to_bag' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}
-        </button>
+        {% render 'add-to-bag', product: product, variant: variant, form_id: 'product-form' %}
         <button class="btn btn--outline" type="button">
           {% render 'icon-wishlist' %}
           {{ 'product.wishlist' | t }}

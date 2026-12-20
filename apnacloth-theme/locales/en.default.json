@@ -14,10 +14,30 @@
     "comment_form_title": "Add a comment"
   },
   "cart": {
+    "added": "Added to your bag",
+    "bag": "Bag",
     "checkout": "Checkout",
-    "title": "Cart",
+    "close": "Close",
+    "continue_shopping": "Continue shopping",
+    "empty": "Your bag is empty.",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "less": "One less",
+    "more": "One more",
+    "note_taxes_extra": "Taxes and delivery are added at checkout.",
+    "note_taxes_included": "Taxes included. Delivery is added at checkout.",
+    "quantity": "Quantity",
+    "quantity_for": "Quantity of {{ name }}",
+    "remove": "Remove",
+    "remove_item": "Remove {{ name }}",
+    "subtotal": "Subtotal",
+    "summary": "Order summary",
+    "title": "Your bag",
+    "total": "Total",
     "update": "Update",
-    "remove": "Remove"
+    "view_bag": "View bag"
   },
   "customers": {
     "login": {

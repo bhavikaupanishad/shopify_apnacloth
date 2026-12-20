@@ -324,6 +324,11 @@ a:hover {
   cursor: not-allowed;
 }
 
+/* While a product is being added to the bag */
+.btn[aria-busy="true"] {
+  opacity: 0.6;
+}
+
 /* Search bar: icon + input + button in one box */
 .search-bar {
   display: flex;
@@ -882,6 +887,75 @@ a:hover {
 
 .product-card--bordered .product-card__info {
   padding: var(--space-3);
+}
+
+/* "Added to your bag" box, top right corner */
+.bag-notice {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--page-margin);
+  z-index: 30;
+  width: 340px;
+}
+
+.bag-notice__box {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.bag-notice__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.bag-notice__title,
+.bag-notice__name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.bag-notice__close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin-right: calc(var(--space-3) * -1);
+  border: 0;
+  background-color: transparent;
+}
+
+.bag-notice__product {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.bag-notice__product[hidden] {
+  display: none;
+}
+
+.bag-notice__image {
+  flex-shrink: 0;
+  width: 64px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.bag-notice__image[hidden] {
+  display: none;
+}
+
+.bag-notice__variant {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
 /* Bottom navigation: hidden here, shown on mobile in responsive.css */
