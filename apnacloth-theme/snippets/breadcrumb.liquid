@@ -1,24 +1,20 @@
 {% doc %}
   Breadcrumb, for example: Home › Men › T-shirts
 
-  @param {string} links - Names of the parent pages, separated by commas. The first one is Home.
   @param {string} current - Name of the current page
+  @param {string} [parent_title] - Name of the page before it
+  @param {string} [parent_url] - Link to the page before it
 
   @example
-  {% render 'breadcrumb', links: 'Home,Men', current: 'T-shirts' %}
+  {% render 'breadcrumb', parent_title: collection.title, parent_url: collection.url, current: product.title %}
 {% enddoc %}
-
-{% assign link_names = links | split: ',' %}
 
 <nav aria-label="Breadcrumb">
   <ol class="breadcrumb">
-    {% for link_name in link_names %}
-      {% if forloop.first %}
-        <li class="breadcrumb__item"><a href="{{ routes.root_url }}">{{ link_name }}</a></li>
-      {% else %}
-        <li class="breadcrumb__item"><a href="{{ routes.all_products_collection_url }}">{{ link_name }}</a></li>
-      {% endif %}
-    {% endfor %}
-    <li class="breadcrumb__item" aria-current="page">{{ current }}</li>
+    <li class="breadcrumb__item"><a href="{{ routes.root_url }}">{{ 'product.home' | t }}</a></li>
+    {% if parent_title != blank %}
+      <li class="breadcrumb__item"><a href="{{ parent_url }}">{{ parent_title | escape }}</a></li>
+    {% endif %}
+    <li class="breadcrumb__item" aria-current="page">{{ current | escape }}</li>
   </ol>
 </nav>

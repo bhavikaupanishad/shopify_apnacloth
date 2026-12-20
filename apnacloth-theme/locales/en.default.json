@@ -42,6 +42,43 @@
     "password": "Password",
     "enter": "Enter"
   },
+  "product": {
+    "add_to_bag": "Add to bag",
+    "add_to_wishlist": "Add {{ name }} to wishlist",
+    "choose_option": "Select {{ option }}",
+    "cod": "Cash on Delivery available",
+    "delivery_by": "Get it by",
+    "delivery_title": "Delivery options",
+    "details": "Product details",
+    "discount": "{{ percent }}% off",
+    "easy_returns": "Easy 7-day return & exchange",
+    "from": "From",
+    "home": "Home",
+    "low_stock": "Only {{ count }} left",
+    "mrp": "MRP",
+    "no_photo": "No photo yet",
+    "photos": "Product photos",
+    "pincode": "Pincode",
+    "pincode_check": "Check",
+    "pincode_placeholder": "Enter pincode",
+    "ratings": "ratings",
+    "select_options": "Select options",
+    "size_chart": "Size chart",
+    "sizes": "Sizes:",
+    "sold_out": "Sold out",
+    "taxes_included": "Inclusive of all taxes",
+    "wishlist": "Wishlist"
+  },
+  "product_details": {
+    "fabric": "Fabric",
+    "fit": "Fit",
+    "sleeve": "Sleeve",
+    "wash_care": "Wash care"
+  },
+  "home": {
+    "bestsellers": "Bestsellers",
+    "view_all": "View all"
+  },
   "search": {
     "title": "Search",
     "placeholder": "Search articles, pages, or products",

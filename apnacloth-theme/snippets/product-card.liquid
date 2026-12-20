@@ -1,32 +1,73 @@
 {% doc %}
-  Product card: image, rating, wishlist button, name and price.
+  Product card: photo, rating, wishlist button, name, price and sizes.
 
-  @param {string} name - Product name
-  @param {string} [note] - Small line under the price, for example sizes
+  @param {product} product - The product to show
   @param {boolean} [is_home_card] - Adds a border and an "Add to bag" button
 
   @example
-  {% render 'product-card', name: 'Oversized Cotton T-shirt', note: 'Sizes: S M L XL', is_home_card: true %}
+  {% render 'product-card', product: product, is_home_card: true %}
 {% enddoc %}
 
-{% comment %} Static: every card opens the first product in the store {% endcomment %}
-{% assign product_url = collections.all.products.first.url | default: '#' %}
+{% assign size_option = product.options_by_name['Size'] %}
 
 <article class="product-card{% if is_home_card %} product-card--bordered{% endif %}">
-  <div class="product-card__image placeholder">Product photo</div>
-  {% render 'rating' %}
-  <button class="product-card__wishlist" type="button" aria-label="Add {{ name }} to wishlist">
+  {% if product.featured_image %}
+    {% assign image_alt = product.featured_image.alt | default: product.title %}
+    {{
+      product.featured_image
+      | image_url: width: 800
+      | image_tag:
+        class: 'product-card__image',
+        alt: image_alt,
+        widths: '200,300,400,600,800',
+        sizes: '(max-width: 767px) 50vw, 300px',
+        loading: 'lazy'
+    }}
+  {% else %}
+    <div class="product-card__image placeholder">{{ 'product.no_photo' | t }}</div>
+  {% endif %}
+
+  {% render 'rating', product: product %}
+  <button
+    class="product-card__wishlist"
+    type="button"
+    aria-label="{{ 'product.add_to_wishlist' | t: name: product.title | escape }}"
+  >
     {% render 'icon-wishlist' %}
   </button>
 
   <div class="product-card__info">
-    <h3 class="product-card__name"><a href="{{ product_url }}">{{ name }}</a></h3>
-    {% render 'price' %}
-    {% if note %}
-      <p class="product-card__note">{{ note }}</p>
+    <h3 class="product-card__name"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {% render 'price',
+      price: product.price,
+      compare_at_price: product.compare_at_price,
+      show_from: product.price_varies
+    %}
+
+    {% if product.available == false %}
+      <p class="product-card__note product-card__note--sold-out">{{ 'product.sold_out' | t }}</p>
+    {% elsif size_option %}
+      <p class="product-card__note">
+        {{ 'product.sizes' | t }}
+        {% for value in size_option.values %}{{ value | escape }} {% endfor %}
+      </p>
     {% endif %}
+
+    {% comment %} Add to bag is connected in the cart step {% endcomment %}
     {% if is_home_card %}
-      <button class="product-card__button btn btn--outline btn--block" type="button">Add to bag</button>
+      {% if product.available == false %}
+        <button class="product-card__button btn btn--outline btn--block" type="button" disabled>
+          {{ 'product.sold_out' | t }}
+        </button>
+      {% elsif product.has_only_default_variant %}
+        <button class="product-card__button btn btn--outline btn--block" type="button">
+          {{ 'product.add_to_bag' | t }}
+        </button>
+      {% else %}
+        <a class="product-card__button btn btn--outline btn--block" href="{{ product.url }}">
+          {{ 'product.select_options' | t }}
+        </a>
+      {% endif %}
     {% endif %}
   </div>
 </article>

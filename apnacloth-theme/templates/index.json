@@ -23,7 +23,9 @@
     },
     "bestsellers": {
       "type": "bestsellers",
-      "settings": {}
+      "settings": {
+        "collection": "outerwear"
+      }
     },
     "promo_banners": {
       "type": "promo-banners",

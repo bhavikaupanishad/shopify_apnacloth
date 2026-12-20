@@ -2,6 +2,7 @@
   "general": {
     "404": "Not found",
     "article": "Article",
+    "bestsellers": "Bestsellers",
     "block": "Block",
     "blog": "Blog",
     "cart": "Cart",
@@ -36,6 +37,7 @@
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "collection": "Collection",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
@@ -45,6 +47,7 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "size_chart_page": "Size chart page",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
     "text": "Text"

@@ -2,7 +2,7 @@
 <script src="{{ 'section-collection.js' | asset_url }}" type="module"></script>
 
 <div class="collection">
-  {% render 'breadcrumb', links: 'Home,Men', current: 'T-shirts' %}
+  {% render 'breadcrumb', parent_title: 'Men', parent_url: routes.all_products_collection_url, current: 'T-shirts' %}
 
   <h1 class="collection__title heading">
     Men's T-shirts <span class="collection__count">([N] products)</span>
@@ -44,12 +44,9 @@
       </div>
 
       <div class="grid grid--3">
-        {% render 'product-card', name: 'Oversized Cotton T-shirt', note: 'Black · Sizes S–XXL' %}
-        {% render 'product-card', name: 'Classic Polo T-shirt', note: 'Black · Sizes M–XL' %}
-        {% render 'product-card', name: 'Graphic Print T-shirt', note: 'Black · Sizes S–XL' %}
-        {% render 'product-card', name: 'Plain Crew Neck T-shirt', note: 'Black · Sizes S–3XL' %}
-        {% render 'product-card', name: 'Henley Full Sleeve T-shirt', note: 'Black · Sizes M–XXL' %}
-        {% render 'product-card', name: 'Pocket Detail T-shirt', note: 'Black · Sizes S–XL' %}
+        {% for product in collection.products limit: 6 %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
       </div>
 
       <div class="collection__more">

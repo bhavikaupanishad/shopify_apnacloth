@@ -297,6 +297,13 @@ a:hover {
   width: 100%;
 }
 
+.btn:disabled {
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
 /* Search bar: icon + input + button in one box */
 .search-bar {
   display: flex;
@@ -457,10 +464,16 @@ a:hover {
 
 /* Round version, used on the product page */
 .size-box--round .size-box__label {
-  width: 56px;
+  min-width: 56px;
   height: 56px;
+  padding-inline: var(--space-3); /* longer names become a pill */
   border-radius: var(--radius-full);
   font-weight: var(--font-weight-semibold);
+}
+
+/* Sold out, but it can still be chosen to see other sizes */
+.size-box--sold-out .size-box__label {
+  text-decoration: line-through;
 }
 
 /* Out of stock */
@@ -601,6 +614,25 @@ a:hover {
   background-color: var(--swatch-maroon);
 }
 
+/* Text written in the Shopify editor, for example a product description */
+.rte > * + * {
+  margin-top: var(--space-3);
+}
+
+.rte ul,
+.rte ol {
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.rte ol {
+  list-style: decimal;
+}
+
+.rte a {
+  text-decoration: underline;
+}
+
 /* Grey box used until real photos are added */
 .placeholder {
   display: flex;
@@ -681,7 +713,9 @@ a:hover {
 }
 
 .product-card__image {
+  width: 100%;
   aspect-ratio: 4 / 5;
+  object-fit: cover;
   border-radius: var(--radius-lg);
 }
 
@@ -714,6 +748,11 @@ a:hover {
 .product-card__note {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+}
+
+.product-card__note--sold-out {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* z-index keeps the buttons above the stretched link */

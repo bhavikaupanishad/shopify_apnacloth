@@ -1,14 +1,22 @@
 {% doc %}
-  Rating badge: stars and number of ratings. Static demo text for now.
+  Rating badge. Hidden until a reviews app has saved ratings for the product
+  (Shopify's standard "reviews.rating" and "reviews.rating_count" metafields).
 
+  @param {product} product - The product
   @param {boolean} [is_large] - Bigger version for the product page
 
   @example
-  {% render 'rating' %}
-  {% render 'rating', is_large: true %}
+  {% render 'rating', product: product %}
 {% enddoc %}
 
-<span class="rating{% if is_large %} rating--large{% endif %}">
-  ★ [4.x]
-  <span class="rating__count">| [N]{% if is_large %} ratings{% endif %}</span>
-</span>
+{% assign rating = product.metafields.reviews.rating.value %}
+
+{% if rating != blank %}
+  <span class="rating{% if is_large %} rating--large{% endif %}">
+    ★ {{ rating.rating | round: 1 }}
+    <span class="rating__count">
+      | {{ product.metafields.reviews.rating_count.value }}
+      {% if is_large %}{{ 'product.ratings' | t }}{% endif %}
+    </span>
+  </span>
+{% endif %}
