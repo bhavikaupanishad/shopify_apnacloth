@@ -162,6 +162,10 @@
   },
   "home": {
     "bestsellers": "Bestsellers",
+    "by_category": "Shop by category",
+    "by_price": "Shop by price",
+    "shop_now": "Shop now",
+    "under": "Under",
     "view_all": "View all"
   },
   "wishlist": {

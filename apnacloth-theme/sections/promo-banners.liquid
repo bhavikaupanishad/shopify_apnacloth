@@ -1,12 +1,25 @@
 {{ 'section-promo-banners.css' | asset_url | stylesheet_tag }}
 
+{% comment %} Links work the same way as in sections/hero.liquid {% endcomment %}
+{% liquid
+  assign all_url = routes.all_products_collection_url
+  assign men_url = section.settings.men_link | default: collections.men.url | default: all_url
+  assign women_url = section.settings.women_link | default: collections.women.url | default: all_url
+%}
+
 <div class="section">
   <div class="promo-banners grid grid--2">
     <div class="promo-banner">
       <div class="promo-banner__content">
-        <h2 class="promo-banner__title">Men</h2>
-        <p class="promo-banner__text">T-shirts, shirts, jeans, kurtas</p>
-        <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">Shop Men</a>
+        {% if section.settings.men_title != blank %}
+          <h2 class="promo-banner__title">{{ section.settings.men_title | escape }}</h2>
+        {% endif %}
+        {% if section.settings.men_text != blank %}
+          <p class="promo-banner__text">{{ section.settings.men_text | escape }}</p>
+        {% endif %}
+        {% if section.settings.men_button != blank %}
+          <a class="btn btn--primary" href="{{ men_url }}">{{ section.settings.men_button | escape }}</a>
+        {% endif %}
       </div>
       {% if section.settings.men_image %}
         <div class="promo-banner__image">
@@ -21,14 +34,20 @@
           }}
         </div>
       {% else %}
-        <div class="placeholder placeholder--dark">Men photo</div>
+        <div class="placeholder placeholder--dark">{{ 'product.no_photo' | t }}</div>
       {% endif %}
     </div>
     <div class="promo-banner">
       <div class="promo-banner__content">
-        <h2 class="promo-banner__title">Women</h2>
-        <p class="promo-banner__text">Kurtas, tops, dresses, jeans</p>
-        <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">Shop Women</a>
+        {% if section.settings.women_title != blank %}
+          <h2 class="promo-banner__title">{{ section.settings.women_title | escape }}</h2>
+        {% endif %}
+        {% if section.settings.women_text != blank %}
+          <p class="promo-banner__text">{{ section.settings.women_text | escape }}</p>
+        {% endif %}
+        {% if section.settings.women_button != blank %}
+          <a class="btn btn--primary" href="{{ women_url }}">{{ section.settings.women_button | escape }}</a>
+        {% endif %}
       </div>
       {% if section.settings.women_image %}
         <div class="promo-banner__image">
@@ -43,7 +62,7 @@
           }}
         </div>
       {% else %}
-        <div class="placeholder placeholder--dark">Women photo</div>
+        <div class="placeholder placeholder--dark">{{ 'product.no_photo' | t }}</div>
       {% endif %}
     </div>
   </div>
@@ -51,17 +70,73 @@
 
 {% schema %}
 {
-  "name": "Promo banners",
+  "name": "t:general.promo_banners",
   "settings": [
+    {
+      "type": "header",
+      "content": "t:general.men"
+    },
     {
       "type": "image_picker",
       "id": "men_image",
-      "label": "t:labels.men_photo"
+      "label": "t:labels.photo"
+    },
+    {
+      "type": "text",
+      "id": "men_title",
+      "label": "t:labels.title",
+      "default": "Men"
+    },
+    {
+      "type": "text",
+      "id": "men_text",
+      "label": "t:labels.text",
+      "default": "T-shirts, shirts, jeans, kurtas"
+    },
+    {
+      "type": "text",
+      "id": "men_button",
+      "label": "t:labels.button_text",
+      "default": "Shop Men"
+    },
+    {
+      "type": "url",
+      "id": "men_link",
+      "label": "t:labels.link",
+      "info": "t:info.home_link"
+    },
+    {
+      "type": "header",
+      "content": "t:general.women"
     },
     {
       "type": "image_picker",
       "id": "women_image",
-      "label": "t:labels.women_photo"
+      "label": "t:labels.photo"
+    },
+    {
+      "type": "text",
+      "id": "women_title",
+      "label": "t:labels.title",
+      "default": "Women"
+    },
+    {
+      "type": "text",
+      "id": "women_text",
+      "label": "t:labels.text",
+      "default": "Kurtas, tops, dresses, jeans"
+    },
+    {
+      "type": "text",
+      "id": "women_button",
+      "label": "t:labels.button_text",
+      "default": "Shop Women"
+    },
+    {
+      "type": "url",
+      "id": "women_link",
+      "label": "t:labels.link",
+      "info": "t:info.home_link"
     }
   ]
 }

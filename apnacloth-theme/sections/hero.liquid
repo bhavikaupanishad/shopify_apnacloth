@@ -1,13 +1,28 @@
 {{ 'section-hero.css' | asset_url | stylesheet_tag }}
 
+{% comment %} A button without a link opens the Men or Women collection, or all products until you make one {% endcomment %}
+{% liquid
+  assign all_url = routes.all_products_collection_url
+  assign men_url = section.settings.men_link | default: collections.men.url | default: all_url
+  assign women_url = section.settings.women_link | default: collections.women.url | default: all_url
+%}
+
 <div class="hero">
   <div class="hero__content">
-    <p class="hero__label">NEW SEASON · UP TO [X]% OFF</p>
-    <h1 class="hero__title">Everyday clothes at honest prices</h1>
-    <p class="hero__text">T-shirts, shirts, jeans and kurtas for men and women.</p>
+    {% if section.settings.label != blank %}
+      <p class="hero__label">{{ section.settings.label | escape }}</p>
+    {% endif %}
+    <h1 class="hero__title">{{ section.settings.title | escape }}</h1>
+    {% if section.settings.text != blank %}
+      <p class="hero__text">{{ section.settings.text | escape }}</p>
+    {% endif %}
     <div class="hero__buttons">
-      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">Shop Men</a>
-      <a class="btn btn--outline" href="{{ routes.all_products_collection_url }}">Shop Women</a>
+      {% if section.settings.men_button != blank %}
+        <a class="btn btn--primary" href="{{ men_url }}">{{ section.settings.men_button | escape }}</a>
+      {% endif %}
+      {% if section.settings.women_button != blank %}
+        <a class="btn btn--outline" href="{{ women_url }}">{{ section.settings.women_button | escape }}</a>
+      {% endif %}
     </div>
   </div>
   {% if section.settings.image_1 or section.settings.image_2 %}
@@ -36,14 +51,40 @@
       {% endif %}
     </div>
   {% else %}
-    <div class="hero__image placeholder placeholder--dark">Hero photo</div>
+    <div class="hero__image placeholder placeholder--dark">{{ 'product.no_photo' | t }}</div>
   {% endif %}
 </div>
 
 {% schema %}
 {
-  "name": "Hero",
+  "name": "t:general.hero",
   "settings": [
+    {
+      "type": "header",
+      "content": "t:general.text"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:labels.small_text",
+      "default": "NEW SEASON · UP TO [X]% OFF"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Everyday clothes at honest prices"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "T-shirts, shirts, jeans and kurtas for men and women."
+    },
+    {
+      "type": "header",
+      "content": "t:general.photos"
+    },
     {
       "type": "image_picker",
       "id": "image_1",
@@ -54,6 +95,38 @@
       "id": "image_2",
       "label": "t:labels.photo_2",
       "info": "t:info.second_photo"
+    },
+    {
+      "type": "header",
+      "content": "t:general.first_button"
+    },
+    {
+      "type": "text",
+      "id": "men_button",
+      "label": "t:labels.button_text",
+      "default": "Shop Men"
+    },
+    {
+      "type": "url",
+      "id": "men_link",
+      "label": "t:labels.link",
+      "info": "t:info.home_link"
+    },
+    {
+      "type": "header",
+      "content": "t:general.second_button"
+    },
+    {
+      "type": "text",
+      "id": "women_button",
+      "label": "t:labels.button_text",
+      "default": "Shop Women"
+    },
+    {
+      "type": "url",
+      "id": "women_link",
+      "label": "t:labels.link",
+      "info": "t:info.home_link"
     }
   ]
 }

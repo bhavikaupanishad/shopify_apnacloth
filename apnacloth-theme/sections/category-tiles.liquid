@@ -2,13 +2,18 @@
 
 <div class="section">
   <div class="section__header">
-    <h2 class="heading">Shop by category</h2>
+    <h2 class="heading">{{ 'home.by_category' | t }}</h2>
   </div>
 
   <ul class="category-tiles__list">
     {% for block in section.blocks %}
+      {% comment %} Without a chosen collection: the one with the same name, or all products {% endcomment %}
+      {% liquid
+        assign same_name = block.settings.title | handleize
+        assign category_url = block.settings.collection.url | default: collections[same_name].url | default: routes.all_products_collection_url
+      %}
       <li {{ block.shopify_attributes }}>
-        <a href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}">
+        <a href="{{ category_url }}">
           <div class="category-tiles__image placeholder">
             {% if block.settings.image %}
               {{
@@ -34,7 +39,7 @@
 
 {% schema %}
 {
-  "name": "Category tiles",
+  "name": "t:general.category_tiles",
   "max_blocks": 8,
   "blocks": [
     {
