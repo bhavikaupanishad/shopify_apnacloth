@@ -1,0 +1,126 @@
+/* Styles used only by sections/header.liquid */
+
+/* Top thin bar */
+.top-bar {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.top-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.top-bar__links {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.top-bar__links a {
+  padding-block: var(--space-2);
+}
+
+/* Header box: the mobile menu panel is positioned against this */
+.header {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+/* Main row: logo, search, icons */
+.header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-4);
+}
+
+.header__logo {
+  font-size: var(--font-size-logo);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+}
+
+.header__logo:hover {
+  text-decoration: none;
+}
+
+.header__search {
+  flex: 1;
+  min-width: 0; /* lets the box shrink on small screens */
+}
+
+.header__icons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Category menu row (tablet and desktop) */
+.header__nav .menu-links {
+  display: flex;
+  gap: 36px;
+}
+
+.menu-links__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 2.5px solid transparent;
+  font-weight: var(--font-weight-semibold);
+}
+
+.menu-links__link--active {
+  border-bottom-color: var(--color-primary);
+}
+
+.menu-links__link--sale {
+  color: var(--color-danger);
+}
+
+/* Mobile menu: hidden here, shown in responsive.css */
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  cursor: pointer;
+  list-style: none; /* hides the default arrow */
+}
+
+/* Hides the default arrow in Safari */
+.mobile-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding: var(--space-2) var(--page-margin) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-menu__help {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.mobile-menu__help a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}

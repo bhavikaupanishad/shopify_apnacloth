@@ -1,12 +1,71 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+{% comment %} Top thin bar {% endcomment %}
+<div class="top-bar full-width">
+  <div class="top-bar__inner container">
+    <p>Free delivery above ₹[AMOUNT] · Cash on Delivery · 7-day easy returns</p>
+    <div class="top-bar__links">
+      <a href="#">Track order</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+</div>
+
+<header class="header full-width">
+  <div class="header__row container">
+    {% comment %} Mobile menu: <details> opens and closes without JavaScript {% endcomment %}
+    <details class="mobile-menu">
+      <summary class="mobile-menu__button" aria-label="Menu">
+        {% render 'icon-menu' %}
+      </summary>
+      <nav class="mobile-menu__panel" aria-label="Mobile menu">
+        {% render 'header-menu-links' %}
+        <div class="mobile-menu__help">
+          <a href="#">Track order</a>
+          <a href="#">Help</a>
+        </div>
+      </nav>
+    </details>
+
+    <a class="header__logo" href="{{ routes.root_url }}">apnaCloth</a>
+
+    {% comment %} Static search: does not search yet {% endcomment %}
+    <form class="header__search search-bar" action="#" role="search">
+      {% render 'icon-search' %}
+      <input
+        class="search-bar__input"
+        type="search"
+        placeholder="Search for t-shirts, jeans, kurtas and more"
+        aria-label="Search products"
+      >
+      <button class="btn btn--primary" type="submit">Search</button>
+    </form>
+
+    <div class="header__icons">
+      <a class="icon-link icon-link--account" href="#">
+        {% render 'icon-account' %}
+        <span class="icon-link__label">Account</span>
+      </a>
+      <a class="icon-link" href="#" aria-label="Wishlist">
+        {% render 'icon-wishlist' %}
+        <span class="icon-link__label">Wishlist</span>
+      </a>
+      <a class="icon-link" href="#" aria-label="Bag, 2 items">
+        {% render 'icon-bag' %}
+        <span class="icon-link__label">Bag</span>
+        <span class="count-badge">2</span>
+      </a>
+    </div>
+  </div>
+
+  {% comment %} Category menu row: tablet and desktop {% endcomment %}
+  <nav class="header__nav container" aria-label="Categories">
+    {% render 'header-menu-links' %}
+  </nav>
+</header>
+
 {% schema %}
 {
-  "name": "t:general.header",
-  "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:labels.menu"
-    }
-  ]
+  "name": "t:general.header"
 }
 {% endschema %}

@@ -3,11 +3,11 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
-    {% # Inlined CSS Variables %}
+    {% # Theme font %}
     {% render 'css-variables' %}
 
-    {% # Load and preload the critical CSS %}
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+    {% # Variables, reset and reusable components %}
+    {{ 'common.css' | asset_url | stylesheet_tag: preload: true }}
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
@@ -69,5 +69,8 @@
         {% endif %}
       </div>
     </main>
+
+    {% # Must stay last so it overrides all other CSS %}
+    {{ 'responsive.css' | asset_url | stylesheet_tag: preload: true }}
   </body>
 </html>

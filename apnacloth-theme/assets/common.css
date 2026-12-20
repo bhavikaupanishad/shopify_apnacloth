@@ -1,0 +1,256 @@
+/* ==========================================================
+   common.css - loaded on every page
+   1. Variables  2. Reset  3. Typography  4. Layout  5. Components
+   Media queries do NOT go here. Put them in responsive.css.
+   ========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Colours: change a colour here and it updates everywhere */
+  --color-primary: #111827;
+  --color-primary-hover: #374151;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-bg: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-surface-alt: #f9fafb;
+  --color-placeholder: #e5e7eb;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-success: #15803d;
+  --color-danger: #dc2626;
+  --color-white: #ffffff;
+
+  /* Font: --font-primary--family comes from snippets/css-variables.liquid */
+  --font-family: var(--font-primary--family, sans-serif);
+
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.8125rem; /* 13px */
+  --font-size-base: 0.9375rem; /* 15px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-logo: 1.625rem; /* 26px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --container-width: 1280px;
+  --page-margin: 32px;
+  --tap-target: 44px; /* smallest comfortable size for a finger tap */
+
+  /* Effects */
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 12%);
+  --transition: 0.2s ease;
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Clear outline for people who use the keyboard */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Typography ---------- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 4. Layout ---------- */
+
+/*
+ * Shopify wraps every section in .shopify-section.
+ * Content sits in the middle column (max 1280px).
+ * Add .full-width to a child to make it fill the screen.
+ */
+.shopify-section {
+  --content-width: min(
+    calc(var(--container-width) - var(--page-margin) * 2),
+    calc(100% - var(--page-margin) * 2)
+  );
+  --content-grid: minmax(var(--page-margin), 1fr) var(--content-width) minmax(var(--page-margin), 1fr);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--content-grid);
+  width: 100%;
+}
+
+.shopify-section > * {
+  grid-column: 2;
+}
+
+.shopify-section > .full-width {
+  grid-column: 1 / -1;
+}
+
+/* Use inside a .full-width element to line content up with other sections */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* ---------- 5. Components ---------- */
+
+/* Icon */
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--transition);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Search bar: icon + input + button in one box */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 3px 3px 3px var(--space-4);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+/* The whole box shows the focus border, so the input hides its own */
+.search-bar:focus-within {
+  border-color: var(--color-primary);
+}
+
+.search-bar__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap-target);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+}
+
+.search-bar__input:focus {
+  outline: none;
+}
+
+.search-bar__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Icon with a small text label under it */
+.icon-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Number badge, for example on the Bag icon */
+.count-badge {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 3px); /* starts just right of the icon centre */
+  min-width: 18px;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.625rem;
+  line-height: 18px;
+  text-align: center;
+}

@@ -1,0 +1,84 @@
+/* ==========================================================
+   responsive.css - ALL media queries live here
+   Loaded last, at the end of <body>, so it can override
+   common.css and every section-*.css file.
+   ========================================================== */
+
+/* ---------- Tablet: up to 1024px ---------- */
+@media (max-width: 1024px) {
+  :root {
+    --page-margin: 24px;
+  }
+
+  /* Header */
+  .header__row {
+    gap: var(--space-5);
+  }
+
+  .header__nav .menu-links {
+    gap: var(--space-6);
+  }
+}
+
+/* ---------- Mobile: up to 767px ---------- */
+@media (max-width: 767px) {
+  :root {
+    --page-margin: 16px;
+    --font-size-logo: 1.375rem; /* 22px */
+  }
+
+  /* Top bar: message only. Its links move into the mobile menu. */
+  .top-bar__inner {
+    justify-content: center;
+    padding-block: var(--space-2);
+    font-size: var(--font-size-xs);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .top-bar__links {
+    display: none;
+  }
+
+  /* Header: menu, logo, wishlist, bag. Search goes on its own line. */
+  .header__row {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-1);
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .header__icons {
+    gap: 0;
+    margin-left: auto;
+  }
+
+  .header__search {
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  /* 16px stops iPhones from zooming in when the input is tapped */
+  .search-bar__input {
+    font-size: var(--font-size-md);
+  }
+
+  .icon-link__label,
+  .icon-link--account,
+  .header__nav {
+    display: none;
+  }
+
+  .count-badge {
+    top: 2px;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: block;
+    margin-left: calc(var(--space-3) * -1); /* lines the icon up with the page edge */
+  }
+
+  .mobile-menu .menu-links__link {
+    border-bottom: 0;
+  }
+}

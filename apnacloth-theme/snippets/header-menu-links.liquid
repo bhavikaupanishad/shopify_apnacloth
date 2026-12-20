@@ -1,0 +1,22 @@
+{% doc %}
+  Category links. Used twice in the header: in the desktop row and in the mobile menu.
+  Static for now. "Men" is shown as active on collection and product pages.
+
+  @example
+  {% render 'header-menu-links' %}
+{% enddoc %}
+
+<ul class="menu-links">
+  <li>
+    {% if request.page_type == 'collection' or request.page_type == 'product' %}
+      <a class="menu-links__link menu-links__link--active" href="#" aria-current="true">Men ▾</a>
+    {% else %}
+      <a class="menu-links__link" href="#">Men ▾</a>
+    {% endif %}
+  </li>
+  <li><a class="menu-links__link" href="#">Women ▾</a></li>
+  <li><a class="menu-links__link" href="#">New Arrivals</a></li>
+  <li><a class="menu-links__link" href="#">Bestsellers</a></li>
+  <li><a class="menu-links__link" href="#">Under ₹999</a></li>
+  <li><a class="menu-links__link menu-links__link--sale" href="#">Sale</a></li>
+</ul>
