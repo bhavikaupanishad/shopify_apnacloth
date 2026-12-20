@@ -337,6 +337,10 @@
     scroll-snap-align: start;
   }
 
+  .product__gallery--single .product__photo {
+    flex-basis: 100%;
+  }
+
   /* Buttons stay fixed above the bottom navigation */
   .product__buttons {
     position: fixed;

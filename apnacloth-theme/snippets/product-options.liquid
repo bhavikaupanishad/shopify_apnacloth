@@ -1,0 +1,75 @@
+{% doc %}
+  Options of a product, for example Size and Colour, as radio buttons.
+  A colour is shown as a photo tile if its variant has a photo, else as text.
+  Choosing an option is handled in assets/section-product.js.
+
+  @param {product} product - The product
+  @param {page} [size_chart_page] - Adds a "Size chart" link next to Size
+
+  @example
+  {% render 'product-options', product: product, size_chart_page: section.settings.size_chart_page %}
+{% enddoc %}
+
+{% for option in product.options_with_values %}
+  {% liquid
+    assign option_name = option.name | downcase
+    assign is_size = false
+    if option_name == 'size'
+      assign is_size = true
+    endif
+    assign is_colour = false
+    if option_name == 'color' or option_name == 'colour'
+      assign is_colour = true
+    endif
+  %}
+
+  <div class="product__option">
+    <div class="product__label-row">
+      <h2 class="product__label">
+        {% if is_size %}
+          {{ 'product.choose_option' | t: option: option_name }}
+        {% else %}
+          {{ option.name | escape }}:
+          <span class="product__label-value">{{ option.selected_value | escape }}</span>
+        {% endif %}
+      </h2>
+      {% if is_size and size_chart_page != blank %}
+        <a class="product__size-chart" href="{{ size_chart_page.url }}">{{ 'product.size_chart' | t }}</a>
+      {% endif %}
+    </div>
+
+    <div class="product__options" role="radiogroup" aria-label="{{ option.name | escape }}">
+      {% for value in option.values %}
+        {% assign photo = value.variant.featured_image %}
+        {% capture input %}
+          <input
+            class="visually-hidden"
+            type="radio"
+            id="option-{{ option.position }}-{{ forloop.index }}"
+            name="option-{{ option.position }}"
+            value="{{ value.id }}"
+            data-option
+            {% if value.selected %}
+              checked
+            {% elsif is_size and value.available == false %}
+              disabled
+            {% endif %}
+          >
+        {% endcapture %}
+
+        {% if is_colour and photo %}
+          <label class="colour-tile">
+            {{ input }}
+            {{ photo | image_url: width: 120 | image_tag: class: 'colour-tile__image', alt: '', loading: 'lazy' }}
+            <span class="colour-tile__name">{{ value.name | escape }}</span>
+          </label>
+        {% else %}
+          <label class="size-box size-box--round{% unless value.available %} size-box--sold-out{% endunless %}">
+            {{ input }}
+            <span class="size-box__label">{{ value.name | escape }}</span>
+          </label>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endfor %}

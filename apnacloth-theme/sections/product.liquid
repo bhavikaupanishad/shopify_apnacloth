@@ -1,135 +1,159 @@
 {{ 'section-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-product.js' | asset_url }}" type="module"></script>
 
-<div class="product">
-  {% render 'breadcrumb', links: 'Home,Men,T-shirts', current: 'Oversized Cotton T-shirt' %}
+{% liquid
+  assign variant = product.selected_or_first_available_variant
+  assign first_image = variant.featured_image | default: product.featured_image
+  assign parent = collection | default: product.collections.first
+  assign detail_keys = 'fabric,fit,sleeve,wash_care' | split: ','
+
+  # Low stock: only when Shopify counts the stock and stops selling at zero
+  assign low_stock = false
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+    if variant.inventory_quantity > 0 and variant.inventory_quantity <= 5
+      assign low_stock = true
+    endif
+  endif
+%}
+
+{% comment %} Parts with data-update are refreshed by section-product.js when an option is chosen {% endcomment %}
+<div class="product" data-product data-url="{{ product.url }}" data-section-id="{{ section.id }}">
+  {% render 'breadcrumb', parent_title: parent.title, parent_url: parent.url, current: product.title %}
 
   <div class="product__layout">
-    {% comment %} Photos: 2x2 grid on desktop, swipe row on mobile. tabindex lets keyboard users scroll it. {% endcomment %}
-    <div class="product__gallery" role="group" aria-label="Product photos" tabindex="0">
-      <div class="product__photo placeholder">Front</div>
-      <div class="product__photo placeholder">Back</div>
-      <div class="product__photo placeholder">On model</div>
-      <div class="product__photo placeholder">Fabric close-up</div>
+    {% comment %} Photos: grid on desktop, swipe row on mobile. tabindex lets keyboard users scroll it. {% endcomment %}
+    <div
+      class="product__gallery{% if product.images.size < 2 %} product__gallery--single{% endif %}"
+      role="group"
+      aria-label="{{ 'product.photos' | t }}"
+      tabindex="0"
+      data-update="gallery"
+    >
+      {% if first_image %}
+        {% assign image_alt = first_image.alt | default: product.title %}
+        {{
+          first_image
+          | image_url: width: 1400
+          | image_tag:
+            class: 'product__photo',
+            alt: image_alt,
+            widths: '400,600,800,1000,1400',
+            sizes: '(max-width: 767px) 85vw, 350px',
+            fetchpriority: 'high'
+        }}
+        {% for image in product.images %}
+          {% unless image.id == first_image.id %}
+            {% assign image_alt = image.alt | default: product.title %}
+            {{
+              image
+              | image_url: width: 1400
+              | image_tag:
+                class: 'product__photo',
+                alt: image_alt,
+                widths: '400,600,800,1000,1400',
+                sizes: '(max-width: 767px) 85vw, 350px',
+                loading: 'lazy'
+            }}
+          {% endunless %}
+        {% endfor %}
+      {% else %}
+        <div class="product__photo placeholder">{{ 'product.no_photo' | t }}</div>
+      {% endif %}
     </div>
 
     <div class="product__info">
       <div>
-        <h1 class="product__title heading">Oversized Cotton T-shirt</h1>
-        <p class="product__subtitle">Men · 100% cotton · Drop shoulder</p>
-        {% render 'rating', is_large: true %}
+        <h1 class="product__title heading">{{ product.title | escape }}</h1>
+        {% if product.type != blank %}
+          <p class="product__subtitle">{{ product.type | escape }}</p>
+        {% endif %}
+        {% render 'rating', product: product, is_large: true %}
       </div>
 
-      <div class="product__price">
-        {% render 'price', is_large: true %}
-        <p class="product__tax">Inclusive of all taxes</p>
+      <div class="product__price" data-update="price" aria-live="polite">
+        {% render 'price', price: variant.price, compare_at_price: variant.compare_at_price, is_large: true %}
+        {% if cart.taxes_included %}
+          <p class="product__tax">{{ 'product.taxes_included' | t }}</p>
+        {% endif %}
       </div>
 
-      {% comment %} Colour {% endcomment %}
-      <div>
-        <h2 class="product__label">Colour: <span class="product__label-value">Black</span></h2>
-        <div class="product__options" role="radiogroup" aria-label="Colour">
-          <label class="colour-tile">
-            <input class="visually-hidden" type="radio" name="colour" checked>
-            <span class="colour-tile__image placeholder">Photo</span>
-            <span class="colour-tile__name">Black</span>
-          </label>
-          <label class="colour-tile">
-            <input class="visually-hidden" type="radio" name="colour">
-            <span class="colour-tile__image placeholder">Photo</span>
-            <span class="colour-tile__name">White</span>
-          </label>
-          <label class="colour-tile">
-            <input class="visually-hidden" type="radio" name="colour">
-            <span class="colour-tile__image placeholder">Photo</span>
-            <span class="colour-tile__name">Navy</span>
-          </label>
-          <label class="colour-tile">
-            <input class="visually-hidden" type="radio" name="colour">
-            <span class="colour-tile__image placeholder">Photo</span>
-            <span class="colour-tile__name">Olive</span>
-          </label>
+      {% unless product.has_only_default_variant %}
+        <div data-update="options">
+          {% render 'product-options', product: product, size_chart_page: section.settings.size_chart_page %}
+          {% if low_stock %}
+            <p class="product__note product__low-stock">
+              {{ 'product.low_stock' | t: count: variant.inventory_quantity }}
+            </p>
+          {% endif %}
         </div>
-      </div>
+      {% endunless %}
 
-      {% comment %} Size {% endcomment %}
-      <div>
-        <div class="product__label-row">
-          <h2 class="product__label">Select size</h2>
-          <a class="product__size-chart" href="#">Size chart</a>
-        </div>
-        <div class="product__options" role="radiogroup" aria-label="Size">
-          <label class="size-box size-box--round">
-            <input class="visually-hidden" type="radio" name="size">
-            <span class="size-box__label">S</span>
-          </label>
-          <label class="size-box size-box--round">
-            <input class="visually-hidden" type="radio" name="size" checked>
-            <span class="size-box__label">M</span>
-          </label>
-          <label class="size-box size-box--round">
-            <input class="visually-hidden" type="radio" name="size">
-            <span class="size-box__label">L</span>
-          </label>
-          <label class="size-box size-box--round">
-            <input class="visually-hidden" type="radio" name="size">
-            <span class="size-box__label">XL</span>
-          </label>
-          <label class="size-box size-box--round">
-            <input class="visually-hidden" type="radio" name="size" disabled>
-            <span class="size-box__label">XXL</span>
-          </label>
-        </div>
-        <p class="product__note">
-          Model is [HEIGHT] and wears size M · <span class="product__low-stock">Only [N] left in M</span>
-        </p>
-      </div>
-
-      {% comment %} On mobile these buttons are fixed at the bottom of the screen {% endcomment %}
-      <div class="product__buttons">
-        <button class="btn btn--primary" type="button">Add to bag</button>
+      {% comment %} On mobile these buttons are fixed at the bottom. Add to bag is connected in the cart step. {% endcomment %}
+      <div class="product__buttons" data-update="buttons">
+        <button
+          class="btn btn--primary"
+          type="button"
+          data-variant-id="{{ variant.id }}"
+          {% unless variant.available %}
+            disabled
+          {% endunless %}
+        >
+          {% if variant.available %}{{ 'product.add_to_bag' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}
+        </button>
         <button class="btn btn--outline" type="button">
           {% render 'icon-wishlist' %}
-          Wishlist
+          {{ 'product.wishlist' | t }}
         </button>
       </div>
 
-      {% comment %} Delivery options {% endcomment %}
+      {% comment %} Delivery options: still static {% endcomment %}
       <div class="delivery">
-        <h2 class="product__label">Delivery options</h2>
+        <h2 class="product__label">{{ 'product.delivery_title' | t }}</h2>
         <form class="delivery__form" action="#">
-          <label class="visually-hidden" for="pincode">Pincode</label>
-          <input class="input" id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter pincode">
-          <button class="btn btn--text" type="button">Check</button>
+          <label class="visually-hidden" for="pincode">{{ 'product.pincode' | t }}</label>
+          <input
+            class="input"
+            id="pincode"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="{{ 'product.pincode_placeholder' | t }}"
+          >
+          <button class="btn btn--text" type="button">{{ 'product.pincode_check' | t }}</button>
         </form>
         <ul>
-          <li class="delivery__item">Get it by <strong>[DATE]</strong></li>
-          <li class="delivery__item">Cash on Delivery available</li>
-          <li class="delivery__item">Easy 7-day return &amp; exchange</li>
+          <li class="delivery__item">{{ 'product.delivery_by' | t }} <strong>[DATE]</strong></li>
+          <li class="delivery__item">{{ 'product.cod' | t }}</li>
+          <li class="delivery__item">{{ 'product.easy_returns' | t }}</li>
         </ul>
       </div>
 
-      {% comment %} Product details {% endcomment %}
-      <div>
-        <h2 class="product__label">Product details</h2>
-        <dl class="details">
-          <div class="details__item">
-            <dt class="details__name">Fabric</dt>
-            <dd class="details__value">100% cotton, [GSM] GSM</dd>
-          </div>
-          <div class="details__item">
-            <dt class="details__name">Fit</dt>
-            <dd class="details__value">Oversized</dd>
-          </div>
-          <div class="details__item">
-            <dt class="details__name">Sleeve</dt>
-            <dd class="details__value">Half sleeve</dd>
-          </div>
-          <div class="details__item">
-            <dt class="details__name">Wash care</dt>
-            <dd class="details__value">Machine wash cold</dd>
-          </div>
-        </dl>
-      </div>
+      {% comment %} Product details: rows come from the metafields custom.fabric, custom.fit, custom.sleeve, custom.wash_care {% endcomment %}
+      {% capture detail_rows %}
+        {%- for key in detail_keys -%}
+          {%- assign detail = product.metafields.custom[key].value -%}
+          {%- if detail != blank -%}
+            {%- assign label_key = 'product_details.' | append: key -%}
+            <div class="details__item">
+              <dt class="details__name">{{ label_key | t }}</dt>
+              <dd class="details__value">{{ detail | escape }}</dd>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {% endcapture %}
+      {% assign detail_rows = detail_rows | strip %}
+
+      {% if product.description != blank or detail_rows != blank %}
+        <div>
+          <h2 class="product__label">{{ 'product.details' | t }}</h2>
+          {% if product.description != blank %}
+            <div class="product__description rte">{{ product.description }}</div>
+          {% endif %}
+          {% if detail_rows != blank %}
+            <dl class="details">{{ detail_rows }}</dl>
+          {% endif %}
+        </div>
+      {% endif %}
     </div>
   </div>
 </div>
@@ -137,6 +161,13 @@
 {% schema %}
 {
   "name": "t:general.product",
+  "settings": [
+    {
+      "type": "page",
+      "id": "size_chart_page",
+      "label": "t:labels.size_chart_page"
+    }
+  ],
   "disabled_on": {
     "groups": ["header", "footer"]
   }

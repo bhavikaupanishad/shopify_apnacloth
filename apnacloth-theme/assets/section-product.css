@@ -19,8 +19,15 @@
   gap: var(--space-3);
 }
 
+/* Only one photo: use the full width */
+.product__gallery--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .product__photo {
+  width: 100%;
   aspect-ratio: 4 / 5;
+  object-fit: cover;
   border-radius: var(--radius-lg);
 }
 
@@ -36,8 +43,13 @@
 }
 
 .product__subtitle {
-  margin-block: var(--space-1) var(--space-3);
+  margin-top: var(--space-1);
   color: var(--color-text-muted);
+}
+
+/* Space above the stars, only when the product has ratings */
+.product__subtitle:not(:last-child) {
+  margin-bottom: var(--space-3);
 }
 
 .product__price {
@@ -62,6 +74,7 @@
 }
 
 .product__label-row {
+  min-height: var(--tap-target);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -73,6 +86,11 @@
   min-height: var(--tap-target);
   font-weight: var(--font-weight-bold);
   text-decoration: underline;
+}
+
+/* Space between the options, for example Size and Colour */
+.product__option + .product__option {
+  margin-top: var(--space-6);
 }
 
 .product__options {
@@ -103,7 +121,9 @@
 }
 
 .colour-tile__image {
+  width: 100%;
   height: 74px;
+  object-fit: cover;
   margin-bottom: var(--space-1);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -160,6 +180,11 @@
   color: var(--color-success);
   font-weight: var(--font-weight-bold);
   content: "✓";
+}
+
+.product__description {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
 }
 
 /* Product details table */
