@@ -121,6 +121,10 @@
   }
 
   /* 16px stops iPhones from zooming in when the input is tapped */
+  .btn:not(.btn--block) {
+    padding-inline: var(--space-4);
+  }
+
   .search-bar__input {
     font-size: var(--font-size-md);
   }

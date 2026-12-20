@@ -2,8 +2,8 @@
 
 /* Top thin bar */
 .top-bar {
-  background-color: var(--color-surface);
-  color: var(--color-text-muted);
+  background-color: var(--color-primary);
+  color: var(--color-white);
   font-size: var(--font-size-sm);
 }
 
@@ -23,6 +23,11 @@
   padding-block: var(--space-2);
 }
 
+/* The normal outline is the same colour as this bar */
+.top-bar__links a:focus-visible {
+  outline-color: var(--color-white);
+}
+
 /* Header box: the mobile menu panel is positioned against this */
 .header {
   position: relative;
@@ -40,6 +45,7 @@
 }
 
 .header__logo {
+  color: var(--color-primary);
   font-size: var(--font-size-logo);
   font-weight: var(--font-weight-extrabold);
   letter-spacing: -0.03em;

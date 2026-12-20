@@ -56,15 +56,15 @@
     {% comment %} Add to bag is connected in the cart step {% endcomment %}
     {% if is_home_card %}
       {% if product.available == false %}
-        <button class="product-card__button btn btn--outline btn--block" type="button" disabled>
+        <button class="product-card__button btn btn--primary btn--block" type="button" disabled>
           {{ 'product.sold_out' | t }}
         </button>
       {% elsif product.has_only_default_variant %}
-        <button class="product-card__button btn btn--outline btn--block" type="button">
+        <button class="product-card__button btn btn--primary btn--block" type="button">
           {{ 'product.add_to_bag' | t }}
         </button>
       {% else %}
-        <a class="product-card__button btn btn--outline btn--block" href="{{ product.url }}">
+        <a class="product-card__button btn btn--primary btn--block" href="{{ product.url }}">
           {{ 'product.select_options' | t }}
         </a>
       {% endif %}

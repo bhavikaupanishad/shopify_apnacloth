@@ -151,7 +151,6 @@
 
 .product__buttons .btn {
   min-height: 52px;
-  border-radius: var(--radius-md);
 }
 
 /* Delivery options */

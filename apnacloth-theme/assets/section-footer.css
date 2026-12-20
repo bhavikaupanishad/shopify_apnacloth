@@ -13,6 +13,7 @@
 }
 
 .footer__logo {
+  color: var(--color-primary);
   font-size: var(--font-size-logo);
   font-weight: var(--font-weight-extrabold);
   letter-spacing: -0.03em;

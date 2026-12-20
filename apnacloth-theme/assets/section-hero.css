@@ -19,7 +19,7 @@
 }
 
 .hero__label {
-  color: var(--color-success);
+  color: var(--color-danger);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
 }
@@ -47,5 +47,4 @@
 .hero__buttons .btn {
   min-height: 52px;
   padding-inline: var(--space-8);
-  border-radius: var(--radius-md);
 }
