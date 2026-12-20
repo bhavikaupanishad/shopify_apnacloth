@@ -6,6 +6,8 @@
   assign title = page_title | default: shop.name
   if template.suffix == 'wishlist'
     assign title = 'wishlist.title' | t
+  elsif template.suffix == 'track-order'
+    assign title = 'tracking.title' | t
   endif
 
   assign og_title = title | default: shop.name

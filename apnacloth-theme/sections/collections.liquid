@@ -6,20 +6,22 @@
     <div class="grid grid--4">
       {% for collection in collections %}
         <article class="product-card">
-          {% if collection.featured_image %}
-            {{
-              collection.featured_image
-              | image_url: width: 800
-              | image_tag:
-                class: 'product-card__image',
-                alt: '',
-                widths: '200,300,400,600,800',
-                sizes: '(max-width: 767px) 50vw, 270px',
-                loading: 'lazy'
-            }}
-          {% else %}
-            <div class="product-card__image placeholder">{{ 'product.no_photo' | t }}</div>
-          {% endif %}
+          <div class="product-card__photo">
+            {% if collection.featured_image %}
+              {{
+                collection.featured_image
+                | image_url: width: 800
+                | image_tag:
+                  class: 'product-card__image',
+                  alt: '',
+                  widths: '200,300,400,600,800',
+                  sizes: '(max-width: 767px) 50vw, 270px',
+                  loading: 'lazy'
+              }}
+            {% else %}
+              <div class="product-card__image placeholder">{{ 'product.no_photo' | t }}</div>
+            {% endif %}
+          </div>
           <div class="product-card__info">
             <h2 class="product-card__name"><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h2>
           </div>

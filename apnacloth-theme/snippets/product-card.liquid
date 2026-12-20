@@ -11,21 +11,23 @@
 {% assign size_option = product.options_by_name['Size'] %}
 
 <article class="product-card{% if is_home_card %} product-card--bordered{% endif %}">
-  {% if product.featured_image %}
-    {% assign image_alt = product.featured_image.alt | default: product.title %}
-    {{
-      product.featured_image
-      | image_url: width: 800
-      | image_tag:
-        class: 'product-card__image',
-        alt: image_alt,
-        widths: '200,300,400,600,800',
-        sizes: '(max-width: 767px) 50vw, 300px',
-        loading: 'lazy'
-    }}
-  {% else %}
-    <div class="product-card__image placeholder">{{ 'product.no_photo' | t }}</div>
-  {% endif %}
+  <div class="product-card__photo">
+    {% if product.featured_image %}
+      {% assign image_alt = product.featured_image.alt | default: product.title %}
+      {{
+        product.featured_image
+        | image_url: width: 800
+        | image_tag:
+          class: 'product-card__image',
+          alt: image_alt,
+          widths: '200,300,400,600,800',
+          sizes: '(max-width: 767px) 50vw, 300px',
+          loading: 'lazy'
+      }}
+    {% else %}
+      <div class="product-card__image placeholder">{{ 'product.no_photo' | t }}</div>
+    {% endif %}
+  </div>
 
   {% render 'rating', product: product %}
   <button

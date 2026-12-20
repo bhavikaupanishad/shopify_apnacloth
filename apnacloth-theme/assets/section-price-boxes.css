@@ -6,17 +6,21 @@
   padding: var(--space-5);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
-  transition: background-color var(--transition), color var(--transition);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 .price-box:hover {
   background-color: var(--color-primary);
+  box-shadow: var(--hover-shadow);
   color: var(--color-white);
   text-decoration: none;
+  transform: translateY(var(--hover-lift));
 }
 
 .price-box:active {
   background-color: var(--color-primary-active);
+  box-shadow: none;
+  transform: none;
 }
 
 .price-box:not(:hover) .price-box__label {

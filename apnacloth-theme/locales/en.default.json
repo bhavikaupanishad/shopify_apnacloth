@@ -198,5 +198,17 @@
       "other": "{{ count }} suggestions"
     },
     "title": "Search"
+  },
+  "tracking": {
+    "account_button": "See my orders",
+    "account_text": "Log in with the email you used for the order. You see every order and where it is.",
+    "account_title": "1. Log in to see your orders",
+    "email_text": "Open the order email from us and press the button to view your order. We also send the tracking link by email when the order is shipped.",
+    "email_title": "2. Or use the link in your order email",
+    "help_text": "Send us your order number and we will check it for you. The number is in your order email.",
+    "help_title": "Cannot find your order?",
+    "text": "There are two ways to see where your order is.",
+    "title": "Track your order",
+    "whatsapp_message": "Hello, I want to track my order. My order number is: "
   }
 }

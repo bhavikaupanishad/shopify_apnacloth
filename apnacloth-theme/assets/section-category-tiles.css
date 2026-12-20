@@ -12,15 +12,25 @@
 .category-tiles__image {
   margin-bottom: var(--space-2);
   aspect-ratio: 1;
+  overflow: hidden; /* cuts off the edges while the photo grows on mouse over */
   border-radius: var(--radius-lg);
   font-weight: var(--font-weight-normal);
+  transition: background-color var(--transition);
 }
 
 .category-tiles__photo {
   width: 100%;
   height: 100%;
-  border-radius: inherit;
   object-fit: cover;
+}
+
+.category-tiles__photo,
+.category-tiles__image .icon--clothes {
+  transition: transform var(--transition);
+}
+
+a:hover > .category-tiles__image > * {
+  transform: scale(var(--hover-zoom));
 }
 
 .category-tiles__image .icon--clothes {

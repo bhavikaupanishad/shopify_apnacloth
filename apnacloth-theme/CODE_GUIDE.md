@@ -98,6 +98,8 @@ For the rest, open the file and search for the words in the second column.
 | I want to change                        | File and what to search for                    | What to do                                                                         |
 | --------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Colour of buttons                       | `assets/common.css`, `--color-primary:`        | Change `#121212`. It changes on the whole website                                  |
+| Colour of a black button on mouse over  | `assets/common.css`, `--color-primary-hover:`  | Change the colour code                                                             |
+| Movement on mouse over                  | `assets/common.css`, `--hover-`                | `lift` moves buttons, `zoom` grows photos, `slide` moves arrows                    |
 | Colour of text                          | `assets/common.css`, `--color-text:`           | Change the colour code                                                             |
 | Colour of sale and sold out             | `assets/common.css`, `--color-danger:`         | Change the colour code                                                             |
 | Text size                               | `assets/common.css`, `--font-size-`            | `base` is normal text, `heading` is section titles, `hero` is the large home title |
@@ -203,6 +205,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | `cart.json`             | Bag                                                | `cart`                                                                               |
 | `search.json`           | Search results                                     | `search`                                                                             |
 | `search.wishlist.json`  | Wishlist, at `/search?view=wishlist`               | `wishlist`                                                                           |
+| `search.track-order.json` | Track order, at `/search?view=track-order`         | `track-order`                                                                        |
 | `list-collections.json` | All categories, at `/collections`                  | `collections`                                                                        |
 | `page.json`             | Any normal page, for example About us              | `page`                                                                               |
 | `page.contact.json`     | Contact page                                       | `contact`                                                                            |
@@ -253,6 +256,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------- |
 | `page.liquid`           | Title and text from **Online Store > Pages**                                                         | `section-page.css`            | Yes                                   |
 | `contact.liquid`        | Contact text, WhatsApp button and form. Shopify sends the message to the store email                 | `section-page.css`            | Yes. Keep every `name="contact[...]"` |
+| `track-order.liquid`    | How to find an order: log in, order email, or contact us                                             | `section-page.css`            | Yes                                   |
 | `blog.liquid`           | Article titles with the first 30 words                                                               | `section-page.css`            | Yes                                   |
 | `article.liquid`        | One article: title, date, photo, text                                                                | `section-page.css`            | Yes                                   |
 | `password.liquid`       | Store name, message and password box                                                                 | `section-page.css`            | Yes                                   |
@@ -310,7 +314,7 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `section-product.css`        | Product page                                                                                                             | Product                                |
 | `section-cart.css`           | Bag page                                                                                                                 | Bag                                    |
 | `section-search.css`         | Search, wishlist and all-categories pages                                                                                | Those three pages                      |
-| `section-page.css`           | Simple text pages and forms                                                                                              | Page, contact, blog, article, password |
+| `section-page.css`           | Simple text pages and forms                                                                                              | Page, contact, track order, blog, article, password |
 
 **How class names work.** `product-card__name` means: the `name` part inside `product-card`. `btn--primary` means: the `primary` kind of `btn`. So when you see a class in the browser, the first word tells you which CSS file or part to search.
 

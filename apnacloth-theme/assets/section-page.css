@@ -12,7 +12,8 @@
   font-size: var(--font-size-xl);
 }
 
-.text-page > .btn {
+.text-page > .btn,
+.text-page__article .btn {
   margin-top: var(--space-4);
 }
 

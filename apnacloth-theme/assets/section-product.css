@@ -144,6 +144,7 @@
   margin-bottom: var(--space-1);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
 }
 
 .colour-tile:hover .colour-tile__image {

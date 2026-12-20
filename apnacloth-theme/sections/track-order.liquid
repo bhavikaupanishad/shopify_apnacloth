@@ -1,0 +1,41 @@
+{% comment %} Track order page: /search?view=track-order. Shopify keeps the order status, so this page shows where to find it. {% endcomment %}
+{{ 'section-page.css' | asset_url | stylesheet_tag }}
+
+{% assign whatsapp_digits = settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
+
+<div class="text-page">
+  <h1 class="heading">{{ 'tracking.title' | t }}</h1>
+  <p>{{ 'tracking.text' | t }}</p>
+
+  <div class="text-page__article">
+    <h2 class="heading">{{ 'tracking.account_title' | t }}</h2>
+    <p>{{ 'tracking.account_text' | t }}</p>
+    <a class="btn btn--primary" href="{{ routes.account_url }}">{{ 'tracking.account_button' | t }}</a>
+  </div>
+
+  <div class="text-page__article">
+    <h2 class="heading">{{ 'tracking.email_title' | t }}</h2>
+    <p>{{ 'tracking.email_text' | t }}</p>
+  </div>
+
+  <div class="text-page__article">
+    <h2 class="heading">{{ 'tracking.help_title' | t }}</h2>
+    <p>{{ 'tracking.help_text' | t }}</p>
+    <a class="btn btn--outline" href="{{ pages.contact.url }}">{{ 'contact.title' | t }}</a>
+    {% if settings.whatsapp != blank %}
+      <a class="btn btn--outline" href="https://wa.me/{{ whatsapp_digits }}?text={{ 'tracking.whatsapp_message' | t | url_encode }}">
+        {{- 'contact.whatsapp_button' | t -}}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.track_order",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

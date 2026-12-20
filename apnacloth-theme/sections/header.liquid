@@ -11,7 +11,7 @@
   <div class="top-bar__inner container">
     <p>{{ 'delivery.top_bar' | t: amount: free_above }}</p>
     <div class="top-bar__links">
-      <a href="{{ routes.account_url }}">{{ 'account.track_order' | t }}</a>
+      <a href="{{ routes.search_url }}?view=track-order">{{ 'account.track_order' | t }}</a>
       <a href="{{ pages.contact.url }}">{{ 'account.help' | t }}</a>
     </div>
   </div>
@@ -27,7 +27,7 @@
       <nav class="mobile-menu__panel" aria-label="Mobile menu">
         {% render 'header-menu-links', menu: section.settings.menu, is_mobile: true %}
         <div class="mobile-menu__help">
-          <a href="{{ routes.account_url }}">{{ 'account.track_order' | t }}</a>
+          <a href="{{ routes.search_url }}?view=track-order">{{ 'account.track_order' | t }}</a>
           <a href="{{ pages.contact.url }}">{{ 'account.help' | t }}</a>
         </div>
       </nav>

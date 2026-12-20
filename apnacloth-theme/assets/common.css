@@ -8,7 +8,8 @@
 :root {
   /* Colours: change a colour here and it updates everywhere */
   --color-primary: #121212; /* black: buttons and selected items */
-  --color-primary-active: #3d3d3d; /* while pressing a black item */
+  --color-primary-hover: #333333; /* mouse over a black button */
+  --color-primary-active: #595959; /* while pressing a black item */
   --color-text: #121212; /* headings and normal text */
   --color-text-muted: #595959; /* less important text */
   --color-bg: #ffffff; /* page background */
@@ -72,6 +73,12 @@
   /* Effects */
   --shadow-md: 0 6px 20px rgb(0 0 0 / 12%);
   --transition: 0.2s ease;
+
+  /* Movement on mouse over. Turned off in responsive.css for touch screens and "reduce motion". */
+  --hover-lift: -2px; /* buttons and boxes move up */
+  --hover-slide: 4px; /* arrows move right */
+  --hover-zoom: 1.04; /* photos grow a little */
+  --hover-shadow: 0 6px 16px rgb(0 0 0 / 16%);
 }
 
 /* ---------- 2. Reset ---------- */
@@ -219,6 +226,18 @@ main {
   font-weight: var(--font-weight-semibold);
 }
 
+/* Arrow after a link. It moves a little to the right on mouse over. */
+.arrow {
+  display: inline-block;
+  margin-left: var(--space-1);
+  transition: transform var(--transition);
+}
+
+a:hover > .arrow,
+a:hover > * > .arrow {
+  transform: translateX(var(--hover-slide));
+}
+
 /* Equal columns. Column counts for small screens are in responsive.css. */
 .grid {
   display: grid;
@@ -289,7 +308,19 @@ main:focus {
   border-radius: var(--radius-full);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-  transition: background-color var(--transition), color var(--transition);
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+/* Mouse over: the button lifts up. Pressing: it goes back down. */
+.btn:hover {
+  box-shadow: var(--hover-shadow);
+  text-decoration: none;
+  transform: translateY(var(--hover-lift));
+}
+
+.btn:active {
+  box-shadow: none;
+  transform: none;
 }
 
 .btn--primary {
@@ -299,13 +330,11 @@ main:focus {
 }
 
 .btn--primary:hover {
-  text-decoration: none;
-  background-color: var(--color-bg);
-  color: var(--color-primary);
+  background-color: var(--color-primary-hover);
 }
 
 .btn--primary:active {
-  background-color: var(--color-placeholder);
+  background-color: var(--color-primary-active);
 }
 
 .btn--outline {
@@ -315,7 +344,6 @@ main:focus {
 }
 
 .btn--outline:hover {
-  text-decoration: none;
   background-color: var(--color-primary);
   color: var(--color-white);
 }
@@ -333,8 +361,10 @@ main:focus {
 .btn:disabled {
   border: 1.5px dashed var(--color-border-strong);
   background-color: transparent;
+  box-shadow: none;
   color: var(--color-text-muted);
   cursor: not-allowed;
+  transform: none;
 }
 
 /* While a product is being added to the bag */
@@ -449,6 +479,10 @@ a.suggestion:hover {
 }
 
 /* The icon fills with a light shade on mouse over, darker while pressing */
+.icon-link .icon {
+  transition: fill var(--transition);
+}
+
 .icon-link:hover {
   text-decoration: none;
 }
@@ -566,6 +600,7 @@ a.suggestion:hover {
   min-height: var(--tap-target);
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 /* Mouse over and pressing, for sizes that can be chosen */
@@ -644,6 +679,7 @@ a.suggestion:hover {
   border-radius: var(--radius-full);
   background-color: var(--color-bg);
   font-weight: var(--font-weight-semibold);
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
 .dropdown__button .icon {
@@ -688,6 +724,7 @@ a.suggestion:hover {
   border-radius: var(--radius-sm);
   background-color: transparent;
   text-align: left;
+  transition: background-color var(--transition);
 }
 
 .dropdown__item:hover,
@@ -875,11 +912,21 @@ a.suggestion:hover {
   flex-direction: column;
 }
 
+/* Cuts off the edges while the photo grows on mouse over */
+.product-card__photo {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
 .product-card__image {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--radius-lg);
+  transition: transform var(--transition);
+}
+
+.product-card:hover .product-card__image {
+  transform: scale(var(--hover-zoom));
 }
 
 .product-card .rating {
@@ -963,14 +1010,15 @@ a.suggestion:hover {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-white);
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .product-card--bordered:hover {
-  border-color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--hover-shadow);
 }
 
-.product-card--bordered .product-card__image {
+.product-card--bordered .product-card__photo {
   border-radius: 0;
 }
 

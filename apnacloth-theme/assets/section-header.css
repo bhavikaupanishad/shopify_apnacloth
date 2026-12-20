@@ -81,6 +81,7 @@
   border-bottom: 2.5px solid transparent;
   background-color: transparent;
   font-weight: var(--font-weight-semibold);
+  transition: border-color var(--transition);
 }
 
 /* Grey line on mouse over, dark line for the open menu and current page */

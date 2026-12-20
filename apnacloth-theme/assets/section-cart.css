@@ -131,6 +131,7 @@
 
 .quantity__button {
   font-size: var(--font-size-lg);
+  transition: background-color var(--transition);
 }
 
 .quantity__button:hover {

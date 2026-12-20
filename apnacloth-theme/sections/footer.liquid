@@ -50,7 +50,7 @@
         {% for link in section.settings.help_menu.links %}
           <li><a class="footer__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
         {% else %}
-          <li><a class="footer__link" href="{{ routes.account_url }}">{{ 'account.track_order' | t }}</a></li>
+          <li><a class="footer__link" href="{{ routes.search_url }}?view=track-order">{{ 'account.track_order' | t }}</a></li>
           <li><a class="footer__link" href="{{ pages.contact.url }}">{{ 'contact.title' | t }}</a></li>
         {% endfor %}
       </ul>

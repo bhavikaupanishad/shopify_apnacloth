@@ -71,6 +71,7 @@ The password page uses its own smaller frame, `layout/password.liquid`. The gift
 | Bag | `cart.json` | `cart` | `section-cart.css`, `section-cart.js` |
 | Search results | `search.json` | `search` | `section-search.css` |
 | Wishlist | `search.wishlist.json` | `wishlist` | `section-search.css` |
+| Track order | `search.track-order.json` | `track-order` | `section-page.css` |
 | All categories | `list-collections.json` | `collections` | `section-search.css` |
 | Normal page | `page.json` | `page` | `section-page.css` |
 | Contact | `page.contact.json` | `contact` | `section-page.css` |
@@ -152,6 +153,12 @@ Files: `assets/wishlist.js`, `sections/wishlist.liquid`, `templates/search.wishl
 2. The wishlist page asks Shopify's search for those ids and shows the products.
 
 It keeps up to 50 products, newest first. The list stays in one browser: it does not follow the customer to another phone or computer.
+
+### Track order
+
+Files: `sections/track-order.liquid`, `templates/search.track-order.json`
+
+The page opens at `/search?view=track-order`. It tells the customer to log in or to use the link in the order email, and gives contact buttons. Shopify keeps the order status, so the theme does not show it.
 
 ### Menus and dropdowns
 

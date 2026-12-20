@@ -425,6 +425,13 @@
 
 /* Touch screens: a tapped button must not keep its mouse-over colours */
 @media (hover: none) and (pointer: coarse) {
+  :root {
+    --hover-lift: 0;
+    --hover-slide: 0;
+    --hover-zoom: 1;
+    --hover-shadow: none;
+  }
+
   .btn--primary:not(:active, :disabled):hover {
     background-color: var(--color-primary);
     color: var(--color-white);
@@ -433,5 +440,15 @@
   .btn--outline:not(:active, :disabled):hover {
     background-color: var(--color-bg);
     color: var(--color-primary);
+  }
+}
+
+/* For people who chose "reduce motion" on their phone or computer */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+    --hover-lift: 0;
+    --hover-slide: 0;
+    --hover-zoom: 1;
   }
 }
