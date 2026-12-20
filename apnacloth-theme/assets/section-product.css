@@ -171,8 +171,49 @@
   gap: var(--space-3);
 }
 
+/* The form box is ignored, so its buttons line up with the Wishlist button */
+.product__form {
+  display: contents;
+}
+
 .product__buttons .btn {
   min-height: var(--tap-target);
+}
+
+/* Buy now. Shopify makes this button, so the class names are Shopify's. */
+.shopify-payment-button {
+  --shopify-accelerated-checkout-button-block-size: var(--tap-target);
+  --shopify-accelerated-checkout-button-border-radius: var(--radius-full);
+
+  grid-column: 1 / -1;
+  order: 1; /* after Add to bag and Wishlist */
+  min-height: var(--tap-target);
+}
+
+.shopify-payment-button .shopify-payment-button__button--unbranded {
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--tap-target);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.shopify-payment-button .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background-color: var(--color-primary);
+  box-shadow: var(--hover-shadow);
+  color: var(--color-white);
+  transform: translateY(var(--hover-lift));
+}
+
+.shopify-payment-button .shopify-payment-button__button--unbranded:active:not([disabled]) {
+  background-color: var(--color-primary-active);
+  box-shadow: none;
+  transform: none;
 }
 
 /* "Wishlist" changes to "Saved" after a click */
@@ -224,4 +265,9 @@
 
 .details__value {
   margin-left: 0;
+}
+
+/* "You may also like": space above the footer */
+.related {
+  padding-bottom: var(--space-12);
 }

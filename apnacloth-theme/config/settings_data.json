@@ -8,5 +8,11 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "whatsapp": "+91 70695 41596",
+    "email": "kukadiyabhavik07@gmail.com",
+    "delivery_days": "3 to 5",
+    "free_delivery_above": 999,
+    "content_for_index": []
+  }
 }

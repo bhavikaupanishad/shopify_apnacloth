@@ -19,19 +19,25 @@
 
 <header class="header full-width">
   <div class="header__row container">
-    {% comment %} Mobile menu: <details> opens and closes without JavaScript {% endcomment %}
-    <details class="mobile-menu">
-      <summary class="mobile-menu__button" aria-label="Menu">
-        {% render 'icon-menu' %}
-      </summary>
-      <nav class="mobile-menu__panel" aria-label="Mobile menu">
+    {% comment %} Mobile menu: a sidebar, opened and closed by common.js {% endcomment %}
+    <button class="mobile-menu-button" type="button" aria-label="{{ 'menu.open' | t }}" aria-haspopup="dialog" data-menu-open>
+      {% render 'icon-menu' %}
+    </button>
+    <dialog class="mobile-menu" aria-label="{{ 'menu.title' | t }}" data-mobile-menu>
+      <div class="mobile-menu__header">
+        <p class="mobile-menu__title">{{ 'menu.title' | t }}</p>
+        <button class="mobile-menu__close" type="button" aria-label="{{ 'menu.close' | t }}" data-menu-close>
+          {% render 'icon-close' %}
+        </button>
+      </div>
+      <nav class="mobile-menu__links" aria-label="{{ 'menu.title' | t }}">
         {% render 'header-menu-links', menu: section.settings.menu, is_mobile: true %}
         <div class="mobile-menu__help">
           <a href="{{ routes.search_url }}?view=track-order">{{ 'account.track_order' | t }}</a>
           <a href="{{ pages.contact.url }}">{{ 'account.help' | t }}</a>
         </div>
       </nav>
-    </details>
+    </dialog>
 
     <a class="header__logo" href="{{ routes.root_url }}">apnaCloth</a>
 

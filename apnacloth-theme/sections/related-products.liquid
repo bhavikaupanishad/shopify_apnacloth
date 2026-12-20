@@ -1,0 +1,35 @@
+{% comment %}
+  "You may also like" on the product page. Shopify picks the products.
+  They are not known while the page is made, so assets/section-related-products.js
+  asks for this section again and fills it in. Without products it stays empty.
+{% endcomment %}
+<script src="{{ 'section-related-products.js' | asset_url }}" type="module"></script>
+
+<div
+  data-related
+  data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=4&section_id={{ section.id }}"
+>
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <div class="section related">
+      <div class="section__header">
+        <h2 class="heading">{{ 'product.related' | t }}</h2>
+      </div>
+      <div class="grid grid--4">
+        {% for item in recommendations.products %}
+          {% render 'product-card', product: item %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.related_products",
+  "settings": [],
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "presets": [{ "name": "t:general.related_products" }]
+}
+{% endschema %}

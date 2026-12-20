@@ -1,6 +1,7 @@
 /* common.js - loaded on every page.
    1. Opens and closes every dropdown menu (Account, Sort).
-   2. Smooth scrolling.
+   2. Opens and closes the mobile menu sidebar.
+   3. Smooth scrolling.
 
    To make a dropdown:
    - button: add data-dropdown-toggle and aria-controls="ID-OF-THE-MENU"
@@ -46,6 +47,19 @@ document.addEventListener('keydown', (event) => {
     button.focus();
   }
 });
+
+// Mobile menu sidebar.
+// showModal() also keeps keyboard focus inside and closes with Escape.
+const mobileMenu = document.querySelector('[data-mobile-menu]');
+
+if (mobileMenu) {
+  document.querySelector('[data-menu-open]').addEventListener('click', () => mobileMenu.showModal());
+
+  mobileMenu.addEventListener('click', (event) => {
+    const isOutside = event.clientX > mobileMenu.getBoundingClientRect().right;
+    if (isOutside || event.target.closest('a, [data-menu-close]')) mobileMenu.close();
+  });
+}
 
 // Smooth scrolling with the mouse wheel (Locomotive Scroll).
 // Pop-ups and the filter sidebar keep normal scrolling, so they can scroll on their own.

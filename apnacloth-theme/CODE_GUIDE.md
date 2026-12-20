@@ -72,7 +72,7 @@ Example: a customer opens a product.
 
 | Step | File                                                                       | What it does                                                                     |
 | ---- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 1    | `templ ates/product.json`                                                  | Shopify opens this file. It says: show the section `product`                     |
+| 1    | `templates/product.json`                                                  | Shopify opens this file. It says: show the section `product`                     |
 | 2    | `sections/product.liquid`                                                  | Makes the main part: photos, title, price, sizes, buttons                        |
 | 3    | `snippets/price.liquid`, `product-options.liquid`, `add-to-bag.liquid` ... | The section uses these for its small parts                                       |
 | 4    | `layout/theme.liquid`                                                      | Puts the result between the header and the footer, at `{{ content_for_layout }}` |
@@ -201,7 +201,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `index.json`            | Home                                               | `hero`, `category-tiles`, `price-boxes`, `bestsellers`, `promo-banners`, `trust-bar` |
 | `collection.json`       | Category, for example Men                          | `collection`                                                                         |
-| `product.json`          | Product                                            | `product`                                                                            |
+| `product.json`          | Product                                            | `product`, `related-products`                                                                         |
 | `cart.json`             | Bag                                                | `cart`                                                                               |
 | `search.json`           | Search results                                     | `search`                                                                             |
 | `search.wishlist.json`  | Wishlist, at `/search?view=wishlist`               | `wishlist`                                                                           |
@@ -244,6 +244,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | -------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
 | `collection.liquid`        | Title, quick links, filters, sort, products, "Load more", mobile Sort and Filter bar                  | `section-collection.css`, `section-collection.js`, `filter-sidebar`, `filter-chip`, `sort-menu`, `product-card`, `breadcrumb`, icons | Careful    |
 | `product.liquid`           | Photos, title, price, options, buttons, delivery box, product details                                 | `section-product.css`, `section-product.js`, `price`, `rating`, `product-options`, `add-to-bag`, `breadcrumb`, icons                 | Careful    |
+| `related-products.liquid`  | "You may also like". Empty at first, then JavaScript adds the products                                | `section-related-products.js`, `product-card`                                                                                        | Yes        |
 | `cart.liquid`              | Products in the bag, quantity buttons, totals, checkout button. Shows a message when the bag is empty | `section-cart.css`, `section-cart.js`, `price`                                                                                       | Careful    |
 | `search.liquid`            | Search results, "no results" message and page links                                                   | `section-search.css`, `product-card`                                                                                                 | Yes        |
 | `predictive-search.liquid` | The small product list under the search box. Only `search.js` asks for it                             | Styles in `common.css`                                                                                                               | Careful    |
@@ -272,7 +273,7 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `product-card.liquid`      | One product: photo, rating, heart, name, price, sizes. With `is_home_card: true` it also gets a border and a button | `bestsellers`, `collection`, `search`, `wishlist` |
 | `price.liquid`             | Price, old price and discount                                                                                       | `product-card`, `product`, `cart`                 |
 | `rating.liquid`            | Star rating. Shows nothing until a reviews app is added                                                             | `product-card`, `product`                         |
-| `add-to-bag.liquid`        | The form and button that add a product. Says "Sold out" when there is no stock                                      | `product-card`, `product`                         |
+| `add-to-bag.liquid`        | The form and button that add a product. Says "Sold out" when there is no stock. Can also show Buy now                                      | `product-card`, `product`                         |
 | `product-options.liquid`   | Size and colour buttons. A colour shows a photo when it has one                                                     | `product`                                         |
 | `breadcrumb.liquid`        | Home › Men › T-shirts                                                                                               | `collection`, `product`                           |
 | `filter-sidebar.liquid`    | All filters. On mobile it is a full-screen pop-up                                                                   | `collection`                                      |
@@ -322,12 +323,13 @@ A snippet is a small part used in more than one place. **If you change a snippet
 
 | File                       | Its job                                                 | Loaded on  | Change it? |
 | -------------------------- | ------------------------------------------------------- | ---------- | ---------- |
-| `common.js`                | Opens and closes dropdowns, and starts smooth scrolling | Every page | Careful    |
+| `common.js`                | Dropdowns, mobile menu sidebar, smooth scrolling        | Every page | Careful    |
 | `bag.js`                   | Add to bag, the number on the bag icon, the "added" box | Every page | Careful    |
 | `search.js`                | Products under the search box while typing              | Every page | Careful    |
 | `wishlist.js`              | Hearts and the wishlist page                            | Every page | Careful    |
 | `section-collection.js`    | Filters, sort, "Load more"                              | Category   | Careful    |
 | `section-product.js`       | Choosing a size or colour                               | Product    | Careful    |
+| `section-related-products.js` | Gets the "You may also like" products                   | Product    | Careful    |
 | `section-cart.js`          | Changing a quantity and removing a product              | Bag        | Careful    |
 | `locomotive-scroll.min.js` | Smooth scrolling. Made by other developers              | Every page | No         |
 
@@ -383,6 +385,8 @@ const button = event.target.closest("[data-wishlist-id]");
 | Name in HTML                                      | Used by                                       | Meaning                                               |
 | ------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
 | `data-dropdown-toggle`                            | `common.js`                                   | This button opens a menu                              |
+| `data-mobile-menu`                                | `common.js`                                   | The mobile menu sidebar                               |
+| `data-menu-open`, `data-menu-close`               | `common.js`                                   | Buttons that open and close the sidebar               |
 | `data-bag-form`                                   | `bag.js`                                      | This form adds a product to the bag                   |
 | `data-bag-count`                                  | `bag.js`                                      | Show the number of products in the bag here           |
 | `data-notice-...`                                 | `bag.js`                                      | Parts of the "added" box                              |
@@ -401,6 +405,7 @@ const button = event.target.closest("[data-wishlist-id]");
 | `setDropdown(button, isOpen)` | Shows or hides the menu named in the button's `aria-controls` |
 | First listener (`click`)      | Closes the open menu, then opens the clicked one              |
 | Second listener (`keydown`)   | Escape closes the menu                                        |
+| `mobileMenu`                  | Opens the sidebar. Closes it with ✕, a link or a tap outside  |
 | `new LocomotiveScroll`        | Starts smooth scrolling. Pop-ups keep normal scrolling        |
 
 To make a new dropdown you do not need new JavaScript. Give the button `data-dropdown-toggle` and `aria-controls="my-menu"`. Give the menu `class="dropdown__panel"`, `id="my-menu"` and `hidden`.

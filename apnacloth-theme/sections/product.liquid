@@ -94,7 +94,14 @@
 
       {% comment %} On mobile these buttons are fixed at the bottom. {% endcomment %}
       <div class="product__buttons" data-update="buttons">
-        {% render 'add-to-bag', product: product, variant: variant, form_id: 'product-form' %}
+        {%
+          render 'add-to-bag',
+          product: product,
+          variant: variant,
+          form_id: 'product-form',
+          css_class: 'product__form',
+          show_buy_now: true
+        %}
         <button
           class="btn btn--outline product__wishlist"
           type="button"

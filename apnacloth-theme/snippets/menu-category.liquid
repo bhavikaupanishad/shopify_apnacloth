@@ -24,7 +24,8 @@
 %}
 
 {% if is_mobile %}
-  <details class="menu-links__group">
+  {% comment %} The same name on each one: opening Women closes Men {% endcomment %}
+  <details class="menu-links__group" name="menu-category">
     <summary class="menu-links__link">
       {{ title | escape }}
       {% render 'icon-chevron' %}

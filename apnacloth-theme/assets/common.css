@@ -21,6 +21,7 @@
   --color-border-strong: #c4c4c1; /* borders of inputs, sizes and chips */
   --color-success: #147a45; /* discount and good news */
   --color-danger: #d0121f; /* sale, sold out and bag number */
+  --color-backdrop: rgb(0 0 0 / 50%); /* dark layer behind the mobile menu */
 
   /* Colour dots in the filters */
   --swatch-black: #111827;

@@ -126,6 +126,7 @@
     "no_photo": "No photo yet",
     "photos": "Product photos",
     "ratings": "ratings",
+    "related": "You may also like",
     "select_options": "Select options",
     "size_chart": "Size chart",
     "sizes": "Sizes:",
@@ -145,8 +146,11 @@
   "menu": {
     "all": "All {{ name }}",
     "bestsellers": "Bestsellers",
+    "close": "Close menu",
     "new_arrivals": "New Arrivals",
+    "open": "Open menu",
     "sale": "Sale",
+    "title": "Menu",
     "under_price": "Under {{ price }}"
   },
   "home": {

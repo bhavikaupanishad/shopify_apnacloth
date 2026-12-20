@@ -139,35 +139,87 @@
   color: var(--color-text-muted);
 }
 
-/* Mobile menu: hidden here, shown in responsive.css */
-.mobile-menu {
+/* Menu button: hidden here, shown on mobile in responsive.css */
+.mobile-menu-button {
   display: none;
 }
 
-.mobile-menu__button {
-  display: flex;
+.mobile-menu-button,
+.mobile-menu__close {
   align-items: center;
   justify-content: center;
   width: var(--tap-target);
   height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   cursor: pointer;
-  list-style: none; /* hides the default arrow */
 }
 
-/* Hides the default arrow in Safari */
-.mobile-menu__button::-webkit-details-marker {
-  display: none;
-}
-
-.mobile-menu__panel {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  padding: var(--space-2) var(--page-margin) var(--space-4);
-  border-top: 1px solid var(--color-border);
+/* Mobile menu: a sidebar that slides in from the left */
+.mobile-menu {
+  inset: 0 auto 0 0;
+  width: min(85%, 340px);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background-color: var(--color-bg);
-  box-shadow: var(--shadow-md);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-100%);
+  transition:
+    transform var(--transition),
+    display var(--transition) allow-discrete,
+    overlay var(--transition) allow-discrete;
+}
+
+.mobile-menu[open] {
+  transform: none;
+}
+
+/* The page behind the sidebar */
+.mobile-menu::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+/* Where the slide starts from */
+@starting-style {
+  .mobile-menu[open] {
+    transform: translateX(-100%);
+  }
+}
+
+/* Stays at the top while a long menu scrolls */
+.mobile-menu__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.mobile-menu__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.mobile-menu__close {
+  display: flex;
+}
+
+.mobile-menu__links {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.mobile-menu .menu-links__link {
+  border-bottom: 0;
 }
 
 .mobile-menu__help {

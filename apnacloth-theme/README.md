@@ -67,7 +67,7 @@ The password page uses its own smaller frame, `layout/password.liquid`. The gift
 | --- | --- | --- | --- |
 | Home | `index.json` | See the next table | See the next table |
 | Category | `collection.json` | `collection` | `section-collection.css`, `section-collection.js` |
-| Product | `product.json` | `product` | `section-product.css`, `section-product.js` |
+| Product | `product.json` | `product`, `related-products` | `section-product.css`, `section-product.js`, `section-related-products.js` |
 | Bag | `cart.json` | `cart` | `section-cart.css`, `section-cart.js` |
 | Search results | `search.json` | `search` | `section-search.css` |
 | Wishlist | `search.wishlist.json` | `wishlist` | `section-search.css` |
@@ -136,6 +136,22 @@ Files: `snippets/product-options.liquid`, `assets/section-product.js`
 2. The script loads the product section for that choice.
 3. It replaces the photos, price, options and buttons.
 4. It adds `?variant=` to the page address, so the link opens the same choice.
+
+### Buy now
+
+File: `snippets/add-to-bag.liquid`, with `show_buy_now: true` on the product page
+
+Shopify makes this button (`payment_button`). It opens the checkout with only this product, and the bag stays the same. It is not shown when the product is sold out.
+
+### You may also like
+
+Files: `sections/related-products.liquid`, `assets/section-related-products.js`
+
+1. The product page opens with this section empty.
+2. The script asks Shopify for up to 4 similar products.
+3. It puts the product cards on the page. If Shopify has no suggestions, nothing is shown.
+
+To choose the products yourself, use Shopify's Search & Discovery app.
 
 ### Search
 
