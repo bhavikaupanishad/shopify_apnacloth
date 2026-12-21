@@ -281,7 +281,7 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `sort-menu.liquid`         | Sort button and its list                                                                                            | `collection`                                      |
 | `header-menu-links.liquid` | Main menu. Shows sample links until you pick a menu in the theme editor                                             | `header` (laptop and mobile menu)                 |
 | `menu-category.liquid`     | One menu item that opens, for example Men                                                                           | `header-menu-links`                               |
-| `account-menu.liquid`      | Account button with log in, orders, wishlist and help                                                               | `header`                                          |
+| `account-menu.liquid`      | Account button: log in, orders, wishlist, help. After log in: "Hi, name", profile and log out                       | `header`                                          |
 | `bag-notice.liquid`        | The "Added to your bag" box. `bag.js` fills it in                                                                   | `theme.liquid`                                    |
 | `bottom-nav.liquid`        | Mobile bottom menu                                                                                                  | `theme.liquid`                                    |
 | `css-variables.liquid`     | Loads the font picked in Theme settings                                                                             | Both layouts, `gift_card.liquid`                  |

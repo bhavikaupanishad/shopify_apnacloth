@@ -1,7 +1,8 @@
 {% doc %}
   Account button and its menu, used in the header. On mobile the button is hidden
   and the same menu is opened by Account in the bottom navigation.
-  Opened and closed by assets/common.js. Shopify shows the log in and orders pages.
+  Opened and closed by assets/common.js. Shopify shows the log in, orders and profile pages.
+  After log in it greets the customer by first name and links to the profile.
 
   @example
   {% render 'account-menu' %}
@@ -20,17 +21,32 @@
   </button>
 
   <nav class="dropdown__panel" id="account-menu" aria-label="{{ 'account.title' | t }}" hidden>
-    {% unless customer %}
+    {% if customer %}
+      <p class="dropdown__greeting">
+        {% if customer.first_name != blank %}
+          {{ 'account.greeting' | t: name: customer.first_name | escape }}
+        {% else %}
+          {{ 'account.greeting_no_name' | t }}
+        {% endif %}
+      </p>
+      <hr class="dropdown__divider">
+    {% else %}
       <a class="dropdown__item" href="{{ routes.account_login_url }}">
         {% render 'icon-login' %}
         {{ 'account.log_in' | t }}
       </a>
       <hr class="dropdown__divider">
-    {% endunless %}
+    {% endif %}
     <a class="dropdown__item" href="{{ routes.account_url }}">
       {% render 'icon-orders' %}
       {{ 'account.orders' | t }}
     </a>
+    {% if customer %}
+      <a class="dropdown__item" href="{{ routes.account_profile_url }}">
+        {% render 'icon-account' %}
+        {{ 'account.profile' | t }}
+      </a>
+    {% endif %}
     <a class="dropdown__item" href="{{ routes.search_url }}?view=wishlist">
       {% render 'icon-wishlist' %}
       {{ 'wishlist.title' | t }}

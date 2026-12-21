@@ -5,10 +5,13 @@
     "back_to_shopping": "See all clothes"
   },
   "account": {
+    "greeting": "Hi, {{ name }}",
+    "greeting_no_name": "Hi, welcome back",
     "help": "Help",
     "log_in": "Log in",
     "log_out": "Log out",
     "orders": "My orders and tracking",
+    "profile": "My profile and addresses",
     "title": "Account",
     "track_order": "Track order"
   },

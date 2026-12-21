@@ -759,6 +759,12 @@ a.suggestion:hover {
   display: block;
 }
 
+/* "Hi, name" at the top of the Account menu, after log in */
+.dropdown__greeting {
+  padding: var(--space-2) var(--space-3);
+  font-weight: var(--font-weight-bold);
+}
+
 .dropdown__divider {
   margin-block: var(--space-2);
   border: 0;
