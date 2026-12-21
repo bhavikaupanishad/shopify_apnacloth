@@ -1,45 +1,110 @@
 {{ 'section-page.css' | asset_url | stylesheet_tag }}
+{{ 'section-contact.css' | asset_url | stylesheet_tag }}
 
-{% assign whatsapp_digits = settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
+{% liquid
+  assign whatsapp_digits = settings.whatsapp | remove: '+' | remove: ' ' | remove: '-'
+  assign topics = 'contact.topic_order,contact.topic_size,contact.topic_return,contact.topic_other' | split: ','
+%}
 
-<div class="text-page">
-  <h1 class="heading">{{ page.title | escape }}</h1>
+<div class="contact">
+  {% render 'breadcrumb', current: page.title %}
+  <h1 class="contact__title">{{ 'contact.heading' | t }}</h1>
   {% if page.content != blank %}
-    <div class="rte">{{ page.content }}</div>
+    <div class="contact__lead rte">{{ page.content }}</div>
   {% else %}
-    <p>{{ 'contact.text' | t }}</p>
+    <p class="contact__lead">{{ 'contact.text' | t }}</p>
   {% endif %}
 
-  {% if settings.whatsapp != blank %}
-    <a class="btn btn--outline" href="https://wa.me/{{ whatsapp_digits }}">{{ 'contact.whatsapp_button' | t }}</a>
-  {% endif %}
+  <div class="contact__layout">
+    <div class="contact__side">
+      {% comment %} WhatsApp and email come from Theme settings > Contact {% endcomment %}
+      {% if settings.whatsapp != blank or settings.email != blank %}
+        <section class="contact__box contact__box--grey" aria-labelledby="contact-talk">
+          <h2 class="contact__box-title" id="contact-talk">{{ 'contact.talk_title' | t }}</h2>
+          {% if settings.whatsapp != blank %}
+            <a class="contact__way" href="https://wa.me/{{ whatsapp_digits }}">
+              <span class="contact__icon contact__icon--dark">{% render 'icon-whatsapp' %}</span>
+              <span class="contact__way-text">
+                <strong>{{ 'contact.whatsapp' | t }}</strong>
+                <span>{{ settings.whatsapp | escape }}</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          {% endif %}
+          {% if settings.email != blank %}
+            <a class="contact__way" href="mailto:{{ settings.email | escape }}">
+              <span class="contact__icon">{% render 'icon-email' %}</span>
+              <span class="contact__way-text">
+                <strong>{{ 'contact.email' | t }}</strong>
+                <span>{{ settings.email | escape }}</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          {% endif %}
+        </section>
+      {% endif %}
 
-  {% comment %} Shopify sends the message to the store email {% endcomment %}
-  {% form 'contact', class: 'text-page__form' %}
-    {% if form.posted_successfully? %}
-      <p class="text-page__message" role="status">{{ 'contact.sent' | t }}</p>
-    {% elsif form.errors %}
-      <div class="text-page__message text-page__message--error" role="alert">{{ form.errors | default_errors }}</div>
-    {% endif %}
+      <section class="contact__box" aria-labelledby="contact-answers">
+        <h2 class="contact__box-title" id="contact-answers">{{ 'contact.answers_title' | t }}</h2>
+        <a class="contact__link" href="{{ routes.search_url }}?view=track-order">
+          {{ 'contact.where_is_order' | t }}
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div>
 
-    <label>
-      {{ 'contact.name' | t }}
-      <input class="input" type="text" name="contact[name]" value="{{ form.name | default: customer.name | escape }}" autocomplete="name" required>
-    </label>
-    <label>
-      {{ 'contact.email' | t }}
-      <input class="input" type="email" name="contact[email]" value="{{ form.email | default: customer.email | escape }}" autocomplete="email" required>
-    </label>
-    <label>
-      {{ 'contact.order_number' | t }}
-      <input class="input" type="text" name="contact[order_number]">
-    </label>
-    <label>
-      {{ 'contact.message' | t }}
-      <textarea class="input" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
-    </label>
-    <button class="btn btn--primary" type="submit">{{ 'contact.send' | t }}</button>
-  {% endform %}
+    {% comment %} Shopify sends the message, with the topic, to the store email {% endcomment %}
+    <section class="contact__box contact__box--form" aria-labelledby="contact-form-title">
+      <h2 class="contact__box-title" id="contact-form-title">{{ 'contact.form_title' | t }}</h2>
+
+      {% form 'contact', class: 'contact__form' %}
+        {% if form.posted_successfully? %}
+          <p class="text-page__message" role="status">{{ 'contact.sent' | t }}</p>
+        {% elsif form.errors %}
+          <div class="text-page__message text-page__message--error" role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+
+        <fieldset class="contact__topics">
+          <legend class="contact__label">{{ 'contact.topic' | t }}</legend>
+          {% for topic in topics %}
+            {% assign topic_name = topic | t %}
+            <label class="size-box size-box--round">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="contact[topic]"
+                value="{{ topic_name | escape }}"
+                {% if forloop.first %}
+                  checked
+                {% endif %}
+              >
+              <span class="size-box__label">{{ topic_name }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+
+        <div class="contact__row">
+          <label class="contact__label">
+            {{ 'contact.name' | t }}
+            <input class="input" type="text" name="contact[name]" value="{{ form.name | default: customer.name | escape }}" autocomplete="name" required>
+          </label>
+          <label class="contact__label">
+            {{ 'contact.email' | t }}
+            <input class="input" type="email" name="contact[email]" value="{{ form.email | default: customer.email | escape }}" autocomplete="email" required>
+          </label>
+        </div>
+        <label class="contact__label">
+          {{ 'contact.order_number' | t }}
+          <input class="input" type="text" name="contact[order_number]" placeholder="{{ 'contact.order_placeholder' | t }}">
+        </label>
+        <label class="contact__label">
+          {{ 'contact.message' | t }}
+          <textarea class="input" name="contact[body]" rows="4" placeholder="{{ 'contact.message_placeholder' | t }}" required>{{ form.body | escape }}</textarea>
+        </label>
+        <button class="btn btn--primary" type="submit">{{ 'contact.send' | t }}</button>
+      {% endform %}
+    </section>
+  </div>
 </div>
 
 {% schema %}

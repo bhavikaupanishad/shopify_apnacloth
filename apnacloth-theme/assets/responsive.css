@@ -79,6 +79,12 @@
     min-height: var(--tap-target);
   }
 
+  /* Contact: one column */
+  .contact__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
   /* Bag page: totals below the products */
   .cart__layout {
     grid-template-columns: minmax(0, 1fr);
@@ -280,6 +286,28 @@
 
   .footer__link {
     min-height: var(--tap-target);
+  }
+
+  .contact__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__box {
+    padding: var(--space-4);
+  }
+
+  .contact__form .btn {
+    justify-self: stretch;
+  }
+
+  /* 16px stops iPhones from zooming in when a box is tapped */
+  .contact__label .input {
+    font-size: var(--font-size-md);
+  }
+
+  /* More room for the email address. The whole row is still a link. */
+  .contact__way .arrow {
+    display: none;
   }
 
   .footer__contact {

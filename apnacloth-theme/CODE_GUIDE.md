@@ -108,6 +108,7 @@ For the rest, open the file and search for the words in the second column.
 | Width of the website                    | `assets/common.css`, `--container-width:`      | Now 1200px                                                                         |
 | Products in one row on a laptop         | `assets/common.css`, `.grid--4` and `.grid--3` | Category uses 3. Search, wishlist and bestsellers use 4                            |
 | Products in one row on tablet or mobile | `assets/responsive.css`, `.grid--`             | Change the columns there                                                           |
+| Look of the policy pages                | `assets/common.css`, `.shopify-policy`         | Width, title and heading sizes. The policy text is in **Settings > Policies**      |
 
 ### Text
 
@@ -256,7 +257,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | File                    | What is inside                                                                                       | Uses                          | Change it?                            |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------- |
 | `page.liquid`           | Title and text from **Online Store > Pages**                                                         | `section-page.css`            | Yes                                   |
-| `contact.liquid`        | Contact text, WhatsApp button and form. Shopify sends the message to the store email                 | `section-page.css`            | Yes. Keep every `name="contact[...]"` |
+| `contact.liquid`        | "How can we help?": WhatsApp, email, order link, form with topics. Shopify emails the message        | `section-contact.css`         | Yes. Keep every `name="contact[...]"` |
 | `track-order.liquid`    | How to find an order: log in, order email, or contact us                                             | `section-page.css`            | Yes                                   |
 | `blog.liquid`           | Article titles with the first 30 words                                                               | `section-page.css`            | Yes                                   |
 | `article.liquid`        | One article: title, date, photo, text                                                                | `section-page.css`            | Yes                                   |
@@ -297,6 +298,7 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | Sort and filter    | `icon-sort`, `icon-filter`, `icon-star`, `icon-clock`, `icon-arrow-up`, `icon-arrow-down`, `icon-tag`, `icon-check` |
 | Menus and pop-ups  | `icon-chevron` (small arrow), `icon-close` (✕)                                                                      |
 | Category tiles     | `icon-clothes` (8 drawings: T-shirt, shirt, jeans, trousers, kurta, dress, top, hoodie)                             |
+| Contact page       | `icon-whatsapp`, `icon-email`                                                                                       |
 
 ### assets/: CSS
 
@@ -316,6 +318,7 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `section-cart.css`           | Bag page                                                                                                                 | Bag                                    |
 | `section-search.css`         | Search, wishlist and all-categories pages                                                                                | Those three pages                      |
 | `section-page.css`           | Simple text pages and forms                                                                                              | Page, contact, track order, blog, article, password |
+| `section-contact.css`        | Contact page                                                                                                             | Contact                                             |
 
 **How class names work.** `product-card__name` means: the `name` part inside `product-card`. `btn--primary` means: the `primary` kind of `btn`. So when you see a class in the browser, the first word tells you which CSS file or part to search.
 

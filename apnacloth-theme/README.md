@@ -74,7 +74,7 @@ The password page uses its own smaller frame, `layout/password.liquid`. The gift
 | Track order | `search.track-order.json` | `track-order` | `section-page.css` |
 | All categories | `list-collections.json` | `collections` | `section-search.css` |
 | Normal page | `page.json` | `page` | `section-page.css` |
-| Contact | `page.contact.json` | `contact` | `section-page.css` |
+| Contact | `page.contact.json` | `contact` | `section-page.css`, `section-contact.css` |
 | Blog | `blog.json` | `blog` | `section-page.css` |
 | Blog article | `article.json` | `article` | `section-page.css` |
 | Password | `password.json` | `password` | `section-page.css` |
