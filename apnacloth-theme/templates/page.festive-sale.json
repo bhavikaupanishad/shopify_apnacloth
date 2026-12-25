@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "label": "LIMITED TIME",
+        "title": "Festive Sale: 40% tak OFF",
+        "text": "Kurtas, shirts, jeans and dresses for the festive season.",
+        "men_button": "Shop now",
+        "men_link": "/collections/all",
+        "women_button": ""
+      }
+    },
+    "category_tiles": {
+      "type": "category-tiles",
+      "blocks": {
+        "kurta": {
+          "type": "category",
+          "settings": {
+            "title": "Kurtas",
+            "icon": "kurta"
+          }
+        },
+        "shirt": {
+          "type": "category",
+          "settings": {
+            "title": "Shirts",
+            "icon": "shirt"
+          }
+        },
+        "jeans": {
+          "type": "category",
+          "settings": {
+            "title": "Jeans",
+            "icon": "jeans"
+          }
+        },
+        "dress": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "icon": "dress"
+          }
+        }
+      },
+      "block_order": ["kurta", "shirt", "jeans", "dress"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "category_tiles"]
+}
