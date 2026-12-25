@@ -229,5 +229,15 @@
     "text": "There are two ways to see where your order is.",
     "title": "Track your order",
     "whatsapp_message": "Hello, I want to track my order. My order number is: "
+  },
+  "countdown": {
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Mins",
+    "seconds": "Secs"
+  },
+  "offers": {
+    "copied": "Copied",
+    "copy": "Copy code"
   }
 }

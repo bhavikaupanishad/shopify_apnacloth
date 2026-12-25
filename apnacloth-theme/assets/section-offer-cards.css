@@ -1,0 +1,53 @@
+/* Styles used only by sections/offer-cards.liquid */
+
+.offer-cards__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Dashed border, like a paper coupon */
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.offer-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.offer-card__text {
+  color: var(--color-text-muted);
+}
+
+/* Code and button, always at the bottom of the card */
+.offer-card__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.offer-card__code {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px dashed var(--color-text);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.offer-card__row .btn {
+  padding-inline: var(--space-4);
+  white-space: nowrap;
+}

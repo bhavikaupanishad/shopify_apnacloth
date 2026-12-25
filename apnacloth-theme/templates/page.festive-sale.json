@@ -45,7 +45,85 @@
       },
       "block_order": ["kurta", "shirt", "jeans", "dress"],
       "settings": {}
+    },
+    "offer_cards": {
+      "type": "offer-cards",
+      "blocks": {
+        "welcome": {
+          "type": "offer",
+          "settings": {
+            "title": "10% off your first order",
+            "text": "For new customers, on any order",
+            "code": "WELCOME10"
+          }
+        },
+        "festive": {
+          "type": "offer",
+          "settings": {
+            "title": "Extra 15% off above ₹2,499",
+            "text": "Only during the Festive Sale",
+            "code": "FESTIVE15"
+          }
+        },
+        "kurta": {
+          "type": "offer",
+          "settings": {
+            "title": "20% off on kurtas",
+            "text": "On all kurtas for men and women",
+            "code": "KURTA20"
+          }
+        }
+      },
+      "block_order": ["welcome", "festive", "kurta"],
+      "settings": {
+        "title": "Offers for you"
+      }
+    },
+    "countdown": {
+      "type": "countdown",
+      "settings": {
+        "title": "Sale ends in",
+        "end_date": "2026-12-31 23:59",
+        "ended_text": "This sale has ended. See you at the next one!"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "sale_end": {
+          "type": "question",
+          "settings": {
+            "question": "How long does the sale last?",
+            "answer": "<p>Until 31 December, 11:59 pm. The countdown on this page shows the time left.</p>"
+          }
+        },
+        "codes": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use two codes on one order?",
+            "answer": "<p>No. You can use one discount code per order. Pick the one that saves you the most.</p>"
+          }
+        },
+        "delivery": {
+          "type": "question",
+          "settings": {
+            "question": "Is delivery free?",
+            "answer": "<p>Yes, on orders above ₹999. Cash on Delivery is also available.</p>"
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return sale items?",
+            "answer": "<p>Yes. Sale items have the same 7-day easy return and exchange.</p>"
+          }
+        }
+      },
+      "block_order": ["sale_end", "codes", "delivery", "returns"],
+      "settings": {
+        "title": "Questions about the sale"
+      }
     }
   },
-  "order": ["hero", "category_tiles"]
+  "order": ["hero", "category_tiles", "offer_cards", "countdown", "faq"]
 }

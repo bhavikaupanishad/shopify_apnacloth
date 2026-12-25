@@ -1,0 +1,61 @@
+{{ 'section-faq.css' | asset_url | stylesheet_tag }}
+
+{% comment %} Questions open and close with <details>, so no JavaScript is needed {% endcomment %}
+<div class="section faq">
+  <div class="section__header">
+    <h2 class="heading">{{ section.settings.title | escape }}</h2>
+  </div>
+
+  <div class="faq__list">
+    {% for block in section.blocks %}
+      <details class="faq__item" {{ block.shopify_attributes }}>
+        <summary class="faq__question">
+          {{ block.settings.question | escape }}
+          {% render 'icon-chevron' %}
+        </summary>
+        <div class="faq__answer rte">{{ block.settings.answer }}</div>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.faq",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Questions about the sale"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:general.question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:labels.question",
+          "default": "How long does the sale last?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:labels.answer",
+          "default": "<p>Until the countdown on this page reaches zero.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.faq",
+      "blocks": [{ "type": "question" }]
+    }
+  ]
+}
+{% endschema %}

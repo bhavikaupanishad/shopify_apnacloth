@@ -1,0 +1,63 @@
+{{ 'section-countdown.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-countdown.js' | asset_url }}" type="module"></script>
+
+{% comment %}
+  The owner types the end like 2026-12-31 23:59, in the store's time zone.
+  This makes it 2026-12-31T23:59:00+05:30, so every visitor counts to the same moment.
+{% endcomment %}
+{% liquid
+  assign offset = 'now' | date: '%z'
+  assign offset_hours = offset | slice: 0, 3
+  assign offset_minutes = offset | slice: 3, 2
+  assign end_time = section.settings.end_date | strip | replace: ' ', 'T' | append: ':00' | append: offset_hours | append: ':' | append: offset_minutes
+%}
+
+<div class="section countdown" data-countdown data-end="{{ end_time | escape }}">
+  <div class="countdown__box">
+    {% comment %} Title and timer. Hidden together when the sale is over {% endcomment %}
+    <div data-countdown-timer>
+      <h2 class="heading">{{ section.settings.title | escape }}</h2>
+
+      {% assign units = 'days,hours,minutes,seconds' | split: ',' %}
+      <div class="countdown__timer" role="timer">
+        {% for unit in units %}
+          {% assign label_key = 'countdown.' | append: unit %}
+          <p class="countdown__unit">
+            <span class="countdown__number" data-unit="{{ unit }}">00</span>
+            <span class="countdown__label">{{ label_key | t }}</span>
+          </p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="countdown__ended" data-countdown-ended hidden>{{ section.settings.ended_text | escape }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.countdown",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Sale ends in"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "t:labels.end_date",
+      "info": "t:info.end_date",
+      "default": "2026-12-31 23:59"
+    },
+    {
+      "type": "text",
+      "id": "ended_text",
+      "label": "t:labels.ended_text",
+      "default": "This sale has ended. See you at the next one!"
+    }
+  ],
+  "presets": [{ "name": "t:general.countdown" }]
+}
+{% endschema %}

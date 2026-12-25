@@ -1,0 +1,81 @@
+{{ 'section-offer-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-offer-cards.js' | asset_url }}" type="module"></script>
+
+<div class="section offer-cards">
+  <div class="section__header">
+    <h2 class="heading">{{ section.settings.title | escape }}</h2>
+  </div>
+
+  <ul class="offer-cards__list">
+    {% for block in section.blocks %}
+      <li class="offer-card" {{ block.shopify_attributes }}>
+        <h3 class="offer-card__title">{{ block.settings.title | escape }}</h3>
+        {% if block.settings.text != blank %}
+          <p class="offer-card__text">{{ block.settings.text | escape }}</p>
+        {% endif %}
+        <div class="offer-card__row">
+          <span class="offer-card__code">{{ block.settings.code | escape }}</span>
+          <button
+            class="btn btn--primary"
+            type="button"
+            data-copy-code="{{ block.settings.code | escape }}"
+            data-label="{{ 'offers.copy' | t }}"
+            data-copied="{{ 'offers.copied' | t }}"
+          >
+            {{ 'offers.copy' | t }}
+          </button>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% comment %} Screen readers read this out after a copy {% endcomment %}
+  <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.offer_cards",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Offers for you"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "t:general.offer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "10% off your first order"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text"
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "t:labels.code",
+          "info": "t:info.code",
+          "default": "WELCOME10"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.offer_cards",
+      "blocks": [{ "type": "offer" }]
+    }
+  ]
+}
+{% endschema %}

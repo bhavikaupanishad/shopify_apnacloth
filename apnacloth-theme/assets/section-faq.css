@@ -1,0 +1,49 @@
+/* Styles used only by sections/faq.liquid */
+
+/* Usually the last section on the page, so it also keeps space above the footer */
+.faq {
+  padding-bottom: var(--space-12);
+}
+
+.faq__list {
+  max-width: 760px;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* The question is the button that opens and closes the answer */
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-target);
+  padding-block: var(--space-4);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Hides the default triangle in Safari */
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* Arrow points up while the answer is open */
+.faq__question .icon {
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.faq__item[open] .icon {
+  transform: rotate(180deg);
+}
+
+.faq__answer {
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}

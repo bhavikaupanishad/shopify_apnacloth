@@ -89,6 +89,11 @@
   .cart__layout {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Offer cards: two in a row */
+  .offer-cards__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Mobile: up to 767px ---------- */
@@ -308,6 +313,40 @@
   /* More room for the email address. The whole row is still a link. */
   .contact__way .arrow {
     display: none;
+  }
+
+  /* Offer cards: one below the other */
+  .offer-cards__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-card {
+    padding: var(--space-4);
+  }
+
+  /* Countdown: smaller boxes, so all four fit on a small phone */
+  .countdown__box {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .countdown__timer {
+    gap: var(--space-2);
+  }
+
+  .countdown__unit {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .countdown__number {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Keeps a code like WELCOME10 on one line on small phones */
+  .offer-card__code {
+    padding-inline: var(--space-2);
+    letter-spacing: 0.02em;
   }
 
   .footer__contact {
