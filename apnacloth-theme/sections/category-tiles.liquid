@@ -1,8 +1,11 @@
 {{ 'section-category-tiles.css' | asset_url | stylesheet_tag }}
 
+{% comment %} Empty title: "Shop by category" {% endcomment %}
+{% assign default_title = 'home.by_category' | t %}
+
 <div class="section">
   <div class="section__header">
-    <h2 class="heading">{{ 'home.by_category' | t }}</h2>
+    <h2 class="heading">{{ section.settings.title | default: default_title | escape }}</h2>
   </div>
 
   <ul class="category-tiles__list">
@@ -41,6 +44,14 @@
 {
   "name": "t:general.category_tiles",
   "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "info": "t:info.category_title"
+    }
+  ],
   "blocks": [
     {
       "type": "category",

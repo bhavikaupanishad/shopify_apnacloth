@@ -87,6 +87,7 @@
     "free_delivery_above": "Text only, number without ₹. Also set the free rate in Settings > Shipping and delivery",
     "chips_menu": "Shows the menu links as round buttons under the title",
     "category_photo": "The icon shows until you add a photo",
+    "category_title": "Empty: Shop by category",
     "code": "Make the same code in Discounts, or it will not work at checkout",
     "menu": "Put links under a link to make a dropdown. A link named Sale is red",
     "second_photo": "Optional. Two tall photos sit side by side",

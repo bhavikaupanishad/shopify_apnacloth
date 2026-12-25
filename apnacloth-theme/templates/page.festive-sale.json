@@ -44,7 +44,9 @@
         }
       },
       "block_order": ["kurta", "shirt", "jeans", "dress"],
-      "settings": {}
+      "settings": {
+        "title": "Shop the sale"
+      }
     },
     "offer_cards": {
       "type": "offer-cards",

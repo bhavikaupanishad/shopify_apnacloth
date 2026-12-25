@@ -210,6 +210,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | `list-collections.json` | All categories, at `/collections`                  | `collections`                                                                        |
 | `page.json`             | Any normal page, for example About us              | `page`                                                                               |
 | `page.contact.json`     | Contact page                                       | `contact`                                                                            |
+| `page.festive-sale.json` | Festive Sale page                                  | `hero`, `category-tiles`, `offer-cards`, `countdown`, `faq`                          |
 | `blog.json`             | List of blog articles                              | `blog`                                                                               |
 | `article.json`          | One blog article                                   | `article`                                                                            |
 | `password.json`         | Password page, while the store is closed           | `password`                                                                           |
@@ -233,7 +234,7 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | File                    | What is inside                                                                                     | Uses                                         | Change it? |
 | ----------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------- |
 | `hero.liquid`           | Large first banner: label, title, text, two buttons, two photos                                    | `section-hero.css`                           | Yes        |
-| `category-tiles.liquid` | Row of categories. Each tile is a block in the theme editor. Shows a drawing until you add a photo | `section-category-tiles.css`, `icon-clothes` | Yes        |
+| `category-tiles.liquid` | Row of categories. Each tile is a block. Optional title, empty: "Shop by category"                 | `section-category-tiles.css`, `icon-clothes` | Yes        |
 | `price-boxes.liquid`    | Under ₹499, ₹799, ₹999 and ₹1,499                                                                  | `section-price-boxes.css`                    | Yes        |
 | `bestsellers.liquid`    | 4 products from the collection you pick. If none is picked, from all products                      | `product-card`                               | Yes        |
 | `promo-banners.liquid`  | One banner for men and one for women                                                               | `section-promo-banners.css`                  | Yes        |
@@ -263,6 +264,14 @@ A template is only a list of sections. The real HTML is in `sections/`.
 | `article.liquid`        | One article: title, date, photo, text                                                                | `section-page.css`            | Yes                                   |
 | `password.liquid`       | Store name, message and password box                                                                 | `section-page.css`            | Yes                                   |
 | `404.liquid`            | "Page not found" and a button to the shop                                                            | Styles in `common.css`        | Yes                                   |
+
+**Festive Sale page**
+
+| File                    | What is inside                                                                                       | Uses                          | Change it?                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------- |
+| `offer-cards.liquid`    | Discount codes with a "Copy code" button. Each card is a block                                       | `section-offer-cards.css`, `section-offer-cards.js` | Yes. Make the same codes in Discounts |
+| `countdown.liquid`      | Days, hours, minutes and seconds until the sale ends, then the "ended" text                          | `section-countdown.css`, `section-countdown.js` | Yes. Keep the date like 2026-12-31 23:59 |
+| `faq.liquid`            | Questions that open and close. Each question is a block                                              | `section-faq.css`, `icon-chevron` | Yes                                   |
 | `custom-section.liquid` | An empty section from Shopify's starter theme. You can add it in the theme editor and put text in it | `blocks/group`, `blocks/text` | Not used now                          |
 
 ### snippets/
@@ -319,6 +328,9 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `section-search.css`         | Search, wishlist and all-categories pages                                                                                | Those three pages                      |
 | `section-page.css`           | Simple text pages and forms                                                                                              | Page, contact, track order, blog, article, password |
 | `section-contact.css`        | Contact page                                                                                                             | Contact                                             |
+| `section-offer-cards.css`    | Offer cards on the sale page                                                                                             | Festive Sale                           |
+| `section-countdown.css`      | Countdown box                                                                                                            | Festive Sale                           |
+| `section-faq.css`            | Questions and answers                                                                                                    | Festive Sale                           |
 
 **How class names work.** `product-card__name` means: the `name` part inside `product-card`. `btn--primary` means: the `primary` kind of `btn`. So when you see a class in the browser, the first word tells you which CSS file or part to search.
 
@@ -334,6 +346,8 @@ A snippet is a small part used in more than one place. **If you change a snippet
 | `section-product.js`       | Choosing a size or colour                               | Product    | Careful    |
 | `section-related-products.js` | Gets the "You may also like" products                   | Product    | Careful    |
 | `section-cart.js`          | Changing a quantity and removing a product              | Bag        | Careful    |
+| `section-offer-cards.js`   | "Copy code" button on the offer cards                   | Sale page  | Yes        |
+| `section-countdown.js`     | Counts down to the sale end every second                | Sale page  | Yes        |
 | `locomotive-scroll.min.js` | Smooth scrolling. Made by other developers              | Every page | No         |
 
 Part 6 explains each of these step by step.

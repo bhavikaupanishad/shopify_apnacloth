@@ -75,6 +75,7 @@ The password page uses its own smaller frame, `layout/password.liquid`. The gift
 | All categories | `list-collections.json` | `collections` | `section-search.css` |
 | Normal page | `page.json` | `page` | `section-page.css` |
 | Contact | `page.contact.json` | `contact` | `section-page.css`, `section-contact.css` |
+| Festive Sale | `page.festive-sale.json` | `hero`, `category-tiles`, `offer-cards`, `countdown`, `faq` | `section-offer-cards.css`, `section-offer-cards.js`, `section-countdown.css`, `section-countdown.js`, `section-faq.css` |
 | Blog | `blog.json` | `blog` | `section-page.css` |
 | Blog article | `article.json` | `article` | `section-page.css` |
 | Password | `password.json` | `password` | `section-page.css` |
@@ -186,6 +187,16 @@ Files: `snippets/header-menu-links.liquid`, `snippets/menu-category.liquid`, `sn
 
 `common.js` also starts smooth scrolling (Locomotive Scroll).
 
+### Festive Sale page
+
+Files: `templates/page.festive-sale.json`, `sections/offer-cards.liquid`, `sections/countdown.liquid`, `sections/faq.liquid`
+
+- Make a page in **Online Store > Pages** and choose the `festive-sale` template. Until this theme is live, open it with `?view=festive-sale`.
+- **Offer cards:** "Copy code" puts the code on the clipboard. Every code must also be made in **Discounts**, or checkout says it is not valid.
+- **Countdown:** write the end like `2026-12-31 23:59`. Liquid adds the store time zone, so every visitor counts to the same moment. After the end it shows the "sale has ended" text. A wrong date hides the section.
+- **Questions:** `<details>` opens and closes each answer, without JavaScript.
+- Category tiles have an optional title. Empty means "Shop by category".
+
 ## CSS files
 
 | File | What it holds |
@@ -242,6 +253,7 @@ If a home page link is empty, it opens the collection with the handle `men` or `
 | Star ratings | A reviews app that saves `reviews.rating` and `reviews.rating_count` |
 | Policy links in the footer | Policies in **Settings > Policies** |
 | Filters | Filters in the Search & Discovery app |
+| Codes on the Festive Sale page | The same codes in **Discounts** |
 
 ### In the code
 
