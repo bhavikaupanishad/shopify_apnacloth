@@ -66,4 +66,12 @@
       }
     ]
   }
+  ,{
+  "name": "apnaCloth brand",
+  "settings": [
+    { "type": "color", "id": "apna_button_color", "label": "apnaCloth button color", "default": "#111111" },
+    { "type": "checkbox", "id": "apna_show_announce", "label": "Announcement dikhaye?", "default": true },
+    { "type": "text", "id": "apna_announce_text", "label": "Announcement text", "default": "₹999+ par FREE delivery 🚚" }
+  ]
+}
 ]

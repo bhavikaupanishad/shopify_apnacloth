@@ -154,8 +154,7 @@
     "sleeve": "Sleeve",
     "wash_care": "Wash care"
   },
-  "general": {
-    "shop_info": "Shop information",
+ "general": {
     "skip_to_content": "Skip to content"
   },
   "menu": {
@@ -229,5 +228,8 @@
     "text": "There are two ways to see where your order is.",
     "title": "Track your order",
     "whatsapp_message": "Hello, I want to track my order. My order number is: "
-  }
+  },
+   "apna": {
+    "announce": "₹{{ amount }}+ par FREE delivery 🚚"
+  } 
 }

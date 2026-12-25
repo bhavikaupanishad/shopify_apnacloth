@@ -1,0 +1,50 @@
+<div class="apna-banner">
+  {% comment %} Photo: if the merchant picked one, show it. Else show a grey drawing. {% endcomment %}
+  {% if section.settings.image %}
+    {{
+      section.settings.image
+      | image_url: width: 1500
+      | image_tag:
+        widths: '400, 750, 1100, 1500',
+        sizes: '100vw',
+        class: 'apna-banner__image',
+        alt: section.settings.heading
+    }}
+  {% else %}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'apna-banner__image' }}
+  {% endif %}
+
+  <h2 class="apna-banner__heading">{{ section.settings.heading | escape }}</h2>
+</div>
+
+{% stylesheet %}
+  .apna-banner {
+    padding-block: var(--space-8);
+    text-align: center;
+  }
+
+  .apna-banner__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  .apna-banner__heading {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-xl);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "apnaCloth banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Banner photo" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New kurta collection" }
+  ],
+  "presets": [{ "name": "apnaCloth banner" }]
+}
+{% endschema %}
